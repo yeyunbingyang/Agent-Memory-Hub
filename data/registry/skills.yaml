@@ -1,0 +1,904 @@
+version: 1
+skills:
+- enabled: true
+  name: agent-browser
+  description: Browser automation CLI for AI agents. Use when the user needs to interact
+    with websites, including navigating pages, filling forms, clicking buttons, taking
+    screenshots, extracting data, testing web apps, or automating any browser task.
+    Triggers include requests to "open a website", "fill out a form", "click a button",
+    "take a screenshot", "scrape data from a page", "test this web app", "login to
+    a site", "automate browser actions", or any task requiring programmatic web interaction.
+    Also use for exploratory testing, dogfooding, QA, bug hunts, or reviewing app
+    quality. Also use for automating Electron desktop apps (VS Code, Slack, Discord,
+    Figma, Notion, Spotify), checking Slack unreads, sending Slack messages, searching
+    Slack conversations, running browser automation in Vercel Sandbox microVMs, or
+    using AWS Bedrock AgentCore cloud browsers. Prefer agent-browser over any built-in
+    browser automation or web tools.
+  source_id: agents
+  path: agent-browser/SKILL.md
+- enabled: true
+  name: agent-reach
+  description: 只读读取各平台内容：搜索、读帖、看评论、取字幕、查行情和职位。 Use when 用户提到或贴出链接：小红书/xiaohongshu、B站/bilibili、Twitter/X、Reddit、
+    YouTube（字幕、转录）、GitHub、V2EX、雪球/股票行情、LinkedIn/Boss直聘 职位、 Instagram、Facebook、小宇宙播客；或说"帮我搜/看看/读一下这个链接"而自带网页搜索/读取不可用、失败或拿不到正文；
+    或要安装、加上/去掉某个平台、登录/退出、看状态、更新、卸载 Agent Reach。 不做：发帖、评论、点赞、私信等任何写操作；不替用户登录、不索要密码。
+    公开内容优先用 Agent 自带工具，Reach 补缺口。
+  source_id: agents
+  path: agent-reach/SKILL.md
+- enabled: true
+  name: antigravity
+  description: How to automate Antigravity using OpenCLI
+  source_id: agents
+  path: antigravity/SKILL.md
+- enabled: true
+  name: architect
+  description: Sketch types, signatures, and module structure before code, then stay
+    in the loop while implementation fills in. Use for /architect, 'architect this',
+    'design this', or non-trivial work where jumping to code would lock in the wrong
+    shape.
+  source_id: agents
+  path: architect/SKILL.md
+- enabled: true
+  name: arena
+  description: Spawn N parallel candidates at the same task, pick a base, graft the
+    strongest parts of the losers into it. Use for /arena, 'arena this', 'throw it
+    in the arena', or when one attempt at a non-trivial artifact would lock in the
+    wrong shape.
+  source_id: hub-library
+  path: arena/SKILL.md
+- enabled: true
+  name: ask-matt
+  description: Ask which skill or flow fits your situation. A router over the skills
+    in this repo.
+  source_id: agents
+  path: ask-matt/SKILL.md
+- enabled: true
+  name: automate-me
+  description: Use for "automate me", "create/update/refresh my -mode skill", "turn/capture
+    my preferences or working style into a skill", or wanting agents to follow how
+    the user works. Drafts or revises a personal -mode skill via create-skill + unslop,
+    optionally pulling fresh evidence from recent transcripts.
+  source_id: hub-library
+  path: automate-me/SKILL.md
+- enabled: true
+  name: benchmark-checklist
+  description: Vet a perf measurement (limiter, tuning, limits, errors, repeatability,
+    relevance, and whether the work happened) before you report or act on it. Use
+    when you run a benchmark or report a speedup or regression you measured.
+  source_id: hub-library
+  path: benchmark-checklist/SKILL.md
+- enabled: true
+  name: blast-radius
+  description: Find what a change could break somewhere else before it ships, beyond
+    the diff, and prove the one fact it's safe because of by running real code instead
+    of writing it up. Use for 'blast radius of X', 'what could this break', or reviewing
+    a small diff you don't trust.
+  source_id: agents
+  path: blast-radius/SKILL.md
+- enabled: true
+  name: bro
+  description: Restate the last message in plain human language, with no jargon.
+  source_id: hub-library
+  path: bro/SKILL.md
+- enabled: true
+  name: chrome-devtools-reuse
+  description: 在使用或维护 Chrome DevTools、CDP、远程调试和本机浏览器自动化时复用已授权连接。适用于浏览器测试、读取现有登录态、ToolOrbit
+    插件接入，以及排查 Chrome 反复弹出「允许远程调试」提示。
+  source_id: agents
+  path: chrome-devtools-reuse/SKILL.md
+- enabled: true
+  name: cli-creator
+  description: Build a composable CLI for Codex from API docs, an OpenAPI spec, existing
+    curl examples, an SDK, a web app, an admin tool, or a local script. Use when the
+    user wants Codex to create a command-line tool that can run from any repo, expose
+    composable read/write commands, return stable JSON, manage auth, and pair with
+    a companion skill.
+  source_id: agents
+  path: cli-creator/SKILL.md
+- enabled: true
+  name: code-review
+  description: 'Review the changes since a fixed point (commit, branch, tag, or merge-base)
+    along two axes: Standards (does the code follow this repo''s documented coding
+    standards?) and Spec (does the code match what the originating issue/spec asked
+    for?). Runs both reviews in parallel sub-agents and reports them side by side.
+    Use when the user wants to review a branch, a PR, work-in-progress changes, or
+    asks to "review since X".'
+  source_id: agents
+  path: code-review/SKILL.md
+- enabled: true
+  name: codebase-design
+  description: Shared vocabulary for designing deep modules. Use when the user wants
+    to design or improve a module's interface, find deepening opportunities, decide
+    where a seam goes, make code more testable or AI-navigable, or when another skill
+    needs the deep-module vocabulary.
+  source_id: agents
+  path: codebase-design/SKILL.md
+- enabled: true
+  name: computer-use
+  description: 'Drive the user''s desktop in the background — clicking, typing,
+
+    scrolling, dragging — without stealing the cursor, keyboard focus,
+
+    or switching virtual desktops / Spaces. Cross-platform: macOS,
+
+    Windows, Linux. Works with any tool-capable model. Load this skill
+
+    whenever the `computer_use` tool is available.'
+  source_id: agents
+  path: computer-use/SKILL.md
+- enabled: true
+  name: correct
+  description: Find the mistakes agents keep repeating in this repo and make each
+    one impossible. Try architecture first, then types, then a lint whose error names
+    the fix, then a test, and write docs last. Prove each check fails on a real past
+    mistake. Repeat this each time the operator corrects you. Use for /correct.
+  source_id: agents
+  path: correct/SKILL.md
+- enabled: true
+  name: create-formal-verification-skill
+  description: Generate a project-local skill that formally verifies the code where
+    a bug costs the most and tests reach the least, in any language, with whichever
+    verification tool fits. Use for /create-formal-verification-skill, "model-check
+    this race", "prove this invariant", or when concurrency, retries, state machines,
+    parsers, or unsafe code need more than tests.
+  source_id: hub-library
+  path: create-formal-verification-skill/SKILL.md
+- enabled: true
+  name: create-verification-skill
+  description: Generate a project-local verification skill that drives your app the
+    way a user does — any language, framework, or platform. Use for /create-verification-skill,
+    "make a control skill for this repo", or when a project has no scripted way to
+    prove UI/CLI/service behavior.
+  source_id: agents
+  path: create-verification-skill/SKILL.md
+- enabled: true
+  name: defuddle
+  description: Extract clean markdown content from web pages using Defuddle CLI, removing
+    clutter and navigation to save tokens. Use instead of WebFetch when the user provides
+    a URL to read or analyze, for online documentation, articles, blog posts, or any
+    standard web page. Do NOT use for URLs ending in .md — those are already markdown,
+    use WebFetch directly.
+  source_id: agents
+  path: defuddle/SKILL.md
+- enabled: true
+  name: docx
+  description: 'Use this skill whenever the user wants to create, read, edit, or manipulate
+    Word documents (.docx files) or Word templates (.dotx files). Triggers include:
+    any mention of ''Word doc'', ''word document'', ''.docx'', ''.dotx'', or requests
+    to produce professional documents with formatting like tables of contents, headings,
+    page numbers, or letterheads. Also use when extracting or reorganizing content
+    from .docx or .dotx files, inserting or replacing images in documents, performing
+    find-and-replace in Word files, working with tracked changes or comments, or converting
+    content into a polished Word document. If the user asks for a ''report'', ''memo'',
+    ''letter'', ''template'', or similar deliverable as a Word or .docx file, use
+    this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding
+    tasks unrelated to document generation.'
+  source_id: agents
+  path: docx/SKILL.md
+- enabled: true
+  name: dogfood
+  description: 'Exploratory QA of web apps: find bugs, evidence, reports.'
+  source_id: agents
+  path: dogfood/SKILL.md
+- enabled: true
+  name: domain-modeling
+  description: Build and sharpen a project's domain model. Use when discussing codebase
+    terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+  source_id: agents
+  path: domain-modeling/SKILL.md
+- enabled: true
+  name: excalidraw-diagram
+  description: Generate Excalidraw diagrams from text content. Supports three output
+    modes - Obsidian (.md), Standard (.excalidraw), and Animated (.excalidraw with
+    animation order). Triggers on "Excalidraw", "画图", "流程图", "思维导图", "可视化", "diagram",
+    "标准Excalidraw", "standard excalidraw", "Excalidraw动画", "动画图", "animate".
+  source_id: agents
+  path: excalidraw-diagram/SKILL.md
+- enabled: true
+  name: excalidraw-diagram-generator
+  description: Generate Excalidraw diagrams from natural language descriptions. Use
+    when asked to "create a diagram", "make a flowchart", "visualize a process", "draw
+    a system architecture", "create a mind map", or "generate an Excalidraw file".
+    Supports flowcharts, relationship diagrams, mind maps, and system architecture
+    diagrams. Outputs .excalidraw JSON files that can be opened directly in Excalidraw.
+  source_id: agents
+  path: excalidraw-diagram-generator/SKILL.md
+- enabled: true
+  name: figma
+  description: Use the Figma MCP server to fetch design context, screenshots, variables,
+    and assets from Figma, and to translate Figma nodes into production code. Trigger
+    when a task involves Figma URLs, node IDs, design-to-code implementation, or Figma
+    MCP setup and troubleshooting.
+  source_id: agents
+  path: figma/SKILL.md
+- enabled: true
+  name: figure-it-out
+  description: 'Design an auditable playbook when no narrower one fits: a large migration,
+    an ambitious multi-part change, or work a human reviews after stepping away. Scales
+    rigor to the task, runs a hypothesis loop, and logs decisions. Use for /figure-it-out
+    or ''figure it out''.'
+  source_id: hub-library
+  path: figure-it-out/SKILL.md
+- enabled: true
+  name: find-skills
+  description: Helps users discover and install agent skills when they ask questions
+    like "how do I do X", "find a skill for X", "is there a skill that can...", or
+    express interest in extending capabilities. This skill should be used when the
+    user is looking for functionality that might exist as an installable skill.
+  source_id: agents
+  path: find-skills/SKILL.md
+- enabled: true
+  name: frontend-analysis
+  description: 分析任意线上网站的前端构成、技术栈、视觉与交互实现，并在此基础上做高保真 HTML 还原与逐项核对时使用。通过浏览器开发者工具连接活体页面，读取
+    DOM/CSS/网络/控制台证据，Hook WebGL 编译器截获真实 GLSL，提取运行时生成素材，最后交付可追溯的分析文档或可运行还原页。适用于"这个网站用了什么技术""分析这个页面的实现""还原这个交互效果""抓取它的
+    shader"等请求；不用于纯前端项目开发或从零写业务代码。
+  source_id: hub-library
+  path: frontend-analysis/SKILL.md
+- enabled: true
+  name: frontend-design
+  description: Guidance for distinctive, intentional visual design when building new
+    UI or reshaping an existing one. Helps with aesthetic direction, typography, and
+    making choices that don't read as templated defaults.
+  source_id: agents
+  path: frontend-design/SKILL.md
+- enabled: true
+  name: frontend-optimization
+  description: 审查和优化现有前端的界面、布局与交互。用户要求改页面、看优化方案或审查界面时，查找已确认的规则，以编号记录审查结果，并给出三个可比较的方案及效果图。
+  source_id: agents
+  path: frontend-optimization/SKILL.md
+- enabled: true
+  name: git-edit-checkpoint
+  description: 在 Git 仓库编辑、覆盖、移动、删除或批量整理目标文件前检查并保护已有改动，按当前仓库规则或用户授权创建本地检查点及新增文件提交。适合明确要求检查点、自动本地提交，或仓库
+    AGENTS.md 指定使用的任务。
+  source_id: agents
+  path: git-edit-checkpoint/SKILL.md
+- enabled: true
+  name: godmode
+  description: 'Jailbreak LLMs: Parseltongue, GODMODE, ULTRAPLINIAN.'
+  source_id: client-hermes
+  path: red-teaming/godmode/SKILL.md
+- enabled: true
+  name: grill-me
+  description: A relentless interview to sharpen a plan or design.
+  source_id: agents
+  path: grill-me/SKILL.md
+- enabled: true
+  name: grill-with-docs
+  description: A relentless interview to sharpen a plan or design, which also creates
+    docs (ADR's and glossary) as we go.
+  source_id: agents
+  path: grill-with-docs/SKILL.md
+- enabled: true
+  name: grilling
+  description: Grill the user relentlessly about a plan, decision, or idea. Use when
+    the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+  source_id: agents
+  path: grilling/SKILL.md
+- enabled: true
+  name: handoff
+  description: Compact the current conversation into a handoff document for another
+    agent to pick up.
+  source_id: agents
+  path: handoff/SKILL.md
+- enabled: true
+  name: how
+  description: Use for "how does X work", code walkthroughs before changing something,
+    and placement / ownership / layering questions ("where should this live", "which
+    package owns this", "is this the right layer"). Explains subsystem architecture,
+    runtime flow, onboarding mental models. Use why for motivation.
+  source_id: hub-library
+  path: how/SKILL.md
+- enabled: true
+  name: impeccable
+  description: 'Use when the user wants to design, redesign, shape, critique, audit,
+    polish, simplify, harden, animate, or otherwise improve a frontend interface:
+    websites, landing pages, dashboards, product UI, components, forms, settings,
+    onboarding, empty states, and native iOS or Android screens. Handles UX review,
+    hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive
+    behavior, edge cases, and capturing or documenting design systems (DESIGN.md,
+    tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual
+    effects. Not for backend-only or non-UI tasks.'
+  source_id: agents
+  path: impeccable/SKILL.md
+- enabled: true
+  name: improve-codebase-architecture
+  description: Scan a codebase for deepening opportunities, present them as a visual
+    HTML report, then grill through whichever one you pick.
+  source_id: agents
+  path: improve-codebase-architecture/SKILL.md
+- enabled: true
+  name: in-your-own-words
+  description: Restate in your own words what you think the user's goals are and what
+    problem they're trying to solve. Use for /in-your-own-words.
+  source_id: hub-library
+  path: in-your-own-words/SKILL.md
+- enabled: true
+  name: interrogate
+  description: Use for "interrogate", "adversarial review", "multi-model review",
+    "challenge this", "stress test this code", "find blind spots", or "tear this apart".
+    Adversaries try to break a change or design, and only findings proven by a run
+    survive.
+  source_id: hub-library
+  path: interrogate/SKILL.md
+- enabled: true
+  name: json-canvas
+  description: Create and edit JSON Canvas files (.canvas) with nodes, edges, groups,
+    and connections. Use when working with .canvas files, creating visual canvases,
+    mind maps, flowcharts, or when the user mentions Canvas files in Obsidian.
+  source_id: agents
+  path: json-canvas/SKILL.md
+- enabled: true
+  name: kanban-orchestrator
+  description: Decomposition playbook + anti-temptation rules for an orchestrator
+    profile routing work through Kanban. The "don't do the work yourself" rule and
+    the basic lifecycle are auto-injected into every kanban worker's system prompt;
+    this skill is the deeper playbook when you're specifically playing the orchestrator
+    role.
+  source_id: client-hermes
+  path: devops/kanban-orchestrator/SKILL.md
+- enabled: true
+  name: kanban-worker
+  description: Pitfalls, examples, and edge cases for Hermes Kanban workers. The lifecycle
+    itself is auto-injected into every worker's system prompt as KANBAN_GUIDANCE (from
+    agent/prompt_builder.py); this skill is what you load when you want deeper detail
+    on specific scenarios.
+  source_id: client-hermes
+  path: devops/kanban-worker/SKILL.md
+- enabled: true
+  name: ketchup
+  description: Catch the user up on what changed in this chat since their last message,
+    in plain words and small visuals. List every item waiting on them with what they
+    need to decide it from the reply alone. Use for /ketchup.
+  source_id: hub-library
+  path: ketchup/SKILL.md
+- enabled: true
+  name: ketchup-video
+  description: Catch the user up like /ketchup, with a short subtitled video of slides
+    for what happened and the waiting calls as text under it. Use for /ketchup-video.
+  source_id: hub-library
+  path: ketchup-video/SKILL.md
+- enabled: true
+  name: last30days
+  description: Research the last 30 days; doctor diagnoses broken sources.
+  source_id: agents
+  path: last30days/SKILL.md
+- enabled: true
+  name: local-webapp-10x-perf
+  description: 本地 WebUI / FastAPI + SQLite + 前端长列表 10 倍（1000%）加载与查询性能优化实战指南。当本地桌面
+    Web 工具或 NAS 媒体管理应用出现打开慢、切换卡、搜索慢、接口返回数 MB 大 JSON 或热路径频繁同步访问磁盘/SMB 时触发。内置图文并茂的 `/bro`
+    大白话 HTML 讲解页（guide.html）。
+  source_id: agents
+  path: local-webapp-10x-perf/SKILL.md
+- enabled: true
+  name: maintain-formal-verification-skill
+  description: 'Bring a project''s formal verification back in line with the code
+    after the code changes: find the commits that touched verified code, update the
+    model, harness, or properties to describe the code as it is now, rerun, and say
+    whether each failure is drift in the verification or a bug in the code. Use for
+    /maintain-formal-verification-skill, "is the model still true to the code", or
+    after merges and refactors that touched verified code without rechecking it.'
+  source_id: hub-library
+  path: maintain-formal-verification-skill/SKILL.md
+- enabled: true
+  name: maintain-verification-skill
+  description: 'Periodic pass that keeps a project''s verification skill and feature
+    map honest: parallel source readers per feature, one live session driving every
+    feature, at most one PR of proven corrections. Use for /maintain-verification-skill
+    or "audit the verify skill".'
+  source_id: hub-library
+  path: maintain-verification-skill/SKILL.md
+- enabled: true
+  name: make-bot-ui
+  description: Use when building a custom UI (page, dashboard, buttons) that should
+    wake a Grok Bot over a webhook, when the user must provide a webhook sender key,
+    or when exposing that UI on Tailscale.
+  source_id: hub-library
+  path: make-bot-ui/SKILL.md
+- enabled: true
+  name: mcp-builder
+  description: Guide for creating high-quality MCP (Model Context Protocol) servers
+    that enable LLMs to interact with external services through well-designed tools.
+    Use when building MCP servers to integrate external APIs or services, whether
+    in Python (FastMCP) or Node/TypeScript (MCP SDK).
+  source_id: agents
+  path: mcp-builder/SKILL.md
+- enabled: true
+  name: mermaid-visualizer
+  description: Transform text content into professional Mermaid diagrams for presentations
+    and documentation. Use when users ask to visualize concepts, create flowcharts,
+    or make diagrams from text. Supports process flows, system architectures, comparisons,
+    mindmaps, and more with built-in syntax error prevention.
+  source_id: agents
+  path: mermaid-visualizer/SKILL.md
+- enabled: true
+  name: no-comments
+  description: Spawn Comment Sicko, fix accepted findings, and offer encodings for
+    claimed constraints.
+  source_id: hub-library
+  path: no-comments/SKILL.md
+- enabled: true
+  name: no-prose
+  description: Audit unstructured agent-facing prose, replace enforceable rules with
+    code, types, lints, and tests, and prune remaining text by blinded ablation. Use
+    for /no-prose.
+  source_id: hub-library
+  path: no-prose/SKILL.md
+- enabled: true
+  name: obsidian-bases
+  description: Create and edit Obsidian Bases (.base files) with views, filters, formulas,
+    and summaries. Use when working with .base files, creating database-like views
+    of notes, or when the user mentions Bases, table views, card views, filters, or
+    formulas in Obsidian.
+  source_id: agents
+  path: obsidian-bases/SKILL.md
+- enabled: true
+  name: obsidian-canvas-creator
+  description: Create Obsidian Canvas files from text content, supporting both MindMap
+    and freeform layouts. Use this skill when users want to visualize content as an
+    interactive canvas, create mind maps, or organize information spatially in Obsidian
+    format.
+  source_id: agents
+  path: obsidian-canvas-creator/SKILL.md
+- enabled: true
+  name: obsidian-cli
+  description: Interact with Obsidian vaults using the Obsidian CLI to read, create,
+    search, and manage notes, tasks, properties, and more. Also supports plugin and
+    theme development with commands to reload plugins, run JavaScript, capture errors,
+    take screenshots, and inspect the DOM. Use when the user asks to interact with
+    their Obsidian vault, manage notes, search vault content, perform vault operations
+    from the command line, or develop and debug Obsidian plugins and themes.
+  source_id: agents
+  path: obsidian-cli/SKILL.md
+- enabled: true
+  name: obsidian-markdown
+  description: Create and edit Obsidian Flavored Markdown with wikilinks, embeds,
+    callouts, properties, and other Obsidian-specific syntax. Use when working with
+    .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter,
+    tags, embeds, or Obsidian notes.
+  source_id: agents
+  path: obsidian-markdown/SKILL.md
+- enabled: true
+  name: obsidian-vault
+  description: Search, create, and manage notes in the Obsidian vault with wikilinks
+    and index notes. Use when user wants to find, create, or organize notes in Obsidian.
+  source_id: agents
+  path: obsidian-vault/SKILL.md
+- enabled: true
+  name: opencli-browser
+  description: Drive Chrome with OpenCLI to inspect pages, interact with logged-in
+    sites, capture API evidence, and manage native tabs, groups and windows. For reusable
+    adapters, see opencli-adapter-author.
+  source_id: agents
+  path: opencli-browser/SKILL.md
+- enabled: true
+  name: pdf
+  description: Use when tasks involve reading, creating, or reviewing PDF files where
+    rendering and layout matter; prefer visual checks by rendering pages (Poppler)
+    and use Python tools such as `reportlab`, `pdfplumber`, and `pypdf` for generation
+    and extraction.
+  source_id: agents
+  path: pdf/SKILL.md
+- enabled: true
+  name: plan
+  description: 'Plan mode: write an actionable markdown plan to .hermes/plans/, no
+    execution. Bite-sized tasks, exact paths, complete code.'
+  source_id: client-hermes
+  path: software-development/plan/SKILL.md
+- enabled: true
+  name: playwright
+  description: Use when the task requires automating a real browser from the terminal
+    (navigation, form filling, snapshots, screenshots, data extraction, UI-flow debugging)
+    via `playwright-cli` or the bundled wrapper script.
+  source_id: agents
+  path: playwright/SKILL.md
+- enabled: true
+  name: poteto-help
+  description: Guides users through pstack setup, /poteto-mode, and picking the skill,
+    playbook, or principle for a task. Type /poteto-help with a question.
+  source_id: hub-library
+  path: poteto-help/SKILL.md
+- enabled: true
+  name: poteto-mode
+  description: poteto's agent style for concise, detailed responses, deliberate subagents,
+    unslopped prose, simple code, and verified work. Use for poteto, /poteto-mode,
+    or requests to work in this style.
+  source_id: hub-library
+  path: poteto-mode/SKILL.md
+- enabled: true
+  name: pptx
+  description: 'Use this skill any time a .pptx or .potx file is involved in any way
+    — as input, output, or both. This includes: creating slide decks, pitch decks,
+    or presentations; reading, parsing, or extracting text from any .pptx or .potx
+    file (even if the extracted content will be used elsewhere, like in an email or
+    summary); editing, modifying, or updating existing presentations; combining or
+    splitting slide files; working with templates (.potx), layouts, speaker notes,
+    or comments. Trigger whenever the user mentions "deck," "slides," "presentation,"
+    or references a .pptx or .potx filename, regardless of what they plan to do with
+    the content afterward. If a .pptx or .potx file needs to be opened, created, or
+    touched, use this skill.'
+  source_id: agents
+  path: pptx/SKILL.md
+- enabled: true
+  name: principle-attack-the-premise
+  description: Apply when two or more fixes that share one premise have failed the
+    same gate. Write the premise down and test it directly before you write another
+    fix that assumes it.
+  source_id: hub-library
+  path: principle-attack-the-premise/SKILL.md
+- enabled: true
+  name: principle-boundary-discipline
+  description: Apply when wiring validation, error handling, or framework adapters.
+    Concentrate guards at system boundaries (CLI, config, network, external APIs);
+    trust internal types and keep business logic in pure functions.
+  source_id: hub-library
+  path: principle-boundary-discipline/SKILL.md
+- enabled: true
+  name: principle-build-the-lever
+  description: 'Apply to any non-trivial work, not just bulk work: edits, migrations,
+    analyses, checks. Build the tool that does it or proves it (codemod, script, generator,
+    or a skill your subagents follow) instead of working by hand. The tool is the
+    artifact a reviewer can rerun.'
+  source_id: hub-library
+  path: principle-build-the-lever/SKILL.md
+- enabled: true
+  name: principle-encode-lessons-in-structure
+  description: Apply when you catch yourself writing the same instruction a second
+    time, or notice a recurring correction. Encode the rule as a lint, metadata flag,
+    runtime check, or script instead of more text.
+  source_id: hub-library
+  path: principle-encode-lessons-in-structure/SKILL.md
+- enabled: true
+  name: principle-exhaust-the-design-space
+  description: Apply when facing a novel UI interaction or architectural decision
+    with no precedent in the codebase. Build 2-3 competing prototypes and compare
+    side by side before committing.
+  source_id: hub-library
+  path: principle-exhaust-the-design-space/SKILL.md
+- enabled: true
+  name: principle-experience-first
+  description: Apply when product, UX, or feature-scope tradeoffs come up. Choose
+    user delight over implementation convenience; ship fewer polished features over
+    more rough ones.
+  source_id: hub-library
+  path: principle-experience-first/SKILL.md
+- enabled: true
+  name: principle-explain-the-number
+  description: 'Apply before you measure, and before you trust, report, or act on
+    a number you measured: a speedup, a regression, a throughput, a latency, or an
+    eval result. Find what limits it, and rule out that it measured something other
+    than the work you think.'
+  source_id: hub-library
+  path: principle-explain-the-number/SKILL.md
+- enabled: true
+  name: principle-fix-root-causes
+  description: Apply when debugging. Trace each symptom back to the first place the
+    system went wrong and fix it there. A guard is a fix only when the state it handles
+    is legitimate.
+  source_id: hub-library
+  path: principle-fix-root-causes/SKILL.md
+- enabled: true
+  name: principle-foundational-thinking
+  description: 'Apply before writing logic: choosing core types and data structures,
+    sequencing scaffold-vs-feature work, asking what concurrent actors share. Get
+    the data structures right so downstream code becomes obvious.'
+  source_id: hub-library
+  path: principle-foundational-thinking/SKILL.md
+- enabled: true
+  name: principle-guard-the-context-window
+  description: 'Apply when context is filling up: large outputs, long files, repeated
+    reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread,
+    not raw payloads.'
+  source_id: hub-library
+  path: principle-guard-the-context-window/SKILL.md
+- enabled: true
+  name: principle-laziness-protocol
+  description: Apply when refactoring, evaluating diff size, or tempted to add abstractions,
+    layers, or signal threading. Bias toward deletion and the smallest change that
+    solves the problem.
+  source_id: hub-library
+  path: principle-laziness-protocol/SKILL.md
+- enabled: true
+  name: principle-make-operations-idempotent
+  description: Apply when designing commands, lifecycle steps, or processing loops
+    that run amid crashes, restarts, and retries. Converge to the same end state regardless
+    of partial prior runs.
+  source_id: hub-library
+  path: principle-make-operations-idempotent/SKILL.md
+- enabled: true
+  name: principle-migrate-callers-then-delete-legacy-apis
+  description: Apply when introducing a new internal API while old callers still exist.
+    Migrate callers and delete the old API in the same wave instead of preserving
+    compatibility layers.
+  source_id: hub-library
+  path: principle-migrate-callers-then-delete-legacy-apis/SKILL.md
+- enabled: true
+  name: principle-minimize-reader-load
+  description: Apply when reviewing or shaping code that's hard to trace. Count layers
+    between question and answer, and hidden state in the reader's head; collapse one-caller
+    wrappers and shrink mutable scope.
+  source_id: hub-library
+  path: principle-minimize-reader-load/SKILL.md
+- enabled: true
+  name: principle-model-the-domain
+  description: Apply when writing stateful logic, or when code branches a lot or repeats
+    a shape assumption across files.
+  source_id: hub-library
+  path: principle-model-the-domain/SKILL.md
+- enabled: true
+  name: principle-never-block-on-the-human
+  description: Apply when tempted to ask 'should I do X?' on reversible work.
+  source_id: hub-library
+  path: principle-never-block-on-the-human/SKILL.md
+- enabled: true
+  name: principle-outcome-oriented-execution
+  description: Apply during planned rewrites and migrations with explicit phase boundaries.
+    Converge on the target architecture; don't preserve smooth intermediate states
+    with throwaway compatibility code.
+  source_id: hub-library
+  path: principle-outcome-oriented-execution/SKILL.md
+- enabled: true
+  name: principle-prove-it-works
+  description: Apply after completing a task, before declaring done. Verify against
+    the real artifact (run the feature, read the actual value, inspect the diff),
+    not a proxy, self-report, or 'it compiles.'
+  source_id: hub-library
+  path: principle-prove-it-works/SKILL.md
+- enabled: true
+  name: principle-redesign-from-first-principles
+  description: Apply when integrating a new requirement into an existing design.
+  source_id: hub-library
+  path: principle-redesign-from-first-principles/SKILL.md
+- enabled: true
+  name: principle-separate-before-serializing-shared-state
+  description: Apply when concurrent actors might write to the same file, branch,
+    key, or state object. Eliminate the sharing first; serialize structurally only
+    when one shared writer is a real invariant.
+  source_id: hub-library
+  path: principle-separate-before-serializing-shared-state/SKILL.md
+- enabled: true
+  name: principle-sequence-verifiable-units
+  description: Apply to multi-step work (sweeps, migrations, runs of similar edits)
+    and to how you stack commits and PRs. Break work into small units that each end
+    in a verifiable state, check each before the next, and order delivery so the sequence
+    proves itself to a reviewer.
+  source_id: hub-library
+  path: principle-sequence-verifiable-units/SKILL.md
+- enabled: true
+  name: principle-subtract-before-you-add
+  description: Apply when sequencing an addition, refactor, or rewrite. Remove dead
+    code, redundant validators, and stub references first, then build on the simpler
+    base.
+  source_id: hub-library
+  path: principle-subtract-before-you-add/SKILL.md
+- enabled: true
+  name: principle-test-behavior-not-implementation
+  description: Apply when you write, change, or keep a test. Assert what the code's
+    users can observe, so that the test fails when that behavior breaks and keeps
+    passing when only the internals change.
+  source_id: hub-library
+  path: principle-test-behavior-not-implementation/SKILL.md
+- enabled: true
+  name: principle-type-system-discipline
+  description: Apply when designing types, reviewing a function signature, or writing
+    code in any statically-typed language. Make illegal states unrepresentable, brand
+    semantic primitives, parse external data at boundaries, exhaust variants, derive
+    from authoritative schemas.
+  source_id: hub-library
+  path: principle-type-system-discipline/SKILL.md
+- enabled: true
+  name: project-architecture-standards
+  description: 面向已有项目的强制结构对齐与跨架构规范化治理 Skill（兼顾新建脚手架）。当用户要求规范已有项目、重构目录、统一启动脚本、治理 runtime/C
+    盘红线、接入退出服务闭环、设计嵌套插件、打包便携 EXE、核对 README 在线预览入口或审计项目合规性时使用。
+  source_id: agents
+  path: project-architecture-standards/SKILL.md
+- enabled: true
+  name: project-hub
+  description: 用户明确指定项目目录并要求创建、接入、刷新或恢复项目中枢时使用。复用已有维护文档，生成本地可视化中枢，并通过落盘交接记录跨会话恢复任务、验证结果、未完成项和下一步。
+  source_id: client-codex
+  path: project-hub/SKILL.md
+- enabled: true
+  name: prototype
+  description: Build a throwaway prototype to answer a design question. Use when the
+    user wants to sanity-check whether a state model or logic feels right, or explore
+    what a UI should look like.
+  source_id: agents
+  path: prototype/SKILL.md
+- enabled: true
+  name: quarkclouddrive
+  description: 夸克网盘官方(Quark Drive)Skill，用于文件上传/下载（支持断点续传）、文件分享与转存、转存分享更新查询、网盘文件搜索、批量重命名与整批撤销、文件归类移动与撤回、相册整理、AI助手（文件总结与知识问答，支持万级文件）、获取会员开通链接。当用户要求将当前搜索结果批量重命名、一句话说明范围与命名规则后重命名、整批撤销刚才的重命名、开通或续费夸克网盘会员，或需要其他夸克网盘操作与身份验证时使用。
+  source_id: hub-library
+  path: quarkclouddrive/SKILL.md
+- enabled: true
+  name: recall
+  description: Reconstruct your recent working context from your own chat history,
+    live state, and the shared record (user reports, prior fixes, incidents), then
+    hand back a tight current-state brief. Use for 'recall my work on X', 'catch me
+    up', 'what have I been working on', 'where did I leave off', before starting or
+    resuming work.
+  source_id: agents
+  path: recall/SKILL.md
+- enabled: true
+  name: reflect
+  description: Mine the active transcript for durable learnings and route each to
+    a concrete edit on an existing skill. Use when the user says reflect.
+  source_id: hub-library
+  path: reflect/SKILL.md
+- enabled: true
+  name: reframe
+  description: Teach the expert words for what the operator is building, borrow words
+    from neighboring fields that solved the same problem, then rewrite their description
+    with them. Use for /reframe.
+  source_id: hub-library
+  path: reframe/SKILL.md
+- enabled: true
+  name: remotion-best-practices
+  description: Router for all Remotion skills
+  source_id: agents
+  path: remotion-best-practices/SKILL.md
+- enabled: true
+  name: retro
+  description: Conduct a retrospective on a coding session.
+  source_id: agents
+  path: retro/SKILL.md
+- enabled: true
+  name: reverse-engineer-anything
+  description: Reverse engineer native, managed, Electron/JavaScript, packaged, firmware,
+    and browser targets with REA. Use shipped-artifact or requested runtime evidence
+    to explain features, compare versions, decompile code, or guide a reconstruction.
+    Skip REA for ordinary source-repository architecture analysis.
+  source_id: agents
+  path: reverse-engineer-anything/SKILL.md
+- enabled: true
+  name: setup-pstack
+  description: Configure which models pstack uses per role and at what reasoning budget.
+    Detects your available models and writes an always-applied rule that overrides
+    the skill defaults. Use for /setup-pstack, "configure pstack models", "pstack
+    budget", or changing pstack's model choices.
+  source_id: hub-library
+  path: setup-pstack/SKILL.md
+- enabled: true
+  name: sharpen
+  description: Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen.
+  source_id: hub-library
+  path: sharpen/SKILL.md
+- enabled: true
+  name: show-me-your-work
+  description: 'Keep a reviewable decision trail for long-running or unattended work:
+    a TSV log with one row per decision (what, why, evidence, result). Local by default;
+    commit it when a reviewer needs the trail to trust the result. Use for /show-me-your-work,
+    autonomous or multi-phase runs, or work a human reviews after stepping away.'
+  source_id: hub-library
+  path: show-me-your-work/SKILL.md
+- enabled: true
+  name: skill-creator
+  description: Create new skills, modify and improve existing skills, and measure
+    skill performance. Use when users want to create a skill from scratch, edit, or
+    optimize an existing skill, run evals to test a skill, benchmark skill performance
+    with variance analysis, or optimize a skill's description for better triggering
+    accuracy.
+  source_id: agents
+  path: skill-creator/SKILL.md
+- enabled: true
+  name: statechart
+  description: Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid.
+    Report shortest bug paths for TLA+, and plain-English lemma graphs, proof trees,
+    gaps, failing steps, native code, and custom axioms for Lean 4. Use for /statechart.
+  source_id: hub-library
+  path: statechart/SKILL.md
+- enabled: true
+  name: swarm
+  description: Fan out N parallel workers, drain them, and return one report. Use
+    for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration.
+  source_id: hub-library
+  path: swarm/SKILL.md
+- enabled: true
+  name: tdd
+  description: Use only when the user explicitly asks for TDD, a failing test, or
+    a regression test, OR when the bug has an obvious cheap local test target. Skip
+    when the test path is unclear, expensive, integration-heavy, or not requested.
+  source_id: hub-library
+  path: tdd/SKILL.md
+- enabled: true
+  name: teach
+  description: Explain a body of work plainly so a person actually understands it.
+    Runs the `how` and `why` skills and weaves what they find into one clear explanation.
+    Use for 'teach me this', 'help me really understand X', 'explain this change or
+    subsystem to me'.
+  source_id: hub-library
+  path: teach/SKILL.md
+- enabled: true
+  name: technical-writing
+  description: 'Layered technical-writing standard: Diátaxis structure, Google developer
+    style sentences, STE instruction rules, Global English syntax. Use for /technical-writing
+    or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages.'
+  source_id: hub-library
+  path: technical-writing/SKILL.md
+- enabled: true
+  name: to-spec
+  description: 'Turn the current conversation into a spec and publish it to the project
+    issue tracker: no interview, just synthesis of what you''ve already discussed.'
+  source_id: agents
+  path: to-spec/SKILL.md
+- enabled: true
+  name: to-tickets
+  description: Break a plan, spec, or the current conversation into a set of tracer-bullet
+    tickets, each declaring its blocking edges, published to the configured tracker
+    (edges as text in one file per ticket locally, or native blocking links on a real
+    tracker).
+  source_id: agents
+  path: to-tickets/SKILL.md
+- enabled: true
+  name: typescript-best-practices
+  description: TypeScript best practices. Use when reading or editing any .ts or .tsx
+    file.
+  source_id: hub-library
+  path: typescript-best-practices/SKILL.md
+- enabled: true
+  name: universal-perf-playbook
+  description: 通用性能优化知识总结与人人能看懂的交互讲解手册（内置 guide.html）。仅作为知识沉淀参考，日常排查或做性能优化时不要自动调用，仅在用户显式点名指定时使用。
+  source_id: agents
+  path: universal-perf-playbook/SKILL.md
+- enabled: true
+  name: unslop
+  description: Cut AI tells from any writing.
+  source_id: hub-library
+  path: unslop/SKILL.md
+- enabled: true
+  name: video-to-notes
+  description: 将本地课程视频逐节转写、逐秒筛查画面并整理为可追溯的中文图文手册，适用于理论、编程和软件操作课程及续作；不用于单纯视频剪辑。
+  source_id: hub-library
+  path: video-to-notes/SKILL.md
+- enabled: true
+  name: watch
+  description: Watch a video (URL or local path). Downloads with yt-dlp, extracts
+    auto-scaled frames with ffmpeg, pulls the transcript from captions (or local WhisperX
+    / cloud Whisper fallback), and hands the result to the agent so it can answer
+    questions about what's in the video. With a Gemini API key, Google's agentic video
+    model watches the full video instead.
+  source_id: agents
+  path: watch/SKILL.md
+- enabled: true
+  name: web-artifacts-builder
+  description: Suite of tools for creating elaborate, multi-component claude.ai HTML
+    artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui).
+    Use for complex artifacts requiring state management, routing, or shadcn/ui components
+    - not for simple single-file HTML/JSX artifacts.
+  source_id: agents
+  path: web-artifacts-builder/SKILL.md
+- enabled: true
+  name: why
+  description: Use for 'why does X work this way', 'why we picked Y', design rationale,
+    regressions, postmortems, or data-backed thresholds. Returns a cited read on decisions
+    and tradeoffs. Use how for runtime behavior.
+  source_id: hub-library
+  path: why/SKILL.md
+- enabled: true
+  name: yingdao-video-notes
+  description: 将本地影刀课程视频逐节转写、逐秒筛查画面并整理为可追溯的中文图文学习手册；适用于续做影刀课程或整理同类操作教程，不用于单纯视频剪辑。
+  source_id: agents
+  path: yingdao-video-notes/SKILL.md
+excluded_auto:
+- ai-video-narrative
+- ai-video-production
+- ai-video-qc
+- ai-video-seedance-pack
+- ai-video-storyboard
+- ai-video-visual-bible
+- check
+- cinematic-video-preproduction
+- codex-exec-workflow
+- design
+- editor-qa-30d69cd0
+- github-ai-trends
+- github-trending-cn
+- health
+- hunt
+- learn
+- read
+- think
+- toolorbit-bookmarks
+- ui
+- vercel-composition-patterns
+- vercel-react-best-practices
+- web-design-guidelines
+- web-scraping
+- write

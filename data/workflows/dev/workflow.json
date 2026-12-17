@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "name": "开发",
+  "description": "MAKING SOFTWARE V7.0 五阶段泳道蛇形工程闭环：PHASE 01 需求理解 → PHASE 02 任务规划 → PHASE 03 执行验证 → PHASE 04 协作交接 → PHASE 05 工程进化。",
+  "status": "verified",
+  "origin": "ai",
+  "steps": [
+    {
+      "title": "PHASE 01 · 复述理解",
+      "note": "用自己的话复述目标、预期体验与技术路线，区分事实/推断/未知。",
+      "references": [{ "kind": "skill", "id": "in-your-own-words" }]
+    },
+    {
+      "title": "PHASE 01 · 追问澄清",
+      "note": "把模糊想法拆成可逐项拍板的决策题，确认范围、平台、权限与非目标。",
+      "references": [{ "kind": "skill", "id": "grill-me" }]
+    },
+    {
+      "title": "PHASE 01 · 学术语重构",
+      "note": "提炼 8–12 个核心专业术语，用精准领域语言重新组织需求。",
+      "references": [{ "kind": "skill", "id": "reframe" }]
+    },
+    {
+      "title": "PHASE 01 · 打磨目标",
+      "note": "沿专家方法、原始材料、工具依赖、边界条件、失败模式、外部验证六镜头深化。",
+      "references": [{ "kind": "skill", "id": "sharpen" }]
+    },
+    {
+      "title": "PHASE 02 · 讨论记录",
+      "note": "将对齐后的需求对话、已确认决策与约束整理为干净的上下文输入。",
+      "references": []
+    },
+    {
+      "title": "PHASE 02 · 沉淀 Spec",
+      "note": "把讨论提炼为技术规格（背景、用户故事、技术边界与验收标准）。",
+      "references": [{ "kind": "skill", "id": "to-spec" }]
+    },
+    {
+      "title": "PHASE 02 · 垂直切片 Tickets",
+      "note": "按垂直切片拆成带依赖、输入输出与完成定义的独立小任务单，并梳理接口边界。",
+      "references": [{ "kind": "skill", "id": "to-tickets" }, { "kind": "skill", "id": "architect" }]
+    },
+    {
+      "title": "PHASE 03 · 建立验证环境",
+      "note": "为项目建立可复现验证流程、诊断命令、证据收集与清理方式。",
+      "references": [{ "kind": "skill", "id": "create-verification-skill" }]
+    },
+    {
+      "title": "PHASE 03 · 先写测试（红灯）",
+      "note": "先定义外部可观察行为并写出能稳定失败的测试。",
+      "references": [{ "kind": "skill", "id": "tdd" }]
+    },
+    {
+      "title": "PHASE 03 · 最小实现（绿灯）",
+      "note": "围绕当前 Ticket 实施最小必要改动，使测试通过且保持兼容。",
+      "references": [{ "kind": "skill", "id": "tdd" }]
+    },
+    {
+      "title": "[循环] PHASE 03 · 证据验收门禁",
+      "note": "核验构建、单测、Diff 风险与破坏面实测证据；不通过循环回「最小实现」，通过进 PHASE 04。",
+      "references": [{ "kind": "skill", "id": "code-review" }, { "kind": "skill", "id": "blast-radius" }]
+    },
+    {
+      "title": "PHASE 04 · Handoff 交接",
+      "note": "输出结构化自包含交接包，区分事实/推断/已完成/未运行项。",
+      "references": [{ "kind": "skill", "id": "handoff" }]
+    },
+    {
+      "title": "PHASE 04 · 新 Agent 接手",
+      "note": "下游或新会话从历史记录、Spec 与交接包重建上下文后独立续作。",
+      "references": [{ "kind": "skill", "id": "recall" }]
+    },
+    {
+      "title": "PHASE 04 · 进度同步",
+      "note": "先用 ketchup 汇总阶段进展与待决策项，必要时联用 bro 转为极简无行话人话。",
+      "references": [{ "kind": "skill", "id": "ketchup" }, { "kind": "skill", "id": "bro" }]
+    },
+    {
+      "title": "[IF/ELSE] PHASE 05 · 同类错误 ≥ 2 次？",
+      "note": "判断是否触发系统约束升级：若是进入工程进化链路，否则直接交付完成。",
+      "references": []
+    },
+    {
+      "title": "PHASE 05 · 约束错误",
+      "note": "按「架构→类型→Lint/CI→测试→文档」设门禁并用历史旧错证明能拦错。",
+      "references": [{ "kind": "skill", "id": "correct" }]
+    },
+    {
+      "title": "PHASE 05 · 复盘环境",
+      "note": "复盘导航、自动检查、工具经济与信息访问缺口，并将经验路由回已有技能改进。",
+      "references": [{ "kind": "skill", "id": "retro" }, { "kind": "skill", "id": "reflect" }]
+    },
+    {
+      "title": "PHASE 05 · 清理规则",
+      "note": "删除已被类型/Lint/CI 替代的重复提醒，必要时盲测消融验证。",
+      "references": [{ "kind": "skill", "id": "no-prose" }]
+    },
+    {
+      "title": "PHASE 05 · 改善架构",
+      "note": "扫描高频变更与高耦合热点生成候选架构报告，演进清晰的深模块边界。",
+      "references": [{ "kind": "skill", "id": "improve-codebase-architecture" }, { "kind": "skill", "id": "codebase-design" }]
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "lane-1",
+        "type": "lane",
+        "label": "需求理解",
+        "x": 20,
+        "y": 20,
+        "data": { "tag": "PHASE 01", "label": "需求理解", "subtitle": "复述 → 追问 → 学术语 → 打磨目标", "tone": "p1", "direction": "ltr", "width": 1940, "height": 232 }
+      },
+      {
+        "id": "lane-2",
+        "type": "lane",
+        "label": "任务规划",
+        "x": 20,
+        "y": 276,
+        "data": { "tag": "PHASE 02", "label": "任务规划", "subtitle": "讨论记录 → Spec → 垂直切片 Tickets", "tone": "p2", "direction": "rtl", "width": 1940, "height": 232 }
+      },
+      {
+        "id": "lane-3",
+        "type": "lane",
+        "label": "执行验证",
+        "x": 20,
+        "y": 532,
+        "data": { "tag": "PHASE 03", "label": "执行验证", "subtitle": "建立验证环境 → 先写测试 → 实现 → 证据", "tone": "p3", "direction": "ltr", "width": 1940, "height": 232 }
+      },
+      {
+        "id": "lane-4",
+        "type": "lane",
+        "label": "协作交接",
+        "x": 20,
+        "y": 788,
+        "data": { "tag": "PHASE 04", "label": "协作交接", "subtitle": "Handoff → 新 Agent 接手 → 进度同步", "tone": "p4", "direction": "rtl", "width": 1940, "height": 232 }
+      },
+      {
+        "id": "lane-5",
+        "type": "lane",
+        "label": "工程进化",
+        "x": 20,
+        "y": 1044,
+        "data": { "tag": "PHASE 05", "label": "工程进化", "subtitle": "约束错误 → 复盘 → 清理规则 → 改善架构", "tone": "p5", "direction": "ltr", "width": 1940, "height": 244 }
+      },
+
+      {
+        "id": "p1-1",
+        "type": "step",
+        "label": "复述理解",
+        "x": 230,
+        "y": 62,
+        "data": {
+          "phase": "PHASE 01 · 需求理解",
+          "phaseTone": "p1",
+          "label": "复述理解",
+          "note": "用自己的话复述目标与路线，区分事实/假设",
+          "refs": ["skill/in-your-own-words"]
+        }
+      },
+      {
+        "id": "p1-2",
+        "type": "step",
+        "label": "追问澄清",
+        "x": 630,
+        "y": 62,
+        "data": {
+          "phase": "PHASE 01 · 需求理解",
+          "phaseTone": "p1",
+          "label": "追问澄清",
+          "note": "逐轮追问未决决策，明确范围与非目标",
+          "refs": ["skill/grill-me"]
+        }
+      },
+      {
+        "id": "p1-3",
+        "type": "step",
+        "label": "学术语重构",
+        "x": 1030,
+        "y": 62,
+        "data": {
+          "phase": "PHASE 01 · 需求理解",
+          "phaseTone": "p1",
+          "label": "学术语重构",
+          "note": "提炼 8–12 个专业术语重述需求",
+          "refs": ["skill/reframe"]
+        }
+      },
+      {
+        "id": "p1-4",
+        "type": "step",
+        "label": "打磨目标",
+        "x": 1430,
+        "y": 62,
+        "data": {
+          "phase": "PHASE 01 · 需求理解",
+          "phaseTone": "p1",
+          "label": "打磨目标",
+          "note": "六镜头深化：方法/材料/工具/边界/失败/验证",
+          "refs": ["skill/sharpen"]
+        }
+      },
+
+      {
+        "id": "p2-1",
+        "type": "step",
+        "label": "讨论记录",
+        "x": 1430,
+        "y": 318,
+        "data": {
+          "phase": "PHASE 02 · 任务规划",
+          "phaseTone": "p2",
+          "label": "讨论记录",
+          "note": "汇总已对齐的目标、约束与决策记录",
+          "refs": []
+        }
+      },
+      {
+        "id": "p2-2",
+        "type": "step",
+        "label": "沉淀 Spec",
+        "x": 830,
+        "y": 318,
+        "data": {
+          "phase": "PHASE 02 · 任务规划",
+          "phaseTone": "p2",
+          "label": "沉淀 Spec",
+          "note": "提炼背景、用户故事、技术边界与验收标准",
+          "refs": ["skill/to-spec"]
+        }
+      },
+      {
+        "id": "p2-3",
+        "type": "step",
+        "label": "垂直切片 Tickets",
+        "x": 230,
+        "y": 318,
+        "data": {
+          "phase": "PHASE 02 · 任务规划",
+          "phaseTone": "p2",
+          "label": "垂直切片 Tickets",
+          "note": "拆成带依赖与完成定义的可独立执行任务单，梳理接口边界",
+          "refs": ["skill/to-tickets", "skill/architect"]
+        }
+      },
+
+      {
+        "id": "p3-1",
+        "type": "step",
+        "label": "建立验证环境",
+        "x": 230,
+        "y": 574,
+        "data": {
+          "phase": "PHASE 03 · 执行验证",
+          "phaseTone": "p3",
+          "label": "建立验证环境",
+          "note": "沉淀可复现验证流程、诊断命令与证据清理",
+          "refs": ["skill/create-verification-skill"]
+        }
+      },
+      {
+        "id": "p3-2",
+        "type": "step",
+        "label": "先写测试",
+        "x": 630,
+        "y": 574,
+        "data": {
+          "phase": "PHASE 03 · 执行验证",
+          "phaseTone": "p3",
+          "label": "先写测试",
+          "note": "先定义外部可观察行为并让测试稳定失败（红灯）",
+          "refs": ["skill/tdd"]
+        }
+      },
+      {
+        "id": "p3-3",
+        "type": "step",
+        "label": "最小实现",
+        "x": 1030,
+        "y": 574,
+        "data": {
+          "phase": "PHASE 03 · 执行验证",
+          "phaseTone": "p3",
+          "label": "最小实现",
+          "note": "围绕当前 Ticket 写最小必要改动通过测试（绿灯）",
+          "refs": ["skill/tdd"]
+        }
+      },
+      {
+        "id": "p3-4",
+        "type": "loop",
+        "label": "证据验收",
+        "x": 1430,
+        "y": 546,
+        "data": {
+          "label": "证据验收",
+          "conditionExpr": "构建、单测、Diff 审查与破坏面证据全部通过",
+          "maxLoops": 3,
+          "refs": ["skill/code-review", "skill/blast-radius"]
+        }
+      },
+
+      {
+        "id": "p4-1",
+        "type": "step",
+        "label": "Handoff 交接",
+        "x": 1430,
+        "y": 830,
+        "data": {
+          "phase": "PHASE 04 · 协作交接",
+          "phaseTone": "p4",
+          "label": "Handoff 交接",
+          "note": "输出自包含交接包，区分事实/假设/未运行项",
+          "refs": ["skill/handoff"]
+        }
+      },
+      {
+        "id": "p4-2",
+        "type": "step",
+        "label": "新 Agent 接手",
+        "x": 830,
+        "y": 830,
+        "data": {
+          "phase": "PHASE 04 · 协作交接",
+          "phaseTone": "p4",
+          "label": "新 Agent 接手",
+          "note": "从历史会话、Spec 与交接包重建上下文后独立续作",
+          "refs": ["skill/recall"]
+        }
+      },
+      {
+        "id": "p4-3",
+        "type": "step",
+        "label": "进度同步",
+        "x": 230,
+        "y": 830,
+        "data": {
+          "phase": "PHASE 04 · 协作交接",
+          "phaseTone": "p4",
+          "label": "进度同步",
+          "note": "ketchup 汇总进展与待决策项，联用 bro 转为极简人话",
+          "refs": ["skill/ketchup", "skill/bro"]
+        }
+      },
+
+      {
+        "id": "p5-cond",
+        "type": "condition",
+        "label": "同类错误 ≥ 2 次？",
+        "x": 230,
+        "y": 1076,
+        "data": {
+          "label": "同类错误 ≥ 2 次？",
+          "conditionExpr": "出现重复错误、规则冗余或架构耦合？"
+        }
+      },
+      {
+        "id": "p5-1",
+        "type": "step",
+        "label": "约束错误",
+        "x": 580,
+        "y": 1090,
+        "data": {
+          "phase": "PHASE 05 · 工程进化",
+          "phaseTone": "p5",
+          "label": "约束错误",
+          "note": "架构→类型→Lint/CI→测试设门禁并证明拦错",
+          "refs": ["skill/correct"]
+        }
+      },
+      {
+        "id": "p5-2",
+        "type": "step",
+        "label": "复盘环境",
+        "x": 930,
+        "y": 1090,
+        "data": {
+          "phase": "PHASE 05 · 工程进化",
+          "phaseTone": "p5",
+          "label": "复盘环境",
+          "note": "排查导航、门禁与工具缺口，并将经验路由回已有技能",
+          "refs": ["skill/retro", "skill/reflect"]
+        }
+      },
+      {
+        "id": "p5-3",
+        "type": "step",
+        "label": "清理规则",
+        "x": 1280,
+        "y": 1090,
+        "data": {
+          "phase": "PHASE 05 · 工程进化",
+          "phaseTone": "p5",
+          "label": "清理规则",
+          "note": "删已被机制替代的重复提醒，盲测消融验证",
+          "refs": ["skill/no-prose"]
+        }
+      },
+      {
+        "id": "p5-4",
+        "type": "step",
+        "label": "改善架构",
+        "x": 1630,
+        "y": 1090,
+        "data": {
+          "phase": "PHASE 05 · 工程进化",
+          "phaseTone": "p5",
+          "label": "改善架构",
+          "note": "扫描热点生成候选架构报告，演进清晰深模块边界",
+          "refs": ["skill/improve-codebase-architecture", "skill/codebase-design"]
+        }
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "label": "交付闭环",
+        "x": 1630,
+        "y": 1336,
+        "data": { "label": "交付闭环", "note": "证据验收通过，工程环境持续变可靠" }
+      }
+    ],
+    "edges": [
+      { "id": "e-11-12", "source": "p1-1", "target": "p1-2", "source_handle": "right-out", "target_handle": "left-in", "label": "复述", "gate": "", "kind": "normal" },
+      { "id": "e-12-13", "source": "p1-2", "target": "p1-3", "source_handle": "right-out", "target_handle": "left-in", "label": "追问", "gate": "", "kind": "normal" },
+      { "id": "e-13-14", "source": "p1-3", "target": "p1-4", "source_handle": "right-out", "target_handle": "left-in", "label": "术语", "gate": "", "kind": "normal" },
+      { "id": "e-p1-p2", "source": "p1-4", "target": "p2-1", "source_handle": "bottom-out", "target_handle": "top-in", "label": "↓ PHASE 02", "gate": "需求边界已对齐", "kind": "true" },
+
+      { "id": "e-21-22", "source": "p2-1", "target": "p2-2", "source_handle": "left-out", "target_handle": "right-in", "label": "讨论记录", "gate": "", "kind": "normal" },
+      { "id": "e-22-23", "source": "p2-2", "target": "p2-3", "source_handle": "left-out", "target_handle": "right-in", "label": "Spec", "gate": "", "kind": "normal" },
+      { "id": "e-p2-p3", "source": "p2-3", "target": "p3-1", "source_handle": "bottom-out", "target_handle": "top-in", "label": "↓ PHASE 03", "gate": "Tickets 依赖清晰", "kind": "true" },
+
+      { "id": "e-31-32", "source": "p3-1", "target": "p3-2", "source_handle": "right-out", "target_handle": "left-in", "label": "验证环境", "gate": "", "kind": "normal" },
+      { "id": "e-32-33", "source": "p3-2", "target": "p3-3", "source_handle": "right-out", "target_handle": "left-in", "label": "红灯测试", "gate": "", "kind": "normal" },
+      { "id": "e-33-34", "source": "p3-3", "target": "p3-4", "source_handle": "right-out", "target_handle": "left-in", "label": "绿灯实现", "gate": "", "kind": "normal" },
+      { "id": "e-34-retry", "source": "p3-4", "target": "p3-3", "source_handle": "loop", "target_handle": "top-in", "label": "↻ 打回修复", "gate": "附复现证据", "kind": "loop" },
+      { "id": "e-p3-p4", "source": "p3-4", "target": "p4-1", "source_handle": "done", "target_handle": "top-in", "label": "✓ PHASE 04", "gate": "证据验收通过", "kind": "true" },
+
+      { "id": "e-41-42", "source": "p4-1", "target": "p4-2", "source_handle": "left-out", "target_handle": "right-in", "label": "Handoff", "gate": "", "kind": "normal" },
+      { "id": "e-42-43", "source": "p4-2", "target": "p4-3", "source_handle": "left-out", "target_handle": "right-in", "label": "接手续作", "gate": "", "kind": "normal" },
+      { "id": "e-p4-p5", "source": "p4-3", "target": "p5-cond", "source_handle": "bottom-out", "target_handle": "top-in", "label": "↓ PHASE 05", "gate": "", "kind": "normal" },
+
+      { "id": "e-5c-51", "source": "p5-cond", "target": "p5-1", "source_handle": "true", "target_handle": "left-in", "label": "IF 进化", "gate": "同类错误 ≥ 2 次", "kind": "false" },
+      { "id": "e-5c-end", "source": "p5-cond", "target": "end", "source_handle": "false", "target_handle": "left-in", "label": "ELSE 直接完成", "gate": "", "kind": "true" },
+      { "id": "e-51-52", "source": "p5-1", "target": "p5-2", "source_handle": "right-out", "target_handle": "left-in", "label": "约束", "gate": "", "kind": "normal" },
+      { "id": "e-52-53", "source": "p5-2", "target": "p5-3", "source_handle": "right-out", "target_handle": "left-in", "label": "复盘", "gate": "", "kind": "normal" },
+      { "id": "e-53-54", "source": "p5-3", "target": "p5-4", "source_handle": "right-out", "target_handle": "left-in", "label": "清理", "gate": "", "kind": "normal" },
+      { "id": "e-54-end", "source": "p5-4", "target": "end", "source_handle": "bottom-out", "target_handle": "top-in", "label": "闭环", "gate": "", "kind": "normal" }
+    ]
+  }
+}

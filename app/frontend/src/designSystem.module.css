@@ -1,0 +1,26 @@
+.design { padding: 24px var(--reader-space) 30px; border-bottom: 1px solid var(--line); }
+.design section + section { margin-top: 28px; }
+.design h2 { margin: 0 0 8px; font-size: 21px; scroll-margin-top: 20px; }
+.design h2:target { color: var(--accent); }
+.design p { margin: 0 0 14px; color: var(--muted); line-height: 1.6; }
+.swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 0; margin: 0; list-style: none; }
+.swatches button { display: block; width: 100%; height: 100%; padding: 4px; text-align: left; background: var(--panel); border-radius: 11px; box-shadow: var(--hub-shadow); }
+.swatches button:hover { border-color: var(--accent); }
+.sample { display: block; height: 40px; border: 1px solid var(--line); border-radius: 7px; }
+.token { display: grid; gap: 4px; padding: 8px 6px 4px; font-size: 13px; overflow-wrap: anywhere; }
+.token > span { color: var(--muted); }
+.token .value { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; color: var(--accent); }
+.value code { font-family: Consolas, monospace; user-select: text; }
+.design .copyStatus { margin: 8px 0 0; color: var(--accent); font-size: 13px; }
+.preview { display: block; width: 100%; height: 570px; border: 1px solid var(--line); border-radius: 8px; background: var(--background); }
+.prototypeActions { display: flex; flex-wrap: wrap; gap: 12px; }
+.prototypeActions a { color: var(--accent); text-underline-offset: 3px; }
+
+@media (max-width: 1000px) {
+  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .design { padding-block: 20px; }
+  .preview { height: 620px; }
+}

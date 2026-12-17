@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Hub · 图标方案对比预览（4 套方案）</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="" />
+  <style>
+    :root {
+      --bg: #f7f8fc;
+      --paper: #ffffff;
+      --ink: #20253b;
+      --muted: #59647e;
+      --accent: #5546bf;
+      --primary: #ffe592;
+      --raised: #efedff;
+      --line: #dce1ef;
+      --cream: #fff9e7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 28px 24px 64px;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+    .header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-group {
+      display: inline-flex;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .pill-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .hint-bar {
+      background: var(--cream);
+      border: 1px solid #f0dc98;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: #4b3d16;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .card.recommended {
+      border-color: var(--accent);
+      box-shadow: 0 8px 28px rgba(85, 70, 191, 0.1);
+    }
+    .card.active-tab {
+      box-shadow: 0 0 0 3px rgba(85, 70, 191, 0.22);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--raised);
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .badge.gold {
+      background: #fff2c2;
+      color: #6b4e00;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-desc {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .try-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .try-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--raised);
+    }
+    .try-btn.is-live {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .showcase {
+      display: grid;
+      grid-template-columns: 124px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 16px;
+      border-radius: 12px;
+      background: #f4f6fb;
+      border: 1px solid var(--line);
+    }
+    .showcase.dark-stage {
+      background: #101827;
+      border-color: #27344f;
+      color: #edf2ff;
+    }
+    .hero-icon {
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 6px 18px rgba(24, 30, 56, 0.08);
+    }
+    .showcase.dark-stage .hero-icon {
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .sizes {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .size-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .showcase.dark-stage .size-item {
+      color: #9fb0cf;
+    }
+    .size-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(128, 138, 168, 0.12);
+      border-radius: 6px;
+      padding: 4px;
+    }
+    .previews {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mock-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    /* 模拟浏览器标签栏 */
+    .browser-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .tab-bar {
+      border-radius: 9px;
+      padding: 6px 8px 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .tab-bar.light {
+      background: #dfe4ee;
+      border: 1px solid #cdd4e3;
+    }
+    .tab-bar.dark {
+      background: #1b2232;
+      border: 1px solid #2b354d;
+    }
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 7px 7px 0 0;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tab-bar.light .tab {
+      background: #ffffff;
+      color: #20253b;
+    }
+    .tab-bar.dark .tab {
+      background: #2a344b;
+      color: #eef3ff;
+    }
+    /* 模拟 Agent Hub 顶栏 */
+    .hub-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: #20253b;
+      font-size: 13px;
+    }
+    .hub-topbar.sea {
+      background: #f0f6fb;
+      border-color: #d1e1ef;
+      color: #152f49;
+    }
+    .hub-topbar.night {
+      background: #141e33;
+      border-color: #2d3d61;
+      color: #edf2ff;
+    }
+    .hub-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+    .hub-nav-dots {
+      display: flex;
+      gap: 6px;
+      font-size: 12px;
+      opacity: 0.72;
+    }
+    .hub-nav-dots span {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(128, 138, 168, 0.14);
+    }
+    .fusion-note {
+      font-size: 12.5px;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      color: #3b2d7a;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .fusion-note ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+    .section {
+      margin-top: 28px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .section h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .deliverables {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      font-size: 13px;
+    }
+    @media (max-width: 820px) {
+      .deliverables { grid-template-columns: 1fr; }
+    }
+    .deliv-box {
+      background: #f8f9fd;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .deliv-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .deliv-box code {
+      font-size: 12px;
+      background: #eceff7;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Agent Hub · 品牌与网页端图标设计方案</h1>
+        <p>4 套实质差异方案对比（3 套独立造型 + 1 套融合优选），支持点击实时替换当前浏览器标签页 Favicon 进行 16px 实测。</p>
+      </div>
+      <div class="toolbar">
+        <div class="pill-group" role="group" aria-label="背景模式">
+          <button class="pill-btn active" data-stage="light">浅色画布</button>
+          <button class="pill-btn" data-stage="dark">深夜画布</button>
+        </div>
+        <div class="pill-group" role="group" aria-label="顶栏主题">
+          <button class="pill-btn active" data-theme="sun">晨光黄</button>
+          <button class="pill-btn" data-theme="sea">海盐蓝</button>
+          <button class="pill-btn" data-theme="night">深夜蓝</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="hint-bar">
+      <span>💡 <strong>实测提示：</strong>点击任意卡片右上角「试戴标签页图标」，抬头查看浏览器标签栏即可验证 16×16 真实清晰度。当前标签页显示：<strong id="live-name">方案 D · 星枢棱晶</strong></span>
+      <span>未获确认前不改动正式业务代码</span>
+    </div>
+
+    <div class="grid" id="cards"></div>
+
+    <section class="section">
+      <h2>确认方案后的全套落地范围</h2>
+      <div class="deliverables">
+        <div class="deliv-box">
+          <strong>1. 网页端 Favicon 与 PWA 图标</strong>
+          替换 <code>app/frontend/index.html</code> 的空图标占位，补齐 <code>favicon.svg</code>、<code>favicon.ico</code>（16/32/48px）、<code>apple-touch-icon.png</code>（180px）、<code>site.webmanifest</code>，并在后端 <code>app.py</code> 放行根路径访问。
+        </div>
+        <div class="deliv-box">
+          <strong>2. 顶栏品牌 Logo 与离线文档</strong>
+          同步更新 <code>App.vue</code> 顶栏左上角品牌图标，并为离线项目中枢 <code>docs/project-hub.html</code>（模板）与脱敏原型内联同一套 SVG Favicon。
+        </div>
+        <div class="deliv-box">
+          <strong>3. 项目与 Windows 桌面图标资产</strong>
+          沉淀到 <code>assets/</code> 目录：<code>icon.svg</code>、多分辨率 <code>icon.ico</code>（16~256px）、<code>icon-256.png</code>、<code>icon-512.png</code>，供桌面快捷方式、任务栏及控制台直接选用。
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PROPOSALS = [
+      {
+        id: 'A',
+        badge: '方案 A · 独立概念',
+        title: '星核轨道 · Stellar Core',
+        desc: '直接呼应 Agent Hub 标志性的「星图 Star Map」主界面：深靛圆角底板上悬浮发光四芒星核与双交叉星环，三颗卫星节点代表 Prompts / Skills / MCP 分发。',
+        recommended: false,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="bgA" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2c2566"/>
+              <stop offset="100%" stop-color="#131932"/>
+            </linearGradient>
+            <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffe592" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#f5c451" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#5546bf" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#bgA)"/>
+          <circle cx="32" cy="32" r="20" fill="url(#glowA)"/>
+          <ellipse cx="32" cy="32" rx="21" ry="9.5" transform="rotate(-32 32 32)" stroke="#9fb2ff" stroke-width="2.6" stroke-opacity="0.85"/>
+          <ellipse cx="32" cy="32" rx="21" ry="9.5" transform="rotate(32 32 32)" stroke="#c7b8ff" stroke-width="2.6" stroke-opacity="0.72"/>
+          <path d="M32 18.5L35.4 28.6L45.5 32L35.4 35.4L32 45.5L28.6 35.4L18.5 32L28.6 28.6Z" fill="#ffe592"/>
+          <circle cx="16.5" cy="21" r="3.2" fill="#7dd3fc"/>
+          <circle cx="48.5" cy="22" r="3.2" fill="#c4b5fd"/>
+          <circle cx="46" cy="45" r="3.2" fill="#6ee7b7"/>
+        </svg>`
+      },
+      {
+        id: 'B',
+        badge: '方案 B · 独立概念',
+        title: '棱镜记忆层 · Memory Prism',
+        desc: '脱胎于现有顶栏三层菱形图标并进行体块化升级：等轴测三层浮空晶格叠层，顶层晨光金代表核心记忆与提示词，中底层深紫蓝代表技能库与多端适配层。',
+        recommended: false,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="topB" x1="12" y1="10" x2="52" y2="30" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fff0b3"/>
+              <stop offset="100%" stop-color="#f2b84b"/>
+            </linearGradient>
+            <linearGradient id="midB" x1="12" y1="24" x2="52" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6c5ce7"/>
+              <stop offset="100%" stop-color="#4834b8"/>
+            </linearGradient>
+            <linearGradient id="botB" x1="12" y1="36" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#31417a"/>
+              <stop offset="100%" stop-color="#1b2447"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="56" height="56" rx="15" fill="#f7f8fc" stroke="#d5dcf0" stroke-width="2"/>
+          <path d="M32 35L51 44.5L32 54L13 44.5Z" fill="url(#botB)"/>
+          <path d="M32 23.5L51 33L32 42.5L13 33Z" fill="url(#midB)"/>
+          <path d="M32 12L51 21.5L32 31L13 21.5Z" fill="url(#topB)" stroke="#b57c18" stroke-width="1.4" stroke-linejoin="round"/>
+          <circle cx="32" cy="21.5" r="3.4" fill="#20253b"/>
+        </svg>`
+      },
+      {
+        id: 'C',
+        badge: '方案 C · 独立概念',
+        title: '六边中枢徽章 · Hexa Hub',
+        desc: '极简现代开发者工具风格：粗实几何六边形外框代表六大功能模块，内部以对称中枢节点连接三向通路（隐含字母 A 与 Hub 拓扑），16px 下线条最锐利。',
+        recommended: false,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="bgC" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#5546bf"/>
+              <stop offset="100%" stop-color="#2e2678"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 5L54 17.7V46.3L32 59L10 46.3V17.7Z" fill="url(#bgC)"/>
+          <path d="M32 13L47 21.7V42.3L32 51L17 42.3V21.7Z" stroke="#a5b4fc" stroke-width="2.2" stroke-opacity="0.5"/>
+          <path d="M32 18L20 43M32 18L44 43M24.5 34.5H39.5" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="18" r="4.2" fill="#ffe592"/>
+          <circle cx="20" cy="43" r="3.8" fill="#ffffff"/>
+          <circle cx="44" cy="43" r="3.8" fill="#ffffff"/>
+        </svg>`
+      },
+      {
+        id: 'D',
+        badge: '方案 D · 融合优选（推荐）',
+        title: '星枢棱晶 · Stellar Prism Hub',
+        desc: '融合前三套核心优点：深靛圆角底板保证浅/深色标签栏通吃，外层几何六边星框承载中枢拓扑，内层双色菱形棱镜点亮晨光金星核。',
+        recommended: true,
+        fusion: [
+          '融合 <strong>方案 A</strong> 的「晨光金四芒星核」，紧扣星图主视觉与 AI 智能核心；',
+          '融合 <strong>方案 B</strong> 的「菱形记忆棱镜与金紫撞色」，延续品牌基因且层次鲜明；',
+          '融合 <strong>方案 C</strong> 的「圆角外框 + 粗实六边居中构图」，16px 标签页下边缘锐利不发虚。'
+        ],
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="bgD" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4e40b8"/>
+              <stop offset="55%" stop-color="#2c266e"/>
+              <stop offset="100%" stop-color="#171b38"/>
+            </linearGradient>
+            <linearGradient id="ringD" x1="14" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#d8ccff"/>
+              <stop offset="100%" stop-color="#8b9eff"/>
+            </linearGradient>
+            <linearGradient id="starD" x1="22" y1="20" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fff4c2"/>
+              <stop offset="100%" stop-color="#f6c445"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#bgD)"/>
+          <path d="M32 12L49 21.8V42.2L32 52L15 42.2V21.8Z" stroke="url(#ringD)" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M32 19L45 32L32 45L19 32Z" fill="#6254d8" fill-opacity="0.45" stroke="#c8bfff" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M32 20.5L35.2 28.8L43.5 32L35.2 35.2L32 43.5L28.8 35.2L20.5 32L28.8 28.8Z" fill="url(#starD)"/>
+          <circle cx="32" cy="12" r="2.8" fill="#ffe592"/>
+          <circle cx="49" cy="42.2" r="2.6" fill="#93c5fd"/>
+          <circle cx="15" cy="42.2" r="2.6" fill="#86efac"/>
+        </svg>`
+      }
+    ];
+
+    let liveId = 'D';
+    let stageMode = 'light';
+    let topbarTheme = 'sun';
+
+    function svgDataUrl(svg) {
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+    }
+
+    function applyFavicon(id) {
+      const p = PROPOSALS.find(x => x.id === id) || PROPOSALS[3];
+      liveId = p.id;
+      document.getElementById('dynamic-favicon').href = svgDataUrl(p.svg);
+      document.getElementById('live-name').textContent = `方案 ${p.id} · ${p.title.split(' · ')[0]}`;
+      render();
+    }
+
+    function render() {
+      const wrap = document.getElementById('cards');
+      wrap.innerHTML = PROPOSALS.map(p => {
+        const uri = svgDataUrl(p.svg);
+        const isLive = p.id === liveId;
+        const fusionHtml = p.fusion
+          ? `<div class="fusion-note"><strong>融合优点说明：</strong><ul>${p.fusion.map(i => `<li>${i}</li>`).join('')}</ul></div>`
+          : '';
+        return `
+          <article class="card ${p.recommended ? 'recommended' : ''} ${isLive ? 'active-tab' : ''}">
+            <div class="card-head">
+              <div>
+                <span class="badge ${p.recommended ? 'gold' : ''}">${p.badge}</span>
+                <h2 class="card-title">${p.title}</h2>
+                <p class="card-desc">${p.desc}</p>
+              </div>
+              <button class="try-btn ${isLive ? 'is-live' : ''}" data-pick="${p.id}">
+                ${isLive ? '✓ 已应用到本页标签' : '试戴标签页图标'}
+              </button>
+            </div>
+
+            <div class="showcase ${stageMode === 'dark' ? 'dark-stage' : ''}">
+              <div class="hero-icon">
+                <img src="${uri}" width="88" height="88" alt="${p.title}" />
+              </div>
+              <div class="sizes">
+                ${[64, 48, 32, 24, 16].map(sz => `
+                  <div class="size-item">
+                    <div class="size-box"><img src="${uri}" width="${sz}" height="${sz}" alt="${sz}px" /></div>
+                    <span>${sz}px</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            ${fusionHtml}
+
+            <div class="previews">
+              <div>
+                <div class="mock-label">浏览器标签页实测（16px 浅色 / 暗黑）</div>
+                <div class="browser-tabs">
+                  <div class="tab-bar light">
+                    <div class="tab"><img src="${uri}" width="16" height="16" alt="" /><span>星图 Star Map · Agent Hub</span></div>
+                  </div>
+                  <div class="tab-bar dark">
+                    <div class="tab"><img src="${uri}" width="16" height="16" alt="" /><span>星图 Star Map · Agent Hub</span></div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="mock-label">网页顶栏 Logo 效果（26px）</div>
+                <div class="hub-topbar ${topbarTheme}">
+                  <div class="hub-brand">
+                    <img src="${uri}" width="26" height="26" alt="" />
+                    <span>Agent Hub</span>
+                  </div>
+                  <div class="hub-nav-dots">
+                    <span>星图</span>
+                    <span>提示词</span>
+                    <span>技能</span>
+                    <span>MCP</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      wrap.querySelectorAll('[data-pick]').forEach(btn => {
+        btn.addEventListener('click', () => applyFavicon(btn.dataset.pick));
+      });
+    }
+
+    document.querySelectorAll('[data-stage]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stageMode = btn.dataset.stage;
+        document.querySelectorAll('[data-stage]').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        topbarTheme = btn.dataset.theme;
+        document.querySelectorAll('[data-theme]').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+
+    applyFavicon('D');
+  </script>
+</body>
+</html>

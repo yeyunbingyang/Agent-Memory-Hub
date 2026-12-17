@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-memory-hub.local/schemas/project-spec.schema.json",
+  "title": "Project Architecture Specification",
+  "description": "Declarative project profile for architecture contracts, capabilities, ports, and legacy exceptions.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "architecture"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "architecture": {
+      "type": "string",
+      "enum": [
+        "fullstack-dual-mode",
+        "ai-agent",
+        "browser-extension",
+        "multi-direction-portal",
+        "nested-plugin"
+      ]
+    },
+    "frontend": {
+      "type": "string",
+      "enum": ["react-vite", "vue-vite", "nextjs", "vanilla", "none"]
+    },
+    "backend": {
+      "type": "string",
+      "enum": ["python", "java", "rust", "node", "none"]
+    },
+    "desktopShell": {
+      "type": "string",
+      "enum": ["tauri", "electron", "none"]
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "project-hub",
+          "file-visualizer",
+          "domain-glossary",
+          "media-store",
+          "tab-auto-shutdown",
+          "system-tray"
+        ]
+      }
+    },
+    "ports": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1024,
+        "maximum": 65535
+      }
+    },
+    "launcher": {
+      "type": "object",
+      "description": "Declarative contract for the standalone Tauri 2 Launch & Git Manager (0-black-window control).",
+      "required": ["runner", "actions"],
+      "additionalProperties": false,
+      "properties": {
+        "runner": { "type": "string", "minLength": 1 },
+        "nonInteractiveFlag": { "type": "string", "default": "-NonInteractive" },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["start-webui", "start", "stop-webui", "check-env", "install-env", "build-exe"]
+          }
+        },
+        "pidFile": { "type": "string" },
+        "healthUrl": { "type": "string" },
+        "shutdownUrl": { "type": "string" }
+      }
+    },
+    "git": {
+      "type": "object",
+      "description": "Declarative Git metadata for quick branch/pull/commit management and AI remote guardrails.",
+      "additionalProperties": false,
+      "properties": {
+        "defaultBranch": { "type": "string", "minLength": 1 },
+        "aiBranchPrefix": { "type": "string", "default": "ai/" },
+        "pullStrategy": { "type": "string", "enum": ["rebase-autostash", "ff-only", "merge"] }
+      }
+    },
+    "exceptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "runtime_dirs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "scripts_dir": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allow_root_dirs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "allow_nested_git": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "check_template_kebab": {
+          "type": "boolean"
+        },
+        "allow_missing_icons": {
+          "type": "boolean"
+        },
+        "allow_hardcoded_c_files": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

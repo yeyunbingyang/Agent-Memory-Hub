@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "id": "toolorbit-legacy-example",
+  "name": "ToolOrbit Legacy Compatibility Profile Example",
+  "architecture": "fullstack-dual-mode",
+  "frontend": "react-vite",
+  "backend": "rust",
+  "desktopShell": "tauri",
+  "capabilities": [
+    "project-hub"
+  ],
+  "ports": {
+    "webui": 1421
+  },
+  "exceptions": {
+    "runtime_dirs": [".runtime", "data"],
+    "scripts_dir": "script",
+    "allow_nested_git": ["modules/apps/private"],
+    "allow_root_dirs": ["dist"]
+  }
+}

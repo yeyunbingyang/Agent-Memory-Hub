@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0",
+  "project": {
+    "id": "agent-memory-hub",
+    "name": "Agent Memory Hub",
+    "summary": "本机运行的 Agent 资产管理、项目知识组织、工作流画布与平台分发工作台",
+    "version": "1.0"
+  },
+  "output": {
+    "htmlPath": "docs/project-hub.html",
+    "inlineLimitKb": 512
+  },
+  "sections": {
+    "overview": "README.md",
+    "prd": [
+      "docs/PRD.md",
+      "docs/OFFLINE_PROJECT_HUB_PRD.md"
+    ],
+    "buildLog": "docs/BUILD_LOG.md",
+    "design": "docs/design.md",
+    "techRoadmap": "docs/TECH_ROADMAP.md",
+    "glossary": "docs/GLOSSARY.md",
+    "architecture": [
+      "docs/ARCHITECTURE.md",
+      "docs/SCHEMA_API.md"
+    ],
+    "operations": [
+      "docs/TESTING.md",
+      "docs/RUNBOOK.md",
+      "docs/GIT_WORKFLOW.md"
+    ],
+    "agents": "AGENTS.md"
+  },
+  "workflows": [
+    {
+      "path": "data/workflows/git-workflow/workflow.json",
+      "title": "Git 提交与推送分支泳道流程",
+      "group": "工程协作",
+      "companionDoc": "docs/GIT_WORKFLOW.md"
+    },
+    {
+      "path": "data/workflows/dev/workflow.json",
+      "title": "五阶段开发工作流（MAKING SOFTWARE）",
+      "group": "工程协作"
+    }
+  ],
+  "prototypes": [
+    {
+      "path": "docs/prototypes/agent-memory-hub.html",
+      "title": "全站完整脱敏原型副本（1:1 真实前端编译）",
+      "role": "prototype-active",
+      "tags": ["完整原型", "风格样张", "自动同步"]
+    }
+  ],
+  "skills": [
+    {
+      "name": "no-prose",
+      "library": "backnotprop/pstack",
+      "purpose": "将文档规范转化为自动化合规体检与单元测试硬门禁"
+    },
+    {
+      "name": "domain-modeling",
+      "library": "mattpocock/skills",
+      "purpose": "维护统一领域词汇表 docs/GLOSSARY.md 并反哺 AI 上下文"
+    },
+    {
+      "name": "mermaid-visualizer / excalidraw-diagram",
+      "library": "axtonliu/axton-obsidian-visual-skills",
+      "purpose": "支持架构图、流程图与泳道画布图形化可视化"
+    },
+    {
+      "name": "obsidian-bases",
+      "library": "kepano/obsidian-skills",
+      "purpose": "启发离线项目中枢的全局多维筛选与结构化视图"
+    },
+    {
+      "name": "frontend-design",
+      "library": "anthropics/skills",
+      "purpose": "指导前端设计三件套的风格样张与交互原型分离"
+    }
+  ],
+  "extra": {
+    "scanDir": "docs/extra",
+    "overrides": [
+      {
+        "path": "docs/CHANGELOG.md",
+        "title": "版本变更记录（CHANGELOG）",
+        "group": "版本与审查",
+        "order": 10
+      },
+      {
+        "path": "docs/DELETION_AUDIT.md",
+        "title": "删除与解除关联审查",
+        "group": "版本与审查",
+        "order": 11
+      }
+    ]
+  },
+  "audit": {
+    "ignoreGlobs": [
+      ".git/**",
+      ".venv/**",
+      "node_modules/**",
+      "dist/**",
+      "runtime/**",
+      "__pycache__/**",
+      "docs/third_party/**"
+    ],
+    "checkBrokenLinks": true
+  },
+  "git": {
+    "enabled": false,
+    "workflowDoc": "docs/GIT_WORKFLOW.md",
+    "workflowCanvas": "data/workflows/git-workflow/workflow.json"
+  }
+}

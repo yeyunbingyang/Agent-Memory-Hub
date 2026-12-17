@@ -1,0 +1,26 @@
+# --- Python ---
+/.venv/
+__pycache__/
+*.py[cod]
+/.pytest_cache/
+
+# --- Frontend ---
+/app/frontend/node_modules/
+/app/frontend/dist/
+/web/node_modules/
+/web/dist/
+
+# --- Runtime (blanket ignore, keep README.md tracked) ---
+/runtime/*
+!/runtime/README.md
+!/runtime/.gitkeep
+
+# --- Registry temp files & local secrets ---
+/data/registry/.*.tmp
+/registry/.*.tmp
+.env
+.env.*
+!.env.example
+*.local
+*.log
+/app/frontend/dist-pages/

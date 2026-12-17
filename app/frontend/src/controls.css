@@ -1,0 +1,240 @@
+/* 跨模块控件、布局、动效和窄屏规则 */
+.hub-failures{background:var(--tone-blush);border:1px solid var(--tone-redline);border-radius:12px;padding:8px 16px;margin:10px 0 14px}
+.hub-failures>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--tone-red)}
+.hub-failures span{margin-right:auto}
+.hub-failures strong{overflow-wrap:anywhere}
+#app .hub-failures button{background:var(--tone-paper);border:1px solid var(--tone-redline);padding:4px 10px;min-height:34px;border-radius:9px}
+.hub-summary a{color:var(--accent);text-underline-offset:3px}
+
+:root{--background:var(--tone-bg);--muted:var(--tone-muted);--raised:var(--tone-raised);--line:var(--tone-line);--hub-shadow:0 2px 5px #20254905;--gutter:clamp(22px,3.6vw,66px);--ease:cubic-bezier(.2,0,0,1);font:14px/22px "Segoe UI","Microsoft YaHei UI",sans-serif}
+#app [data-page]{background:var(--background)}
+#app [data-page]>header{padding-inline:max(var(--gutter),calc((100% - 1680px)/2 + var(--gutter)))}
+#app [data-page]>main{margin:auto;max-width:1680px;padding:26px var(--gutter) 52px}
+#app main>[class*=_pageHeader_],#app main>.head{padding:0;min-height:44px;border:0;margin:0 0 22px}
+#app main h1:not(article h1){font-size:30px;line-height:40px;letter-spacing:-.03em}
+#app main h1 small{font-size:17px;font-weight:400;color:var(--muted);letter-spacing:0}
+#app main>[class*=_pageHeader_] a,main [class*=_toolbar_] a{font-size:14px;color:var(--accent);text-decoration:none;margin-right:10px}
+#app main>[class*=_pageHeader_] a:hover, main [class*=_toolbar_] a:hover{text-decoration:underline}
+button,a,tr,li,input,select,.card{transition:background-color .1s,border-color .1s,color .1s,box-shadow .1s}
+body button:not(:disabled):active,body a:active{transform:none!important}
+body :focus-visible{outline:2px solid var(--tone-accent)!important;outline-offset:2px}
+body nav a:focus-visible,body [role=group] button:focus-visible{outline-offset:-2px}
+button[draggable=true]{cursor:grab}
+.hub-drop{box-shadow:inset 2px 0 var(--accent)!important}
+main[class*=_page_] :is(button,select):not([role=switch],[class*=_templateName_],[class*=_card_],[class*=_iconButton_],[class*=_menuButton_], [class*=_column_] button){border-radius:10px;min-height:36px}
+body main button[class*=_primary_],#app .skillsUI .primary{border:1px solid var(--tone-ink);border-radius:10px;min-height:36px;padding-inline:14px;background:var(--hub-yellow);box-shadow:0 2px 0 var(--tone-ink)}
+body main button[class*=_primary_]:active,#app .skillsUI .primary:active{box-shadow:none}
+#app [class*=_tabs_]{border:none;background:none;padding:0;gap:6px;max-width:100%;overflow:auto;border-radius:10px}
+#app [class*=_tabs_] button{border:0;border-radius:9px;white-space:nowrap;min-height:32px;padding:4px 12px;color:var(--muted)}
+#app [class*=_tabs_] button[aria-pressed=true]{background:var(--tone-raised);color:var(--tone-accent);font-weight:600}
+body [class*=_matrix_] tbody td,body [class*=_list_]>li{border-color:var(--tone-line)}
+body [class*=_matrix_] thead{background:var(--tone-soft)}
+@media(hover:hover) and (pointer:fine){
+#app main :is(tbody tr,[class*=_list_]>li,.card):hover,#app [class*=_tabs_] button:hover:not([aria-pressed=true]){background:var(--tone-hover)}
+#app main button:not(:disabled,[aria-checked],[aria-pressed=true],[class*=_primary_],.primary,.active,.hub-copied):hover{border-color:var(--tone-stroke);color:var(--accent)}
+}
+#app main :is(tbody tr,.card):has(input[type=checkbox]:checked){background:var(--tone-raised);box-shadow:inset 2px 0 var(--tone-accent)}
+body input[type=checkbox]::before{transition:opacity .12s}
+body input[type=search]{font-size:13px;min-height:38px;border-radius:10px}
+#app [class*=_search_]{position:relative;max-width:354px}
+#app [class*=_search_] input{padding-left:36px;border:1px solid var(--tone-field)}
+[class*=_search_]::before{position:absolute;content:'';width:9px;height:9px;border:1.6px solid var(--muted);border-radius:50%;top:12px;left:14px;pointer-events:none}
+[class*=_search_]::after{position:absolute;content:'';width:6px;height:1.5px;background:var(--muted);rotate:45deg;top:23px;left:23px;pointer-events:none}
+input[type=search]::-webkit-search-cancel-button{cursor:pointer}
+.hub-end,.hub-line,.hub-open,.hub-agents button,#interactionPanel label{display:flex;align-items:center;gap:8px}
+.hub-end{justify-self:end;gap:18px}
+.hub-open{border:0;background:none;color:var(--muted);font-size:13px;padding:6px;border-radius:10px;white-space:nowrap}
+.hub-open:hover,.hub-open.configured{background:var(--raised);color:var(--accent)}
+.hub-line{justify-content:space-between}
+#interactionPanel{inset:68px max(12px,var(--gutter)) auto auto;width:min(347px,95vw);margin:0;border-radius:18px;border:1px solid var(--line);padding:16px 20px;background:var(--tone-paper);color:var(--hub-ink);box-shadow:0 15px 48px #23244022;font-size:13px;max-height:80dvh}
+#interactionPanel strong{font-size:16px}
+#interactionPanel p{color:var(--muted);margin:6px 0 14px;overflow-wrap:anywhere}
+#interactionPanel section{padding-block:10px;border-top:1px solid var(--line)}
+#interactionPanel section p{margin:2px 0}
+#interactionPanel a{color:var(--accent);text-decoration:none}
+#interactionPanel label{margin:14px 0;cursor:pointer}
+#interactionPanel button,.hub-toast button{min-height:32px;border-radius:9px;padding:4px 10px;background:var(--tone-paper);color:var(--hub-ink)}
+#interactionPanel [aria-pressed=true]{color:var(--accent);border-color:var(--tone-accent);background:var(--raised)}
+.hub-toast,main>p[class*=_status_][role=status],.hub-library>p[role=status]{position:fixed;inset:auto 24px 24px auto;z-index:20;padding:12px 18px;border-radius:13px;background:#252740;color:white;box-shadow:0 8px 23px #21253929;max-width:calc(100vw - 48px);font-size:14px;overflow-wrap:anywhere;margin:0;animation:appear .14s var(--ease)}
+.hub-toast.waiting{background:var(--tone-cream);color:var(--tone-amber);border:1px solid #ecd587}
+.hub-toast button{margin-left:10px}
+.hub-agents,.hub-library{background:var(--tone-paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--hub-shadow)}
+.hub-agents{padding:13px 20px}
+.hub-agents button[draggable] span:not(.logo){width:0;opacity:0;position:absolute;margin-left:-12px}
+.hub-agents button[draggable]:hover span:not(.logo){opacity:1}
+.hub-agents button i{margin-right:0;background:#a2abc1}
+.hub-agents button i[class*=_connected_]{background:var(--tone-good)}
+.hub-agents>button:last-child{border:0;background:none;padding:4px;color:var(--muted)}
+.hub-library>[class*=_toolbar_]{margin:0;border:0;box-shadow:none;border-radius:0;border-bottom:1px solid var(--tone-line);padding:14px 20px}
+.hub-library>.hub-agents{border-radius:16px 16px 0 0;padding-block:12px}
+.hub-library>[class*=_toolbar_]:has([class*=_target_]){padding-block:5px;background:var(--tone-soft)}
+.hub-library [class*=_target_]{border:0;background:transparent;color:var(--muted);padding:0}
+.hub-library [class*=_matrix_]{border:0;border-radius:0 0 16px 16px;box-shadow:none}
+.hub-library [class*=_list_]>li{padding:17px 20px;gap:14px}
+.hub-library .hub-info{flex:1 1 310px;min-width:0;position:relative}
+.hub-info:has(.hub-glyph){padding-left:58px}
+.hub-glyph{padding:10px;position:absolute;left:0;top:50%;margin-top:-21px;background:var(--tone-raised);border-radius:12px;color:var(--accent)}
+.hub-glyph[data-symbol=brief]{color:#826009;background:#fff5cc}
+.hub-glyph[data-symbol=design]{color:#a45440;background:#fcece6}
+.hub-glyph[data-symbol=research]{color:#197863;background:#e1f5ee}
+.hub-glyph[data-symbol=weekly]{color:#3869b6;background:#e8f1ff}
+#app .hub-info button{font-size:16px;line-height:24px;color:var(--hub-ink);font-weight:650;vertical-align:middle}
+#app .hub-info button:hover{color:var(--accent)}
+.hub-info p:empty{display:none}
+.hub-info p{font-size:14px;margin:5px 0 0}
+.hub-version{font-size:12px;color:var(--muted);background:var(--tone-soft);padding:2px 8px;vertical-align:middle;border-radius:6px;margin-left:9px}
+.hub-break{flex:0 0 100%;height:0}
+#app .hub-info+div:has(.hub-break){justify-content:flex-end;max-width:535px;gap:4px 8px;flex-shrink:1}
+#app .hub-info+div:has(.hub-break) button{min-height:34px;font-size:13px;padding:5px 13px}
+#app .hub-info+div:has(.hub-break) button:first-child{border-color:var(--tone-stroke);background:var(--tone-hover);font-weight:600;color:var(--accent)}
+#app .hub-info+div .hub-break~button,#app .hub-library>[class*=_toolbar_]:has([class*=_target_]) [class*=_rowActions_] button{min-height:24px;padding:1px 4px;background:transparent;border:0;border-radius:5px;color:var(--muted)}
+#app .hub-library>[class*=_toolbar_]:has([class*=_target_]) [class*=_rowActions_] button{color:var(--accent);min-height:34px}
+#app .hub-info+div .hub-break~button:last-child{margin-left:8px;color:var(--danger)}
+#app .hub-info+div .hub-break~button:hover{background:var(--tone-raised);color:var(--accent)}
+#app .hub-info+div .hub-break~button:last-child:hover{background:var(--tone-blush);color:var(--danger)}
+#app button.hub-copied{color:transparent!important;position:relative}
+.hub-copied:after{content:'已复制';position:absolute;inset:0;display:grid;place-items:center;color:var(--tone-good)}
+.hub-summary{font-size:13px;color:var(--muted);margin:14px 0}
+.hub-summary strong{color:var(--hub-ink)}
+#app dialog[class*=_drawer_]{width:min(570px,100%);--slide:12px}
+#app dialog[class*=_promptDrawer_]{width:min(820px,100%)}
+#app dialog[class*=_leftDrawer_]{--slide:-12px}
+dialog[open]{animation:slidePanel .18s var(--ease)}
+dialog[open]::backdrop{animation:appear .18s var(--ease);background:#22253a40}
+@keyframes slidePanel{from{opacity:0;translate:var(--slide,0) 0}}
+@keyframes appear{from{opacity:0}}
+@keyframes floatPanel{from{opacity:0;translate:0 4px}}
+@keyframes barPanel{from{opacity:0;translate:0 6px}}
+:popover-open,[role=menu]{animation:floatPanel .12s var(--ease);border-radius:12px}
+.tray{animation:barPanel .16s var(--ease)}
+#app main:has(.tray){padding-bottom:calc(24px + var(--tray-height,130px))}
+#app button[role=switch]:not(.agent-icon){width:38px;height:22px;min-height:22px;padding:0;border:0;border-radius:14px;background:var(--tone-track);position:relative;flex:none;opacity:1}
+#app button[role=switch]:not(.agent-icon)::before{content:"";position:absolute;width:16px;height:16px;top:3px;left:3px;background:var(--tone-paper);box-shadow:0 1px 3px #22263944;border-radius:50%;transform:translateX(0);transition:transform .15s var(--ease)}
+#app button[role=switch][aria-checked=true]:not(.agent-icon){background:var(--accent)}
+#app button[role=switch][aria-checked=true]:not(.agent-icon)::before{transform:translateX(16px)}
+#app button[role=switch]:not(.agent-icon)::after{content:"";position:absolute;inset:-5px -2px}
+#app button[role=switch]:disabled:not([aria-busy=true]){cursor:not-allowed}
+#app button.agent-icon{min-height:32px;width:32px;height:32px;opacity:1;border-radius:9px}
+#app button.agent-icon[aria-checked=false] .logo{opacity:.8;filter:grayscale(1)}
+#app button.agent-icon[aria-checked=true]{border-color:var(--tone-stroke);background:var(--tone-hover);position:relative}
+#app button.agent-icon[aria-checked=true]::after{content:"";position:absolute;right:2px;bottom:2px;width:6px;height:6px;border:1px solid white;border-radius:50%;background:var(--tone-accent)}
+#app button.agent-icon:disabled:not([aria-busy=true]){border-style:dashed;border-color:var(--tone-field);background:var(--tone-soft)}
+#app button[role=switch][aria-busy=true]{outline:2px dotted var(--tone-accent);outline-offset:2px;cursor:wait}
+#app button[role=switch][data-verify=true]{outline:2px solid #bd740b;outline-offset:2px}
+#app .star{min-width:32px;min-height:32px;transition:color .14s,fill .14s}
+#app .skillsUI .distribution{gap:5px}
+#app main [aria-label="流程步骤"] ol{padding-left:30px;list-style:none;counter-reset:step}
+[aria-label="流程步骤"] li{counter-increment:step;padding:0 0 24px 27px;position:relative;border-left:1px solid var(--tone-stroke)}
+[aria-label="流程步骤"] li:last-child{border-color:transparent;padding-bottom:0}
+[aria-label="流程步骤"] li::before{content:counter(step,decimal-leading-zero);display:grid;place-items:center;position:absolute;left:-16px;top:-3px;width:32px;height:32px;border-radius:50%;border:1px solid var(--tone-stroke);background:var(--tone-raised);color:var(--accent);font-weight:600;font-size:13px}
+[aria-label="流程步骤"] a{display:inline-flex;align-items:center;background:var(--tone-hover);padding:4px 10px;border-radius:8px;color:var(--accent);text-decoration:none}
+[aria-label="流程步骤"] a:is(:hover,:focus-visible){background:var(--tone-raised);text-decoration:underline}
+#app main [class*=_documents_] a[aria-current]{box-shadow:inset 2px 0 var(--tone-accent);border-color:transparent;background:var(--raised)}
+#app main [class*=_markdown_]{max-width:760px;margin:auto}
+[data-page=hub] main>[class*=_header_],[data-page=hub] main>[class*=_workspace_]{max-width:none}
+@media(min-width:1051px){[data-page=hub] main>[class*=_workspace_]{grid-template-columns:224px minmax(0,1fr)}}
+@media(max-width:1250px){:root{--gutter:22px}}
+@media(max-width:1100px){.hub-end{grid-area:1/2}.hub-library>[class*=_toolbar_] .hub-agents{width:100%}}
+@media(max-width:960px){#app .hub-info+div:has(.hub-break){justify-content:flex-start;max-width:none;width:100%}}
+@media(max-width:740px){:root{--gutter:12px}
+#app [data-page]>main{padding-top:18px}
+#app main h1:not(article h1){font-size:25px;line-height:34px}
+#app main>[class*=_pageHeader_],#app main>.head{margin-bottom:14px}
+#app dialog[class*=_drawer_]{--slide:0px}
+.hub-end{gap:5px}
+#app [data-page]>header{gap:5px}
+#app [data-page]>header>a{font-size:15px;gap:6px}
+#app [data-page]>header>a span:first-child{width:28px;flex-basis:28px;height:28px;font-size:11px}
+.hub-open{font-size:12px;padding:4px}
+.hub-library>[class*=_toolbar_],.hub-library [class*=_list_]>li,.hub-agents{padding:12px}
+.hub-agents{gap:6px}
+.hub-library .hub-agents>button:last-child{margin-left:auto}
+#app .hub-info+div:has(.hub-break){gap:4px 5px}
+#app .hub-info+div:has(.hub-break) button{padding-inline:8px}
+#app .hub-info+div .hub-break~button{padding-inline:2px}
+.hub-break{display:none}
+#app .hub-glyph{width:34px;height:34px;padding:8px;top:0;margin:0}
+.hub-info:has(.hub-glyph){padding-left:44px}
+#app [class*=_search_]{max-width:100%}
+#app [class*=_tabs_]{gap:2px}
+#app main>[class*=_pageHeader_] a{margin-right:0;font-size:13px}
+}
+@media(pointer:coarse){#app button.agent-icon,#app .star{width:44px;min-height:44px}#app button[role=switch]:not(.agent-icon)::after{inset:-11px -3px}#app .hub-info+div button{min-height:44px!important}#app .skillsUI .distribution{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.reduce *,.reduce *::before,.reduce *::after,.reduce dialog::backdrop{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+
+.hub-saved,.hub-mode{font-size:13px;font-weight:400;color:var(--tone-good);margin:0 0 0 8px}
+.hub-saved.draft{color:var(--tone-amber)}
+.hub-mode{color:var(--muted);margin:0}
+.hub-error{color:var(--danger)}
+#app [data-page=adapters] form [class*=_pageHeader_]{border:0;padding-bottom:0}
+#app [data-page=adapters] form input[readonly]{background:var(--tone-soft);border-color:transparent;color:var(--tone-muted)}
+#app .hub-info button{text-decoration:none}
+#app .hub-info button:hover{text-decoration:underline}
+#app .hub-bind{color:var(--muted);font-size:12px;text-decoration:none}
+#app .distribution .hub-bind{box-sizing:border-box;position:relative;display:grid;place-items:center;width:32px;height:32px;background:var(--tone-soft);border-radius:9px;border:1px dashed var(--tone-field)}
+#app .distribution .hub-bind .logo{width:16px;height:16px;filter:grayscale(1);opacity:.75}
+.hub-bind small{position:absolute;right:0;bottom:0;line-height:12px;font-size:13px;color:var(--tone-accent)}
+#app .hub-bind:hover{color:var(--accent);background:var(--raised)}
+#app [aria-label="资产统计"] [aria-pressed=true]{box-shadow:inset 2px 0 var(--tone-accent)}
+#app [aria-label="资产统计"] strong{font-variant-numeric:tabular-nums}
+[aria-label="项目共用提示词"] textarea{font:14px/1.8 Consolas,"Microsoft YaHei UI",sans-serif}
+#app [aria-label="项目共用提示词"] footer{position:sticky;bottom:0;padding:10px 0;background:var(--tone-paper)}
+@media(pointer:coarse){#app .distribution .hub-bind{width:44px;height:44px}}
+#app [data-page=tools] .hub-summary{margin:0;text-align:start}
+#app [data-page=tools] main>[class*=_toolbar_]:has(.hub-summary){min-height:38px}
+#app [data-page=tools] [class*=_column_] button:not([role=switch]){padding-inline:5px;min-height:30px;border-radius:8px}
+#app [data-page=tools] [class*=_column_] button+button{margin-left:4px}
+
+.hub-flow{justify-content:flex-start!important}
+#app .hub-flow select{margin-inline-start:4px}
+#app main>[class*=_pageHeader_] button[class*=_primary_]{height:38px}
+#app [data-page=workflows] [aria-label="流程步骤"]>div{padding:24px}
+#app .hub-dep{margin-right:20px;font-variant-numeric:tabular-nums}
+#app [aria-label="资产统计"] button[aria-pressed=true]{position:relative}
+#app [aria-label="资产统计"] button[aria-pressed=true]::after{content:"✓";position:absolute;right:12px;top:9px;color:var(--accent);font-size:14px}
+#app .hub-mode{overflow-wrap:anywhere}
+#app [data-page=registry] [aria-label="资产索引"] a{text-decoration:none}
+#app [data-page=registry] [aria-label="资产索引"] a:hover{text-decoration:underline}
+#app .skillsUI .distribution .agent-icon[aria-checked=true]::after{content:"✓";width:11px;height:11px;font-size:9px;color:white;line-height:10px;bottom:-2px;right:-2px}
+#app .agent-icon[aria-checked=false]{border-color:var(--tone-field);background:var(--tone-paper)}
+#app [data-page=skills] .distribution{position:relative}
+#app [data-page=skills] .distribution:has(button.red){flex-wrap:wrap}
+#app [data-page=adapters] main>section+div[class*=_target_]>div{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#app [data-page=adapters] main>section+div[class*=_target_] p{margin:0}
+#app [aria-label="项目共用提示词"]>div:empty{display:none}
+#app [data-page=skills] .tray{bottom:max(18px,env(safe-area-inset-bottom));max-height:42dvh;overflow:auto;flex-wrap:wrap;width:max-content;max-width:calc(100vw - 24px)}
+body:has(.tray) .hub-toast{bottom:calc(var(--tray-height,90px) + 30px)}
+body:has(dialog[open]){overflow:hidden}
+body dialog .hub-toast{inset:auto 14px 86px auto}
+body dialog[open]{overscroll-behavior:contain}
+body button[aria-busy=true]{cursor:wait}
+@media(min-width:741px){.hub-kind,#registry-kind{display:none}}
+@media(max-width:740px){
+#app [data-page=registry] [class*=_toolbar_] label[class*=_search_]{flex-basis:100%}
+#app [data-page=tools] .hub-agents>button:last-child,#app [data-page=adapters] .hub-agents>button:last-child{margin-left:auto}
+}
+@media(pointer:coarse){#app [data-page=skills] .tray button{min-height:44px}}
+@media(hover:hover) and (pointer:fine){#app main tr:has(td:hover) td{background-color:var(--tone-hover)}#app main tr:has(input:checked) td{background-color:var(--tone-raised)}#app main tr:has(input:checked) td:first-child{box-shadow:inset 2px 0 var(--tone-accent)}}
+#app main table th.hub-column{background:var(--tone-raised)}
+#app [data-page=skills] .skillsUI .tray button:disabled{opacity:.64}
+
+@media(min-width:741px){
+.skillsUI .scroll :is(th,td):nth-child(2){position:sticky;left:0;background:var(--tone-paper);z-index:1}
+.skillsUI .scroll thead{z-index:2}
+.skillsUI .scroll th:nth-child(2){background:var(--tone-hover)}
+}
+@media(prefers-reduced-motion:no-preference){
+html:not(.reduce) dialog[class*=_drawer_]:not([open]){transition:display .14s allow-discrete,overlay .14s allow-discrete,opacity .14s ease-in,translate .14s ease-in;opacity:0;translate:var(--slide,0) 0}
+}
+#app main [class*=_pageHeader_] h1{margin:0}
+#app [data-page=skills] dialog p.hub-mode{padding:8px 12px;color:var(--accent)}
+#app [data-page=skills] dialog:has(.drawerTabs) .hub-mode{flex:none}
+#app [data-page=tools] .hub-summary{min-width:0;overflow-wrap:anywhere}
+#app [data-page=skills] button.agent-icon:focus-visible,#app [data-page=skills] button.agent-icon:hover{outline:2px solid var(--tone-stroke);outline-offset:1px}
+#app [data-page=skills] main>div.feedback:empty{display:none}
+#app [data-page=projects] .hub-mode{margin-left:0}
+
+.hub-agents button[draggable]{position:relative}
+#app .hub-agents button[draggable] span{left:1px;top:4px;margin-left:0}
+#app main :is([class*=_toolbar_],[class*=_rowActions_]){min-width:0}

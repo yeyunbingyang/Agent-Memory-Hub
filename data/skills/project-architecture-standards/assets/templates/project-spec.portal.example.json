@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "id": "visual-media-portal-example",
+  "name": "Multi-Direction Visual Portal Profile Example",
+  "architecture": "multi-direction-portal",
+  "frontend": "vanilla",
+  "backend": "node",
+  "desktopShell": "none",
+  "capabilities": [
+    "file-visualizer"
+  ],
+  "ports": {
+    "portal": 8770,
+    "spatialCanvas": 8769,
+    "papercraft": 8775,
+    "hd2dPixel": 8781,
+    "pixel2dLit": 8783,
+    "opuscarStudio": 8787
+  },
+  "exceptions": {
+    "runtime_dirs": [".tmp"],
+    "scripts_dir": "scripts",
+    "check_template_kebab": true
+  }
+}

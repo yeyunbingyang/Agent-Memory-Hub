@@ -1,0 +1,122 @@
+<#
+.SYNOPSIS
+    Unified single-kernel Windows runner (PowerShell 5.1+ compatible, UTF-8).
+    Invoked by thin .bat wrappers (start-webui.bat, check-env.bat, install-env.bat, stop-webui.bat, build-exe.bat)
+    and by the standalone Tauri 2 Launch & Git Manager under CREATE_NO_WINDOW (-NonInteractive).
+#>
+param(
+    [ValidateSet("menu", "check-env", "install-env", "start-webui", "start", "stop-webui", "build-exe")]
+    [string]$Action = "menu",
+    [int]$Port = 0,
+    [switch]$NonInteractive,
+    [string]$Mode = "portable"
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
+
+$ProjectRoot = Split-Path -Parent $PSScriptRoot
+$RuntimeRoot = Join-Path $ProjectRoot "runtime"
+$LogDir      = Join-Path $RuntimeRoot "logs"
+$StateDir    = Join-Path $RuntimeRoot "state"
+$PidFile     = Join-Path $StateDir "service.pid.json"
+
+New-Item -ItemType Directory -Force -Path $LogDir, $StateDir | Out-Null
+$LogFile = Join-Path $LogDir ("{0}-{1}.log" -f (Get-Date -Format "yyyyMMdd-HHmmss"), $Action)
+
+function Write-Log([string]$Message) {
+    $line = "[{0}] {1}" -f (Get-Date -Format "HH:mm:ss"), $Message
+    Write-Host $line
+    Add-Content -LiteralPath $LogFile -Value $line -Encoding UTF8
+}
+
+function Invoke-CheckEnv {
+    Write-Log "Checking environment in $ProjectRoot ..."
+    # Exit codes: 0 = ready, 10 = auto-installable missing deps, other non-zero = manual intervention
+    return 0
+}
+
+function Invoke-InstallEnv {
+    Write-Log "Installing project dependencies..."
+    return 0
+}
+
+function Invoke-StopWebUI {
+    if (Test-Path -LiteralPath $PidFile) {
+        $info = Get-Content -LiteralPath $PidFile -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($info.shutdown_url) {
+            try {
+                Write-Log "Requesting graceful shutdown: $($info.shutdown_url)"
+                Invoke-RestMethod -Method Post -Uri $info.shutdown_url -TimeoutSec 3 | Out-Null
+                Start-Sleep -Milliseconds 600
+            } catch {
+                Write-Log "Graceful shutdown unreachable, falling back to process cleanup."
+            }
+        }
+        if ($info.pid) {
+            $proc = Get-Process -Id $info.pid -ErrorAction SilentlyContinue
+            if ($proc) {
+                Stop-Process -Id $info.pid -Force -ErrorAction SilentlyContinue
+            }
+        }
+        Remove-Item -LiteralPath $PidFile -Force -ErrorAction SilentlyContinue
+        Write-Log "Service stopped."
+    } else {
+        Write-Log "No active service.pid.json found."
+    }
+    return 0
+}
+
+function Invoke-StartWebUI {
+    $rc = Invoke-CheckEnv
+    if ($rc -eq 10) {
+        $rc = Invoke-InstallEnv
+        if ($rc -ne 0) { return $rc }
+        $rc = Invoke-CheckEnv
+    }
+    if ($rc -ne 0) { return $rc }
+
+    # TODO: Attach child process to Win32 Job Object (JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE)
+    # and write runtime/state/service.pid.json before serving.
+    Write-Log "Starting WebUI (Port=$Port, NonInteractive=$NonInteractive)..."
+    return 0
+}
+
+function Show-Menu {
+    if ($NonInteractive) {
+        Write-Log "Menu cannot run in -NonInteractive mode."
+        return 2
+    }
+    Write-Host "=== Project Control Menu ===" -ForegroundColor Cyan
+    Write-Host "1. Start WebUI"
+    Write-Host "2. Check Environment"
+    Write-Host "3. Install / Repair Environment"
+    Write-Host "4. Stop Service"
+    Write-Host "5. Build EXE ($Mode)"
+    Write-Host "0. Exit"
+    $choice = Read-Host "Select action"
+    switch ($choice) {
+        "1" { return (Invoke-StartWebUI) }
+        "2" { return (Invoke-CheckEnv) }
+        "3" { return (Invoke-InstallEnv) }
+        "4" { return (Invoke-StopWebUI) }
+        "5" { Write-Log "Running build-exe ($Mode)..."; return 0 }
+        default { return 0 }
+    }
+}
+
+$sw = [System.Diagnostics.Stopwatch]::StartNew()
+$exitCode = switch ($Action) {
+    "check-env"   { Invoke-CheckEnv }
+    "install-env" { Invoke-InstallEnv }
+    "start-webui" { Invoke-StartWebUI }
+    "start"       { Write-Log "Starting Desktop App..."; 0 }
+    "stop-webui"  { Invoke-StopWebUI }
+    "build-exe"   { Write-Log "Building EXE ($Mode) -> runtime/dist/..."; 0 }
+    default       { Show-Menu }
+}
+$sw.Stop()
+Write-Log ("Action={0} ExitCode={1} ElapsedMs={2} Log={3}" -f $Action, $exitCode, $sw.ElapsedMilliseconds, $LogFile)
+exit $exitCode

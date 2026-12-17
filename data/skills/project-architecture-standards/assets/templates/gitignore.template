@@ -1,0 +1,48 @@
+# --- Project Runtime (Two-Separation Blanket Ignore) ---
+/runtime/*
+!/runtime/README.md
+!/runtime/.gitkeep
+
+# --- Environment & Secrets ---
+.env
+.env.*
+!.env.example
+*.local
+config.local.*
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Node / TypeScript / Frontend ---
+node_modules/
+**/node_modules/
+**/dist/
+.next/
+.vite/
+.turbo/
+
+# --- Java / Maven / Gradle ---
+**/target/
+!.mvn/wrapper/maven-wrapper.jar
+.gradle/
+*.class
+
+# --- Rust / Cargo (keep app/backend/target/ ignored) ---
+/app/backend/target/
+**/target/
+
+# --- OS / Editor / Logs ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm

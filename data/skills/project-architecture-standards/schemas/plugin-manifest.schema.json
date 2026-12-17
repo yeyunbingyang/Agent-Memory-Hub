@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-memory-hub.local/schemas/plugin-manifest.schema.json",
+  "title": "Nested Project / Plugin Manifest",
+  "description": "Declarative contract for recursive-isomorphic nested projects and plugins.",
+  "type": "object",
+  "required": ["id", "name", "version", "kind", "entrypoints"],
+  "additionalProperties": true,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([+-].+)?$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["app", "tool", "browser-subplugin", "agent-plugin"]
+    },
+    "entrypoints": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "webui": { "type": "string" },
+        "desktop": { "type": "string" },
+        "checkEnv": { "type": "string" },
+        "installEnv": { "type": "string" },
+        "stopWebui": { "type": "string" },
+        "buildExe": { "type": "string" }
+      }
+    },
+    "ports": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1024,
+        "maximum": 65535
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

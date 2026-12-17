@@ -1,0 +1,175 @@
+.hub { --reader-space: clamp(20px, 3vw, 38px); --ink: var(--hub-ink); }
+.shell { max-width: 1320px; margin-inline: auto; display: flex; flex-direction: column; gap: 16px; }
+
+/* 方案 4 · 极简顶栏 */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--hub-shadow);
+}
+.titleWrap h1 { margin: 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 750; letter-spacing: -.03em; line-height: 1.2; }
+.titleWrap p { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; }
+.topActions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.searchInput {
+  min-width: 210px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--background);
+  color: var(--ink);
+  font-size: 13px;
+}
+.searchInput:focus-visible, .actionBtn:focus-visible, .bentoItem:focus-visible, .subTab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.actionBtn {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.actionBtn:hover:not(:disabled) { border-color: var(--accent); }
+.actionBtn:disabled { opacity: .45; cursor: not-allowed; }
+.actionBtnPrimary { background: var(--accent); color: var(--accent-ink, #fff); border-color: var(--accent); }
+.notice { font-size: 12px; color: var(--accent); }
+
+/* 方案 4 · 6 列 Bento 导览条（去左侧常驻边栏，释放宽画幅） */
+.bentoStrip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.bentoItem {
+  text-align: left;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--hub-shadow);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color .15s, transform .15s;
+}
+.bentoItem:hover { border-color: var(--accent); transform: translateY(-1px); }
+.bentoItemActive {
+  border-color: var(--accent);
+  background: var(--raised);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.bentoMeta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--muted); font-family: Consolas, monospace; }
+.bentoTitle { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.bentoBadge { padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); background: var(--background); font-size: 10.5px; color: var(--muted); }
+
+/* 方案 4 · 宽画幅主画布 + 可收起右侧上下文伴随栏 */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 276px;
+  align-items: start;
+  gap: 18px;
+}
+.workspaceCollapsed { grid-template-columns: minmax(0, 1fr); }
+.reader { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--hub-shadow); min-width: 0; }
+.readerBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-height: 46px;
+  margin-inline: var(--reader-space);
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.readerBar code { padding: 3px 9px; border: 1px solid var(--tone-line); border-radius: 999px; background: var(--raised); font-size: 11px; color: var(--accent); font-family: Consolas, monospace; }
+.readerBody { padding: 22px var(--reader-space) 38px; }
+
+.contextRail {
+  position: sticky;
+  top: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--hub-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 12.5px;
+}
+.contextTitle { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding-bottom: 8px; border-bottom: 1px dashed var(--line); }
+.tocList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.tocLink { display: block; padding: 5px 8px; border-radius: 7px; color: var(--muted); text-decoration: none; font-size: 12.5px; }
+.tocLink:hover { background: var(--raised); color: var(--accent); }
+.ctxNote { margin: 0; color: var(--muted); line-height: 1.6; }
+.ctxBtnStack { display: flex; flex-direction: column; gap: 6px; }
+
+.subTabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.subTab { padding: 6px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--raised); color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.subTabActive { border-color: var(--accent); color: var(--accent); background: var(--panel); }
+
+.cardsGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; background: var(--raised); }
+.cardHead { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-weight: 700; font-size: 14px; }
+.cardMeta { font-size: 11.5px; color: var(--muted); margin-top: 4px; font-family: Consolas, monospace; }
+.cardDesc { font-size: 13px; color: var(--ink); line-height: 1.6; margin-top: 6px; }
+.badge { display: inline-block; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: 11px; color: var(--muted); }
+.badgeStale { border-color: var(--danger); color: var(--danger); }
+
+.protoWrap { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 20px; background: var(--panel); }
+.protoBar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 9px 12px; background: var(--raised); border-bottom: 1px solid var(--line); font-size: 12px; }
+.protoFrame { display: block; margin: 0 auto; width: 100%; height: 640px; border: 0; background: #fff; transition: width .2s; }
+
+.timeline { border-left: 2px solid var(--accent); padding-left: 16px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+.tlItem { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--raised); }
+.tlDate { font-size: 12px; font-weight: 700; color: var(--accent); }
+.tlTitle { font-size: 14px; font-weight: 700; margin: 2px 0 6px; }
+
+.status, .error { padding: 14px var(--reader-space); color: var(--muted); }
+.error { color: var(--danger); }
+
+.markdown { max-width: 920px; line-height: 1.8; overflow-wrap: anywhere; scroll-margin-top: 16px; }
+.markdown h1, .markdown h2, .markdown h3 { line-height: 1.35; text-wrap: balance; scroll-margin-top: 20px; }
+.markdown h1 { margin: 0 0 18px; font-size: clamp(22px, 2.8vw, 29px); }
+.markdown h2 { margin: 28px 0 12px; padding-bottom: 7px; border-bottom: 1px solid var(--line); font-size: 19px; }
+.markdown h3 { margin: 20px 0 8px; font-size: 16px; }
+.markdown p, .markdown ul, .markdown ol, .markdown pre, .markdown table { margin: 0 0 14px; }
+.markdown img { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+.markdown a[href] { color: var(--accent); text-underline-offset: 3px; }
+.markdown code { font-family: Consolas, "Microsoft YaHei UI", monospace; }
+.markdown :not(pre) > code { padding: 2px 4px; border-radius: 4px; background: var(--background); font-size: .9em; }
+.markdown pre { padding: 12px 14px; background: var(--hub-cream); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; font-size: 13px; }
+.markdown table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .93em; }
+.markdown th, .markdown td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; }
+.markdown th { background: var(--raised); }
+.markdown blockquote { margin: 0 0 16px; padding: 12px 16px; background: var(--hub-cream); border: 1px solid var(--line); border-radius: 12px; color: var(--muted); }
+
+@media (max-width: 1120px) {
+  .bentoStrip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .contextRail { position: static; }
+}
+@media (max-width: 680px) {
+  .bentoStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reader { border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bentoItem, .protoFrame { transition: none; }
+}

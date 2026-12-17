@@ -1,0 +1,32 @@
+version: 1
+projects:
+- id: toolorbit
+  label: ToolOrbit
+  skills:
+  - enabled: true
+    name: impeccable
+    display_name: ''
+    description: 'Use when the user wants to design, redesign, shape, critique, audit,
+      polish, simplify, harden, animate, or otherwise improve a frontend interface:
+      websites, landing pages, dashboards, product UI, components, forms, settings,
+      onboarding, empty states, and native iOS or Android screens. Handles UX review,
+      hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive
+      behavior, edge cases, and capturing or documenting design systems (DESIGN.md,
+      tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual
+      effects. Not for backend-only or non-UI tasks.'
+    source_id: agents
+    path: impeccable/SKILL.md
+  - enabled: true
+    name: toolorbit-cli
+    display_name: ''
+    description: 通过 toolorbit-cli 查询 Windows ToolOrbit中的软件、项目、文件夹、运行状态和日志，预览并启停已登记的本机程序。
+    source_id: agents
+    path: toolorbit-cli/SKILL.md
+  - enabled: true
+    name: toolorbit-project-layout
+    display_name: ''
+    description: 为 ToolOrbit 插件和 myTools Windows 本机项目规划目录、维护启动入口与验收 WebUI。创建、迁移或核对插件
+      BAT、PowerShell 或 Manifest，以及排查插件在 ToolOrbit 内嵌打开失败时使用。覆盖双启动入口、运行数据、退出服务、环境检查、综合菜单、日志和打包。
+    source_id: agents
+    path: toolorbit-project-layout/SKILL.md
+  excluded_auto: []

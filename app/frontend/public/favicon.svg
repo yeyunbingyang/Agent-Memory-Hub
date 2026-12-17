@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="amh-bg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4e40b8"/>
+      <stop offset="55%" stop-color="#2c266e"/>
+      <stop offset="100%" stop-color="#171b38"/>
+    </linearGradient>
+    <linearGradient id="amh-ring" x1="14" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d8ccff"/>
+      <stop offset="100%" stop-color="#8b9eff"/>
+    </linearGradient>
+    <linearGradient id="amh-star" x1="22" y1="20" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff4c2"/>
+      <stop offset="100%" stop-color="#f6c445"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#amh-bg)"/>
+  <path d="M32 12L49 21.8V42.2L32 52L15 42.2V21.8Z" stroke="url(#amh-ring)" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M32 19L45 32L32 45L19 32Z" fill="#6254d8" fill-opacity="0.45" stroke="#c8bfff" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M32 20.5L35.2 28.8L43.5 32L35.2 35.2L32 43.5L28.8 35.2L20.5 32L28.8 28.8Z" fill="url(#amh-star)"/>
+  <circle cx="32" cy="12" r="2.8" fill="#ffe592"/>
+  <circle cx="49" cy="42.2" r="2.6" fill="#93c5fd"/>
+  <circle cx="15" cy="42.2" r="2.6" fill="#86efac"/>
+</svg>

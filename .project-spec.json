@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0",
+  "id": "agent-memory-hub",
+  "name": "Agent Memory Hub",
+  "architecture": "fullstack-dual-mode",
+  "frontend": "vue-vite",
+  "backend": "python",
+  "desktopShell": "none",
+  "capabilities": [],
+  "ports": {
+    "webui": 8765
+  },
+  "launcher": {
+    "runner": "scripts/runner.ps1",
+    "nonInteractiveFlag": "-NonInteractive",
+    "actions": ["start-webui", "stop-webui", "check-env", "install-env"],
+    "pidFile": "runtime/state/service.pid.json",
+    "healthUrl": "http://127.0.0.1:8765/api/health",
+    "shutdownUrl": "http://127.0.0.1:8765/api/shutdown"
+  },
+  "git": {
+    "defaultBranch": "main",
+    "aiBranchPrefix": "ai/",
+    "pullStrategy": "rebase-autostash"
+  },
+  "exceptions": {
+    "runtime_dirs": ["runtime"],
+    "scripts_dir": "scripts",
+    "allow_hardcoded_c_files": [
+      "tests/test_app_backup.py",
+      "tests/test_architecture_contracts.py",
+      "tests/test_asset_sync.py",
+      "tests/test_registry.py"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0",
+  "id": "demo-webui-app",
+  "name": "Demo WebUI App",
+  "architecture": "fullstack-dual-mode",
+  "frontend": "react-vite",
+  "backend": "python",
+  "desktopShell": "tauri",
+  "capabilities": [
+    "project-hub",
+    "domain-glossary",
+    "tab-auto-shutdown"
+  ],
+  "ports": {
+    "webui": 28710,
+    "frontendDev": 5173
+  },
+  "launcher": {
+    "runner": "scripts/runner.ps1",
+    "nonInteractiveFlag": "-NonInteractive",
+    "actions": ["start-webui", "start", "stop-webui", "check-env", "install-env", "build-exe"],
+    "pidFile": "runtime/state/service.pid.json",
+    "healthUrl": "http://127.0.0.1:28710/api/health",
+    "shutdownUrl": "http://127.0.0.1:28710/api/shutdown"
+  },
+  "git": {
+    "defaultBranch": "main",
+    "aiBranchPrefix": "ai/",
+    "pullStrategy": "rebase-autostash"
+  }
+}

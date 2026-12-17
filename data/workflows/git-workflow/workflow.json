@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "name": "Git 提交与推送分支泳道流程",
+  "description": "对齐 .project-spec.json 约定（main / ai/ / rebase-autostash）的 4 列竖向泳道 12 步提交推送闭环（自上而下按时间顺序推进），支持 Agent Hub 工作流画布与项目档案双端复用。",
+  "status": "verified",
+  "origin": "ai",
+  "steps": [
+    {
+      "title": "1. 检查工作区与敏感文件过滤",
+      "note": "执行 `git status -sb`，确认 runtime/、.env 与本机密钥/备份已被 .gitignore 忽略。",
+      "references": [{ "kind": "skill", "id": "git-edit-checkpoint" }]
+    },
+    {
+      "title": "2. 同步最新主干 (main)",
+      "note": "执行 `git switch main && git pull --rebase --autostash`，切分支前确保基于最新主干。",
+      "references": []
+    },
+    {
+      "title": "3. 切出 AI 特性分支",
+      "note": "执行 `git switch -c ai/<任务短名>`；禁止直接在 main 上开发或直推。",
+      "references": []
+    },
+    {
+      "title": "4. 编写代码/文档并运行测试验证",
+      "note": "完成最小垂直切片改动，运行项目单元测试与前端构建，确保绿灯后再提交。",
+      "references": []
+    },
+    {
+      "title": "5. 精准暂存并复核 diff",
+      "note": "执行 `git add <目标文件>` 与 `git diff --cached --stat`，核验改动边界未越界。",
+      "references": []
+    },
+    {
+      "title": "6. 本地检查点提交",
+      "note": "执行 `git commit -m \"feat: <清晰摘要>\"`，保持单提交单主题，形成可回滚检查点。",
+      "references": [{ "kind": "skill", "id": "git-edit-checkpoint" }]
+    },
+    {
+      "title": "7. 变基同步主干 (rebase-autostash)",
+      "note": "执行 `git fetch origin && git rebase --autostash origin/main`，保持提交历史线性整洁。",
+      "references": []
+    },
+    {
+      "title": "[IF/ELSE] 8. 是否有变基冲突？",
+      "note": "若发生冲突，在工作区手工解决冲突、重跑测试并执行 `git add` + `git rebase --continue`；无冲突则直接推送。",
+      "references": []
+    },
+    {
+      "title": "9. 推送特性分支至远端",
+      "note": "执行 `git push -u origin ai/<任务短名>`；变基后如需更新远端仅允许 `--force-with-lease`，严禁对 main 强推。",
+      "references": []
+    },
+    {
+      "title": "10. 发起 PR 并提交测试证据",
+      "note": "在远端发起 PR，附上改动范围说明、diff 审查要点与真实终端测试输出证据。",
+      "references": []
+    },
+    {
+      "title": "[IF/ELSE] 11. 审阅与验收是否通过？",
+      "note": "通过则以 Squash/Merge 合并至 origin/main；未通过则打回工作区继续修改与重测。",
+      "references": []
+    },
+    {
+      "title": "12. 切回 main 同步并清理分支",
+      "note": "执行 `git switch main && git pull --rebase --autostash && git branch -d ai/<任务短名>` 完成闭环。",
+      "references": []
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "lane-1",
+        "type": "lane",
+        "label": "开发者 / AI 工作区",
+        "x": 20,
+        "y": 20,
+        "data": {
+          "tag": "WORKSPACE",
+          "label": "开发者 / AI 工作区",
+          "subtitle": "状态核验 · 开发测试 · 暂存 · 冲突修复",
+          "tone": "p1",
+          "direction": "ttb",
+          "width": 270,
+          "height": 1340
+        }
+      },
+      {
+        "id": "lane-2",
+        "type": "lane",
+        "label": "AI 特性分支 (ai/xxx)",
+        "x": 310,
+        "y": 20,
+        "data": {
+          "tag": "AI BRANCH",
+          "label": "AI 特性分支 (ai/xxx)",
+          "subtitle": "切分支 · 提交 · 变基 · 推送远端",
+          "tone": "p2",
+          "direction": "ttb",
+          "width": 270,
+          "height": 1340
+        }
+      },
+      {
+        "id": "lane-3",
+        "type": "lane",
+        "label": "本地主分支 (main)",
+        "x": 600,
+        "y": 20,
+        "data": {
+          "tag": "LOCAL MAIN",
+          "label": "本地主分支 (main)",
+          "subtitle": "同步主干 · 合入后清理分支",
+          "tone": "p3",
+          "direction": "ttb",
+          "width": 270,
+          "height": 1340
+        }
+      },
+      {
+        "id": "lane-4",
+        "type": "lane",
+        "label": "远程仓库 (origin)",
+        "x": 890,
+        "y": 20,
+        "data": {
+          "tag": "ORIGIN",
+          "label": "远程仓库 (origin)",
+          "subtitle": "PR 审阅验收 · 合并 origin/main",
+          "tone": "p4",
+          "direction": "ttb",
+          "width": 270,
+          "height": 1340
+        }
+      },
+      {
+        "id": "git-1",
+        "type": "step",
+        "label": "1. 检查工作区与过滤",
+        "x": 45,
+        "y": 100,
+        "data": {
+          "phase": "WORKSPACE · 泳道 1",
+          "phaseTone": "p1",
+          "label": "1. 检查工作区与敏感文件过滤",
+          "note": "执行 `git status -sb`，确认 runtime/、.env 与本机密钥/备份已被 .gitignore 忽略。",
+          "refs": ["skill/git-edit-checkpoint"]
+        }
+      },
+      {
+        "id": "git-2",
+        "type": "step",
+        "label": "2. 同步最新 main",
+        "x": 625,
+        "y": 200,
+        "data": {
+          "phase": "LOCAL MAIN · 泳道 3",
+          "phaseTone": "p3",
+          "label": "2. 同步最新主干 (main)",
+          "note": "执行 `git switch main && git pull --rebase --autostash`，切分支前确保基于最新主干。",
+          "refs": []
+        }
+      },
+      {
+        "id": "git-3",
+        "type": "step",
+        "label": "3. 切出 ai/xxx 分支",
+        "x": 335,
+        "y": 300,
+        "data": {
+          "phase": "AI BRANCH · 泳道 2",
+          "phaseTone": "p2",
+          "label": "3. 切出 AI 特性分支",
+          "note": "执行 `git switch -c ai/<任务短名>`；禁止直接在 main 上开发或直推。",
+          "refs": []
+        }
+      },
+      {
+        "id": "git-4",
+        "type": "step",
+        "label": "4. 开发并运行测试",
+        "x": 45,
+        "y": 400,
+        "data": {
+          "phase": "WORKSPACE · 泳道 1",
+          "phaseTone": "p1",
+          "label": "4. 编写代码/文档并运行测试验证",
+          "note": "完成最小垂直切片改动，运行项目单元测试与前端构建，确保绿灯后再提交。",
+          "refs": []
+        }
+      },
+      {
+        "id": "git-5",
+        "type": "step",
+        "label": "5. 精准暂存复核 diff",
+        "x": 45,
+        "y": 505,
+        "data": {
+          "phase": "WORKSPACE · 泳道 1",
+          "phaseTone": "p1",
+          "label": "5. 精准暂存并复核 diff",
+          "note": "执行 `git add <目标文件>` 与 `git diff --cached --stat`，核验改动边界未越界。",
+          "refs": []
+        }
+      },
+      {
+        "id": "git-6",
+        "type": "step",
+        "label": "6. 本地检查点提交",
+        "x": 335,
+        "y": 610,
+        "data": {
+          "phase": "AI BRANCH · 泳道 2",
+          "phaseTone": "p2",
+          "label": "6. 本地检查点提交",
+          "note": "执行 `git commit -m \"feat: <清晰摘要>\"`，保持单提交单主题，形成可回滚检查点。",
+          "refs": ["skill/git-edit-checkpoint"]
+        }
+      },
+      {
+        "id": "git-7",
+        "type": "step",
+        "label": "7. rebase-autostash",
+        "x": 335,
+        "y": 715,
+        "data": {
+          "phase": "AI BRANCH · 泳道 2",
+          "phaseTone": "p2",
+          "label": "7. 变基同步主干 (rebase-autostash)",
+          "note": "执行 `git fetch origin && git rebase --autostash origin/main`，保持提交历史线性整洁。",
+          "refs": []
+        }
+      },
+      {
+        "id": "git-8",
+        "type": "step",
+        "label": "8. 冲突判定与修复",
+        "x": 45,
+        "y": 820,
+        "data": {
+          "phase": "WORKSPACE · 泳道 1",
+          "phaseTone": "p1",
+          "label": "[IF/ELSE] 8. 是否有变基冲突？",
+          "note": "若发生冲突，在工作区手工解决冲突、重跑测试并执行 `git add` + `git rebase --continue`；无冲突则直接推送。",
+          "refs": []
+        }
+      },
+      {
+        "id": "git-9",
+        "type": "step",
+        "label": "9. 推送特性分支",
+        "x": 335,
+        "y": 925,
+        "data": {
+          "phase": "AI BRANCH · 泳道 2",
+          "phaseTone": "p2",
+          "label": "9. 推送特性分支至远端",
+          "note": "执行 `git push -u origin ai/<任务短名>`；变基后如需更新远端仅允许 `--force-with-lease`，严禁对 main 强推。",
+          "refs": []
+        }
+      },
+      {
+        "id": "git-10",
+        "type": "step",
+        "label": "10. 发起 PR 审阅",
+        "x": 915,
+        "y": 1030,
+        "data": {
+          "phase": "ORIGIN · 泳道 4",
+          "phaseTone": "p4",
+          "label": "10. 发起 PR 并提交测试证据",
+          "note": "在远端发起 PR，附上改动范围说明、diff 审查要点与真实终端测试输出证据。",
+          "refs": []
+        }
+      },
+      {
+        "id": "git-11",
+        "type": "step",
+        "label": "11. 验收并合并 main",
+        "x": 915,
+        "y": 1135,
+        "data": {
+          "phase": "ORIGIN · 泳道 4",
+          "phaseTone": "p4",
+          "label": "[IF/ELSE] 11. 审阅与验收是否通过？",
+          "note": "通过则以 Squash/Merge 合并至 origin/main；未通过则打回工作区继续修改与重测。",
+          "refs": []
+        }
+      },
+      {
+        "id": "git-12",
+        "type": "step",
+        "label": "12. 切回 main 清理",
+        "x": 625,
+        "y": 1240,
+        "data": {
+          "phase": "LOCAL MAIN · 泳道 3",
+          "phaseTone": "p3",
+          "label": "12. 切回 main 同步并清理分支",
+          "note": "执行 `git switch main && git pull --rebase --autostash && git branch -d ai/<任务短名>` 完成闭环。",
+          "refs": []
+        }
+      }
+    ],
+    "edges": [
+      { "id": "e1", "source": "git-1", "target": "git-2", "label": "状态干净" },
+      { "id": "e2", "source": "git-2", "target": "git-3", "label": "切出分支" },
+      { "id": "e3", "source": "git-3", "target": "git-4", "label": "开始实现" },
+      { "id": "e4", "source": "git-4", "target": "git-5", "label": "测试绿灯" },
+      { "id": "e5", "source": "git-5", "target": "git-6", "label": "复核通过" },
+      { "id": "e6", "source": "git-6", "target": "git-7", "label": "推送前同步" },
+      { "id": "e7", "source": "git-7", "target": "git-8", "label": "检查冲突" },
+      { "id": "e8", "source": "git-8", "target": "git-6", "label": "解决后重测" },
+      { "id": "e9", "source": "git-8", "target": "git-9", "label": "无冲突" },
+      { "id": "e10", "source": "git-9", "target": "git-10", "label": "提交审阅" },
+      { "id": "e11", "source": "git-10", "target": "git-11", "label": "核验门禁" },
+      { "id": "e12", "source": "git-11", "target": "git-4", "label": "打回修改" },
+      { "id": "e13", "source": "git-11", "target": "git-12", "label": "合并完成" }
+    ]
+  }
+}

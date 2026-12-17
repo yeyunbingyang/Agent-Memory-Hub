@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>柔和细边双栏档案风 · 项目档案（Project Dossier）v3.0 四入口预览</title>
+<style>
+:root {
+  --background: #f6f7f9;
+  --panel: #ffffff;
+  --raised: #f3f5f8;
+  --tone-soft: #f8f9fb;
+  --hub-cream: #f4f6fa;
+  --line: #dfe4ec;
+  --tone-line: #d4dce8;
+  --hub-ink: #18202c;
+  --ink: var(--hub-ink);
+  --muted: #5a6678;
+  --accent: #2563eb;
+  --accent-ink: #ffffff;
+  --danger: #b91c1c;
+  --hub-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --reader-space: clamp(18px, 3vw, 36px);
+  font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+}
+:root[data-theme="night"] {
+  --background: #0f172a;
+  --panel: #162036;
+  --raised: #1c2944;
+  --tone-soft: #1a2640;
+  --hub-cream: #131d33;
+  --line: #2d3e5e;
+  --tone-line: #3b4f75;
+  --hub-ink: #e8eef8;
+  --ink: var(--hub-ink);
+  --muted: #9eb0cc;
+  --accent: #7aa7ff;
+  --accent-ink: #131d33;
+  --danger: #ff9eb2;
+  --hub-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--ink); line-height: 1.65; }
+.shell { max-width: 1280px; margin: 0 auto; padding: 18px 20px 56px; }
+
+/* 四入口顶栏（严格对齐 DesignForge v3.0 四页合同） */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 10px 16px; margin-bottom: 22px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; box-shadow: var(--hub-shadow); position: sticky; top: 10px; z-index: 20;
+}
+.top-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.entry-btn {
+  padding: 7px 13px; border: 1px solid transparent; border-radius: 9px; background: transparent;
+  color: var(--muted); font-size: 13px; font-weight: 650; cursor: pointer;
+}
+.entry-btn:hover { background: var(--raised); color: var(--ink); }
+.entry-btn.active { background: var(--raised); color: var(--hub-ink); border-color: var(--hub-ink); box-shadow: var(--hub-shadow); }
+.top-ops { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.btn {
+  padding: 7px 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--raised);
+  color: var(--ink); font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.status-bar { min-height: 20px; font-size: 12px; color: var(--accent); margin: -12px 4px 14px; }
+
+/* 入口 1：首页（首屏无常驻目录，以风格名为主标题） */
+.hero {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+  padding: clamp(28px, 4vw, 48px); box-shadow: var(--hub-shadow); margin-bottom: 20px;
+}
+.hero-kicker { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .04em; margin-bottom: 10px; }
+.hero h1 { margin: 0 0 12px; font-size: clamp(28px, 3.6vw, 40px); font-weight: 750; letter-spacing: -.035em; line-height: 1.2; }
+.hero p { margin: 0 0 22px; max-width: 760px; color: var(--muted); font-size: 15px; line-height: 1.75; }
+.hero-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.hero-card {
+  text-align: left; padding: 18px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--raised); color: var(--ink); cursor: pointer;
+}
+.hero-card:hover { border-color: var(--accent); }
+.hero-card strong { display: block; font-size: 15px; margin-bottom: 6px; }
+.hero-card span { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+/* 双栏通用布局（参数页 / HTML 化 MD / 相关实例） */
+.split { display: grid; grid-template-columns: 236px minmax(0, 1fr); align-items: start; gap: 22px; }
+.side { position: sticky; top: 76px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px; box-shadow: var(--hub-shadow); }
+.side-title { font-size: 12px; font-weight: 700; color: var(--muted); padding: 4px 8px 8px; border-bottom: 1px dashed var(--line); margin-bottom: 6px; }
+.side-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.side-item {
+  width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: baseline; gap: 6px;
+  padding: 8px 10px; border: 1px solid transparent; border-radius: 10px; background: transparent;
+  color: var(--muted); font-size: 13px; cursor: pointer; text-decoration: none;
+}
+.side-item:hover { background: var(--raised); color: var(--ink); }
+.side-item.active { border-color: var(--hub-ink); background: var(--raised); color: var(--hub-ink); font-weight: 700; }
+.side-item small { font: 11px Consolas, monospace; color: var(--muted); }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--hub-shadow); padding: 22px var(--reader-space) 34px; min-width: 0; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px dashed var(--line); padding-bottom: 12px; margin-bottom: 18px; }
+.panel-head h2 { margin: 0; font-size: 19px; }
+.path-pill { padding: 3px 9px; border: 1px solid var(--tone-line); border-radius: 999px; background: var(--raised); font: 11px Consolas, monospace; color: var(--accent); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; background: var(--raised); }
+.card-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-weight: 700; font-size: 13.5px; }
+.card-meta { font: 11.5px Consolas, monospace; color: var(--muted); margin-top: 4px; }
+.card-desc { font-size: 13px; color: var(--ink); margin-top: 6px; line-height: 1.6; }
+.swatch { height: 40px; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 8px; cursor: pointer; }
+.badge { display: inline-block; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: 11px; color: var(--muted); }
+.badge-stale { border-color: var(--danger); color: var(--danger); }
+
+.sub-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.sub-tab { padding: 6px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--raised); color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.sub-tab.active { border-color: var(--accent); color: var(--accent); background: var(--panel); }
+.search { min-width: 210px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--ink); font-size: 13px; }
+
+.param-sec { margin-bottom: 26px; scroll-margin-top: 84px; }
+.param-sec h3 { margin: 0 0 10px; font-size: 16px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.radius-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.radius-box { width: 88px; height: 56px; border: 1.5px solid var(--accent); background: var(--raised); display: flex; align-items: center; justify-content: center; font: 12px Consolas, monospace; }
+.space-bar { height: 14px; background: var(--accent); border-radius: 4px; }
+
+.md-table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+.md-table th, .md-table td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; }
+.md-table th { background: var(--raised); }
+.md-pre { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--hub-cream); font: 12.5px Consolas, monospace; overflow-x: auto; white-space: pre-wrap; }
+
+.wf-grid { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 12px; align-items: start; }
+.wf-cols { display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 10px; overflow-x: auto; }
+.wf-lane { border: 1.5px dashed var(--line); border-radius: 12px; padding: 10px; background: var(--background); display: flex; flex-direction: column; gap: 8px; min-height: 260px; }
+.wf-nodes { display: flex; flex-direction: column; gap: 8px; }
+.wf-node { text-align: left; width: 100%; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.wf-node.selected, .wf-node:hover { border-color: var(--accent); }
+.wf-node strong { display: block; font-size: 12px; }
+.wf-node span { font: 11px Consolas, monospace; color: var(--muted); }
+
+/* 手动复制回退弹层 */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+.modal { width: min(760px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: var(--hub-shadow); }
+.modal textarea { width: 100%; height: 260px; margin: 10px 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--hub-cream); color: var(--ink); font: 12px Consolas, monospace; }
+.hidden { display: none !important; }
+
+@media (max-width: 1050px) { .split { grid-template-columns: 200px minmax(0, 1fr); } }
+@media (max-width: 980px) { .wf-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .split { grid-template-columns: 1fr; }
+  .side { position: static; }
+  .panel { border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <nav class="top-nav" aria-label="四入口导航">
+      <button type="button" class="entry-btn active" data-entry="home">首页</button>
+      <button type="button" class="entry-btn" data-entry="params">HTML 参数化说明</button>
+      <button type="button" class="entry-btn" data-entry="doc">HTML 化 MD</button>
+      <button type="button" class="entry-btn" data-entry="instance">相关实例</button>
+    </nav>
+    <div class="top-ops">
+      <button type="button" class="btn" id="btn-theme">切换亮色 / 深夜蓝</button>
+      <button type="button" class="btn btn-primary" id="btn-copy-design">复制 DESIGN.md</button>
+    </div>
+  </header>
+  <div class="status-bar" id="status-bar" role="status"></div>
+
+  <main id="app-root"></main>
+</div>
+
+<div class="modal-backdrop hidden" id="copy-modal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>手动复制 DESIGN.md 原文</strong>
+      <button type="button" class="btn" id="close-modal">关闭</button>
+    </div>
+    <textarea id="copy-fallback-text" readonly></textarea>
+  </div>
+</div>
+
+<script type="text/plain" id="raw-design-md"># 项目档案（Project Dossier）· 风格约束规范
+
+柔和浅白表面与清晰细边框构成双栏阅读工作台，暗色模式切换为深海蓝底配高对比浅蓝主操作，标题与正文均采用系统无衬线字体，代码与路径采用等宽字体。界面以「轻层次、高可读、零冗余装饰」为原则，适用于多项目文档、设计原型、演进记录与术语词典的集中查阅。本规范与同目录配套预览样张 [index.html](index.html) 及固化模板 [ProjectHub.vue](ProjectHub.vue)、[projectHub.module.css](projectHub.module.css)、[theme-tokens.css](theme-tokens.css) 严格一一对应，接入任意新项目时禁止偏离本约束。
+
+## 基础词元
+
+| 词元（CSS 变量） | 亮色兜底值 | 暗色（`night`/`dark`）兜底值 | 用途 |
+| --- | --- | --- | --- |
+| `--background` | `#f6f7f9` | `#0f172a` | 页面画布背景、行内代码底色、泳道舞台底色 |
+| `--panel` | `#ffffff` | `#162036` | 主阅读容器、搜索框、激活子标签与泳道节点背景 |
+| `--raised` | `#f3f5f8` | `#1c2944` | 卡片、次按钮、工具栏、导航选中态与表头背景 |
+| `--hub-ink`（映射至 `--ink`） | `#18202c` | `#e8eef8` | 标题、正文、按钮与激活导航文字 |
+| `--muted` | `#5a6678` | `#9eb0cc` | 副标题、辅助路径、元信息与未选中导航文字 |
+| `--accent` | `#2563eb` | `#7aa7ff` | 主按钮背景、激活子标签边框、链接与焦点强调色 |
+| `--accent-ink` | `#ffffff` | `#131d33` | 主按钮文字（确保亮/暗主题文字对比度 ≥ 4.5:1） |
+| `--danger` | `#b91c1c` | `#ff9eb2` | 错误提示与「原型源码已更新」新鲜度警告徽章 |
+
+## 组件和布局
+
+- `.hub` 根容器必须显式绑定 `--ink: var(--hub-ink)`；主按钮 `.actionBtnPrimary` 必须使用 `var(--accent-ink)`。
+- 卡片使用 `--raised` 背景、`1px solid var(--line)`、`12px` 圆角；单屏主按钮（Primary）数量 ≤ 1。
+- 断点：`> 1050px` 侧栏 `244px`；`<= 1050px` 收窄至 `206px`；`<= 760px` 改为单列折叠导航。
+- 原型强制隔离在 `sandbox="allow-scripts allow-forms allow-popups"` `<iframe>` 内；遵循 `prefers-reduced-motion`。
+</script>
+
+<script>
+(function () {
+  let entry = 'home';
+  let instTab = 'readme';
+  let prdIdx = 0;
+  let evoSub = 'git';
+  let protoWidth = '100%';
+  let wfNodeId = 'git-1';
+  let gCat = 'all';
+  let gQuery = '';
+
+  const COLORS = [
+    ['--background', '#f6f7f9 / #0f172a', '页面画布与泳道舞台'],
+    ['--panel', '#ffffff / #162036', '主阅读面板与搜索框'],
+    ['--raised', '#f3f5f8 / #1c2944', '卡片、次按钮与选中态'],
+    ['--hub-cream', '#f4f6fa / #131d33', '代码块与引用块'],
+    ['--line', '#dfe4ec / #2d3e5e', '1px 细边框与分隔线'],
+    ['--hub-ink', '#18202c / #e8eef8', '标题与正文文字'],
+    ['--muted', '#5a6678 / #9eb0cc', '路径、元信息与次要文字'],
+    ['--accent', '#2563eb / #7aa7ff', '主操作按钮与焦点强调'],
+    ['--danger', '#b91c1c / #ff9eb2', '异常告警与新鲜度提示']
+  ];
+
+  const WF_LANES = [
+    { tag: 'WORKSPACE', color: '#2563eb', title: '开发者 / AI 工作区', nodes: [
+      { id: 'git-1', title: '1. 检查工作区', cmd: 'git status -sb', note: '确认 runtime/ 与 .env 已被 .gitignore 忽略。' },
+      { id: 'git-4', title: '4. 开发并跑验证', cmd: 'unittest & npm run build', note: '确认全部测试与 22 项 UI 对比度门禁绿灯。' }
+    ]},
+    { tag: 'AI BRANCH', color: '#7c3aed', title: 'AI 特性分支 (ai/xxx)', nodes: [
+      { id: 'git-3', title: '3. 切出特性分支', cmd: 'git switch -c ai/<任务短名>', note: '严禁直接在 main 上开发或直推。' },
+      { id: 'git-7', title: '7. rebase-autostash', cmd: 'git rebase --autostash origin/main', note: '推送前变基同步主干，保持历史线性。' },
+      { id: 'git-9', title: '9. 推送特性分支', cmd: 'git push -u origin ai/<任务短名>', note: '首次推送建立上游跟踪。' }
+    ]},
+    { tag: 'LOCAL MAIN', color: '#059669', title: '本地主分支 (main)', nodes: [
+      { id: 'git-2', title: '2. 同步最新 main', cmd: 'git pull --rebase --autostash', note: '切分支前基于最新主干起步。' },
+      { id: 'git-12', title: '12. 切回清理分支', cmd: 'git branch -d ai/<任务短名>', note: '合入后同步主干并删除已合并分支。' }
+    ]},
+    { tag: 'ORIGIN', color: '#d97706', title: '远程仓库 (origin)', nodes: [
+      { id: 'git-10', title: '10. 发起 PR 审阅', cmd: '附 diff 边界与终端测试证据', note: '审阅通过后合并至 origin/main。' }
+    ]}
+  ];
+
+  const GLOSSARY = [
+    { cat: '项目档案', term: '项目档案', alias: 'Project Dossier', def: '直接嵌入项目前端主导航的 6 大主线动态文档工作台，支持一键导出离线 HTML。' },
+    { cat: '前端规范', term: '四入口预览合同', alias: 'v3.0 Four-Entry Contract', def: 'DesignForge v3.0 标准：首页 / HTML 参数化说明 / HTML 化 MD / 相关实例 + 复制 DESIGN.md。' },
+    { cat: '前端规范', term: '1:1 真实脱敏原型', alias: 'Real Template Copy', def: '从真实前端源码编译内联，严禁手写简化版骨架冒充；0 敏感词、0 外链。' },
+    { cat: '工程治理', term: '先预览后清理', alias: 'Dry-run Clean', def: 'clean 默认只输出待处理清单，必须经用户确认追加 --apply 才改动磁盘。' }
+  ];
+
+  function say(msg) { document.getElementById('status-bar').textContent = msg; }
+
+  function renderHome() {
+    return (
+      '<section class="hero">' +
+      '<div class="hero-kicker">PROJECT DOSSIER · DESIGNFORGE v3.0 四入口规范</div>' +
+      '<h1>柔和细边双栏档案风</h1>' +
+      '<p>柔和浅白表面配清晰 1px 细边框（暗色切深海蓝高对比），专为多项目文档、设计原型副本、演进路线、Git 泳道流程与专业术语词典打造。全站遵循统一词元与 22 项对比度硬门禁，跨项目禁止自由改写样式。</p>' +
+      '<div class="hero-cards">' +
+      '<button type="button" class="hero-card" data-go="params"><strong>1. HTML 参数化说明 →</strong><span>按配色（点击复制）、字体、布局断点、间距、圆角、组件 5 态与动效逐项核验参数。</span></button>' +
+      '<button type="button" class="hero-card" data-go="doc"><strong>2. HTML 化 MD →</strong><span>以当前风格完整阅读 assets/DESIGN.md 规范章节与词元对照表。</span></button>' +
+      '<button type="button" class="hero-card" data-go="instance"><strong>3. 相关实例（项目档案 6 大主线）→</strong><span>亲自点击体验 6 大主线导航、多 PRD 切换、原型视口切换、4 泳道 Git 画板与术语搜索。</span></button>' +
+      '</div></section>'
+    );
+  }
+
+  function renderParams() {
+    const nav = [
+      ['p-idea', '设计理念'], ['p-color', '配色（点色块复制）'], ['p-type', '字体与排版'],
+      ['p-layout', '布局与断点'], ['p-space', '间距与圆角'], ['p-comp', '组件 5 态'], ['p-motion', '动效与 3D']
+    ];
+    return (
+      '<div class="split">' +
+      '<aside class="side"><div class="side-title">参数分类目录</div><ul class="side-list">' +
+      nav.map(([id, lbl]) => '<li><a class="side-item" href="#' + id + '">' + lbl + '</a></li>').join('') +
+      '</ul></aside>' +
+      '<div class="panel"><div class="panel-head"><h2>HTML 参数化说明</h2><span class="path-pill">theme-tokens.css + DESIGN.md</span></div>' +
+      '<section class="param-sec" id="p-idea"><h3>设计理念（正反例）</h3><div class="grid">' +
+      '<div class="card"><div class="card-head"><span>正例 · 语义词元驱动</span><span class="badge">推荐</span></div><div class="card-desc">全部颜色引用 var(--accent) / var(--accent-ink)，亮暗主题对比度均 ≥ 4.5:1。</div></div>' +
+      '<div class="card"><div class="card-head"><span>教学反例 · 硬编码白字</span><span class="badge badge-stale">禁止</span></div><div class="card-desc">在主按钮写死 color:#fff 会导致深夜蓝浅底白字低对比，已被门禁 4 拦截。</div></div></div></section>' +
+      '<section class="param-sec" id="p-color"><h3>配色词元（点击色块复制变量名）</h3><div class="grid">' +
+      COLORS.map(([k, val, desc]) =>
+        '<div class="card"><div class="swatch" data-copy="' + k + '" style="background:var(' + k + ');" title="点击复制 ' + k + '"></div>' +
+        '<div class="card-head"><span>' + k + '</span></div><div class="card-meta">' + val + '</div><div class="card-desc">' + desc + '</div></div>'
+      ).join('') + '</div></section>' +
+      '<section class="param-sec" id="p-type"><h3>字体与排版阶梯</h3><table class="md-table"><thead><tr><th>层级</th><th>字号</th><th>字重</th><th>行高</th><th>样句</th></tr></thead><tbody>' +
+      '<tr><td>页头 H1</td><td>clamp(26px,2.8vw,34px)</td><td>750</td><td>1.25</td><td style="font-size:20px;font-weight:750;">项目档案 Project Dossier</td></tr>' +
+      '<tr><td>正文</td><td>14px–15px</td><td>400</td><td>1.8</td><td>柔和浅白表面与清晰细边框构成双栏阅读工作台。</td></tr>' +
+      '<tr><td>等宽路径</td><td>11px–13px</td><td>400</td><td>1.5</td><td style="font-family:Consolas,monospace;">docs/project-hub.json</td></tr></tbody></table></section>' +
+      '<section class="param-sec" id="p-layout"><h3>布局与响应式断点（方案 4 固化布局）</h3><p style="font-size:13.5px;color:var(--muted);">去左侧常驻边栏：桌面 (&gt;1120px) 顶部 6 列 Bento 导览条 + 宽画幅主画布 + 276px 可收起右侧上下文伴随栏；中屏 (≤1120px) Bento 3 列且右侧栏下沉；窄屏 (≤680px) Bento 2 列，容器圆角由 20px 缩至 16px。</p></section>' +
+      '<section class="param-sec" id="p-space"><h3>间距与圆角阶梯</h3><div class="radius-row">' +
+      '<div class="radius-box" style="border-radius:20px;">20px 容器</div><div class="radius-box" style="border-radius:12px;">12px 卡片</div>' +
+      '<div class="radius-box" style="border-radius:9px;">9px 按钮</div><div class="radius-box" style="border-radius:999px;">999px 胶囊</div></div></section>' +
+      '<section class="param-sec" id="p-comp"><h3>组件 5 态（默认 / 悬停 / 焦点 / 禁用 / 徽章）</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+      '<button type="button" class="btn btn-primary">主按钮 Primary</button><button type="button" class="btn">次按钮 Secondary</button>' +
+      '<button type="button" class="btn" disabled>禁用 Disabled</button><span class="badge">只读胶囊</span><span class="badge badge-stale">新鲜度告警</span></div></section>' +
+      '<section class="param-sec" id="p-motion"><h3>动效与 3D 特效</h3><p style="font-size:13.5px;color:var(--muted);">本工作台定位为高效率阅读与治理界面：仅保留轻量化视口宽度过渡（0.2s），并在 prefers-reduced-motion: reduce 下立即关闭全部过渡；不引入 3D 特效（明确缺项提示）。</p></section>' +
+      '</div></div>'
+    );
+  }
+
+  function renderDoc() {
+    const raw = document.getElementById('raw-design-md').textContent.trim();
+    return (
+      '<div class="split">' +
+      '<aside class="side"><div class="side-title">DESIGN.md 目录</div><ul class="side-list">' +
+      '<li><a class="side-item active" href="#doc-top">整体风格定调</a></li>' +
+      '<li><a class="side-item" href="#doc-raw">完整规范原文</a></li></ul></aside>' +
+      '<div class="panel" id="doc-top"><div class="panel-head"><h2>HTML 化 MD · DESIGN.md</h2><span class="path-pill">assets/DESIGN.md</span></div>' +
+      '<p style="color:var(--muted);font-size:13.5px;margin-top:0;">下方完整呈现当前项目档案风格约束原文，点击顶栏「复制 DESIGN.md」可原样复制到剪贴板。</p>' +
+      '<pre class="md-pre" id="doc-raw">' + raw.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</pre></div></div>'
+    );
+  }
+
+  function renderInstance() {
+    const tabs = [
+      ['readme', '1. README.md', '总览'], ['prd', '2. 产品需求文档', '2 份'],
+      ['design', '3. 前端设计与原型副本', '三件套'], ['evolution', '4. 演进与发布', '三合一'],
+      ['agents', '5. Agent 与技能', 'AGENTS.md'], ['glossary', '6. 专业术语库', GLOSSARY.length + ' 词']
+    ];
+    let headTitle = '', headPath = '', inner = '';
+    if (instTab === 'readme') {
+      headTitle = '1. 项目总览'; headPath = 'README.md';
+      inner = '<p style="font-size:14px;">演示实例：展示「项目档案」接入真实项目后的 6 大核心主线交互布局（无折叠参考区与体检徽章，极简聚焦）。</p><pre class="md-pre">python scripts/project_hub_cli.py audit --root .\npython scripts/project_hub_cli.py clean --root .\npython scripts/project_hub_cli.py build --root .</pre>';
+    } else if (instTab === 'prd') {
+      const prds = [['主需求 PRD.md', 'docs/PRD.md', '定义项目整体产品目标、核心模块边界与客观验收标准。'], ['专项需求 OFFLINE_PROJECT_HUB_PRD.md', 'docs/OFFLINE_PROJECT_HUB_PRD.md', '定义项目档案 6 大主线、DesignForge v3.0 风格约束与跨项目固化复用机制。']];
+      headTitle = '2. 产品需求文档（多 PRD 标签切换）'; headPath = prds[prdIdx][1];
+      inner = '<div class="sub-tabs">' + prds.map((p, i) => '<button type="button" class="sub-tab ' + (i === prdIdx ? 'active' : '') + '" data-pidx="' + i + '">' + p[0] + '</button>').join('') + '</div><p style="font-size:14px;">' + prds[prdIdx][2] + '</p>';
+    } else if (instTab === 'design') {
+      headTitle = '3. 前端设计与原型副本'; headPath = 'docs/design.md + docs/prototypes/';
+      inner = '<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;background:var(--raised);border-bottom:1px solid var(--line);font-size:12px;"><div><strong>1:1 真实脱敏完整原型副本</strong> <span class="badge badge-stale">源码已更新，建议 npm run build 刷新</span></div><div style="display:flex;gap:6px;"><button type="button" class="btn" data-vw="100%">桌面</button><button type="button" class="btn" data-vw="820px">平板</button><button type="button" class="btn" data-vw="390px">手机</button></div></div><div style="width:' + protoWidth + ';margin:0 auto;padding:28px;text-align:center;color:var(--muted);background:var(--background);transition:width .2s;">sandbox iframe 安全隔离预览区（当前视口：' + protoWidth + '）</div></div>';
+    } else if (instTab === 'evolution') {
+      headTitle = '4. 演进与发布（同页三子 Tab）'; headPath = 'TECH_ROADMAP · CHANGELOG · git-workflow';
+      const sub = '<div class="sub-tabs">' + [['roadmap', '技术路线图'], ['changelog', '变更记录'], ['git', 'Git 泳道画板']].map(([k, l]) => '<button type="button" class="sub-tab ' + (evoSub === k ? 'active' : '') + '" data-evo="' + k + '">' + l + '</button>').join('') + '</div>';
+      if (evoSub === 'roadmap') {
+        inner = sub + '<div class="grid"><div class="card"><div class="card-head"><span>Vue 3 + Vite</span><span class="badge">已启用</span></div><div class="card-desc">在线动态 6 大主线项目档案与 6 套主题变量。</div></div><div class="card"><div class="card-head"><span>Python 3.11 标准库</span><span class="badge">已启用</span></div><div class="card-desc">零依赖 audit / clean / build 治理引擎。</div></div></div>';
+      } else if (evoSub === 'changelog') {
+        inner = sub + '<div class="card"><div class="card-head"><span>2026-12-16 · v2.11</span><span class="badge">最新</span></div><div class="card-desc">对齐 DesignForge v3.0 四入口预览合同（index.html）并固化项目档案前端模板。</div></div>';
+      } else {
+        const all = WF_LANES.flatMap(l => l.nodes.map(n => Object.assign({ lane: l.title, tag: l.tag }, n)));
+        const sel = all.find(n => n.id === wfNodeId) || all[0];
+        inner = sub + '<div class="wf-grid"><div class="wf-cols">' + WF_LANES.map(l => '<div class="wf-lane"><strong style="font-size:12px;"><span style="padding:2px 6px;border-radius:4px;background:' + l.color + ';color:#fff;margin-right:6px;">' + l.tag + '</span>' + l.title + '</strong><div class="wf-nodes">' + l.nodes.map(n => '<button type="button" class="wf-node ' + (n.id === sel.id ? 'selected' : '') + '" data-wf="' + n.id + '"><strong>' + n.title + '</strong><span>' + n.cmd + '</span></button>').join('') + '</div></div>').join('') + '</div><aside class="card"><span class="badge">' + sel.tag + '</span><h4 style="margin:8px 0 6px;">' + sel.title + '</h4><div class="card-meta" style="color:var(--accent);">' + sel.cmd + '</div><div class="card-desc">' + sel.note + '</div></aside></div>';
+      }
+    } else if (instTab === 'agents') {
+      headTitle = '5. AGENTS.md 与项目技能'; headPath = 'AGENTS.md';
+      inner = '<h3 style="margin-top:0;">AGENTS.md</h3><p style="font-size:14px;">文档契约与落盘遵循 <code>docs/project-hub.json</code>（「项目档案」入口），跨项目接入严格复用 <code>assets/</code> 固化模板。</p><div class="grid"><div class="card"><div class="card-head"><span>project-hub-offline</span><span class="badge">仓库内置</span></div><div class="card-desc">为任意项目直接接入固化版「项目档案」前端入口与治理命令。</div></div></div>';
+    } else {
+      const cats = ['all', ...new Set(GLOSSARY.map(g => g.cat))];
+      const rows = GLOSSARY.filter(g => (gCat === 'all' || g.cat === gCat) && (!gQuery || (g.term + g.alias + g.def).toLowerCase().includes(gQuery.toLowerCase())));
+      headTitle = '6. 专业术语库（' + rows.length + '/' + GLOSSARY.length + '）'; headPath = 'docs/GLOSSARY.md';
+      inner = '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;"><div class="sub-tabs" style="margin:0;">' + cats.map(c => '<button type="button" class="sub-tab ' + (gCat === c ? 'active' : '') + '" data-gcat="' + c + '">' + (c === 'all' ? '全部分类' : c) + '</button>').join('') + '</div><input id="g-q" class="search" type="search" value="' + gQuery + '" placeholder="筛选术语或定义…"></div><div class="grid">' + rows.map(g => '<div class="card"><div class="card-head"><span>' + g.term + '</span><span class="badge">' + g.cat + '</span></div><div class="card-meta">' + g.alias + '</div><div class="card-desc">' + g.def + '</div></div>').join('') + '</div>';
+    }
+    return '<div class="split"><aside class="side"><div class="side-title">项目档案 · 6 大核心主线</div><ul class="side-list">' +
+      tabs.map(([k, l, s]) => '<li><button type="button" class="side-item ' + (instTab === k ? 'active' : '') + '" data-inst="' + k + '"><span>' + l + '</span><small>' + s + '</small></button></li>').join('') +
+      '</ul></aside><div class="panel"><div class="panel-head"><h2>' + headTitle + '</h2><span class="path-pill">' + headPath + '</span></div>' + inner + '</div></div>';
+  }
+
+  function render() {
+    document.querySelectorAll('.entry-btn').forEach(b => b.classList.toggle('active', b.dataset.entry === entry));
+    const root = document.getElementById('app-root');
+    if (entry === 'home') root.innerHTML = renderHome();
+    else if (entry === 'params') root.innerHTML = renderParams();
+    else if (entry === 'doc') root.innerHTML = renderDoc();
+    else root.innerHTML = renderInstance();
+
+    root.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { entry = b.dataset.go; render(); });
+    root.querySelectorAll('[data-copy]').forEach(el => el.onclick = async () => {
+      const text = el.dataset.copy;
+      try { await navigator.clipboard.writeText(text); say('已复制词元：' + text); } catch { say('词元名：' + text); }
+    });
+    root.querySelectorAll('[data-inst]').forEach(b => b.onclick = () => { instTab = b.dataset.inst; render(); });
+    root.querySelectorAll('[data-pidx]').forEach(b => b.onclick = () => { prdIdx = Number(b.dataset.pidx); render(); });
+    root.querySelectorAll('[data-vw]').forEach(b => b.onclick = () => { protoWidth = b.dataset.vw; render(); });
+    root.querySelectorAll('[data-evo]').forEach(b => b.onclick = () => { evoSub = b.dataset.evo; render(); });
+    root.querySelectorAll('[data-wf]').forEach(b => b.onclick = () => { wfNodeId = b.dataset.wf; render(); });
+    root.querySelectorAll('[data-gcat]').forEach(b => b.onclick = () => { gCat = b.dataset.gcat; render(); });
+    const gq = document.getElementById('g-q');
+    if (gq) gq.oninput = () => { gQuery = gq.value; render(); document.getElementById('g-q').focus(); };
+  }
+
+  document.querySelectorAll('.entry-btn').forEach(b => b.onclick = () => { entry = b.dataset.entry; render(); });
+  document.getElementById('btn-theme').onclick = () => {
+    const r = document.documentElement;
+    r.dataset.theme = r.dataset.theme === 'night' ? 'light' : 'night';
+    say('已切换至 ' + (r.dataset.theme === 'night' ? '深夜蓝（night）' : '浅色（light）') + ' 主题');
+  };
+  document.getElementById('btn-copy-design').onclick = async () => {
+    const raw = document.getElementById('raw-design-md').textContent;
+    try {
+      await navigator.clipboard.writeText(raw);
+      say('已复制完整 DESIGN.md 原文（无夹带翻译或导航）');
+    } catch {
+      document.getElementById('copy-fallback-text').value = raw;
+      document.getElementById('copy-modal').classList.remove('hidden');
+      say('剪贴板不可用，已打开手动复制窗口');
+    }
+  };
+  document.getElementById('close-modal').onclick = () => document.getElementById('copy-modal').classList.add('hidden');
+
+  render();
+})();
+</script>
+</body>
+</html>
