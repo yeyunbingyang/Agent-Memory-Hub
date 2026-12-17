@@ -1,8 +1,10 @@
 # Agent Memory Hub · 在线展示
 
-[打开在线预览](https://yeyunbingyang.github.io/Agent-Memory-Hub/) · [查看自动部署](https://github.com/yeyunbingyang/Agent-Memory-Hub/actions/workflows/pages.yml)
-
 通过星图或普通导航浏览提示词、技能、项目、MCP、适配器和项目档案。站点使用脱敏示例和维护者选择公开的资料，支持搜索、筛选和查看详情。主要写入按钮禁用，次要写入操作隐藏。站点无需后端，不能修改本机数据。
+
+**🌐 在线预览：[https://yeyunbingyang.github.io/Agent-Memory-Hub/](https://yeyunbingyang.github.io/Agent-Memory-Hub/)**
+
+[查看自动部署](https://github.com/yeyunbingyang/Agent-Memory-Hub/actions/workflows/pages.yml)
 
 ## 选择公开项目
 
