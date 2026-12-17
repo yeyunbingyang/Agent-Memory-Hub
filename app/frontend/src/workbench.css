@@ -1,0 +1,654 @@
+#app .hubBoard {
+  background: transparent;
+  --ink: var(--tone-ink);
+  --wash: var(--tone-hover);
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+#app .hubBoard h1,
+#app .hubBoard h2,
+#app .hubBoard h3 {
+  margin: 0;
+  color: var(--ink);
+}
+#app .hubBoard h2 {
+  font-size: 21px;
+}
+#app .hubBoard h3 {
+  font-size: 16px;
+}
+#app .hubBoard .paper {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--lift);
+}
+#app .hubBoard :where(.row, .tabs, .tile, .pill, button:not(:where(.legacy *, dialog *, [role='switch']))) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+#app .hubBoard .row {
+  flex-wrap: wrap;
+}
+#app .hubBoard .sp {
+  flex: 1;
+}
+#app .hubBoard svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+#app .hubBoard :where(button, input, textarea, select):not(:where(.legacy *, dialog *, [role='switch'])) {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--btn-sec-bd, var(--tone-field));
+  border-radius: 10px;
+  min-height: 36px;
+  padding: 7px 12px;
+  max-width: 100%;
+  min-width: 0;
+}
+#app .hubBoard :is(input, textarea, select) {
+  outline-offset: 0;
+}
+#app .hubBoard :is(button, select) {
+  font-size: 13px;
+  cursor: pointer;
+}
+#app .hubBoard :where(button:not(.legacy *, dialog *, [role='switch'])) {
+  justify-content: center;
+  line-height: 1.45;
+  white-space: nowrap;
+  background: var(--btn-sec-bg, var(--panel));
+  color: var(--btn-sec-fg, var(--ink));
+  border: 1px solid var(--btn-sec-bd, var(--tone-field));
+  box-shadow: var(--btn-sec-shadow, none);
+  font-weight: 500;
+}
+#app .hubBoard button.flat {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  color: var(--accent);
+  padding: 5px 8px;
+}
+#app .hubBoard button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#app .hubBoard button:hover:not(:disabled, .legacy *, dialog *, [role='switch']) {
+  background: var(--btn-sec-hover-bg, var(--wash));
+  border-color: var(--btn-sec-hover-bd, var(--tone-accent));
+  color: var(--accent);
+}
+#app .hubBoard button.cta {
+  background: var(--btn-pri-bg, var(--tone-primary));
+  color: var(--btn-pri-fg, var(--solid));
+  border: 1px solid var(--btn-pri-bd, var(--solid));
+  font-weight: 700;
+  min-height: 39px;
+  box-shadow: var(--btn-pri-shadow, 0 2px 0 var(--solid));
+}
+#app .hubBoard button.cta:hover {
+  background: var(--btn-pri-hover, var(--tone-primary));
+  color: var(--btn-pri-fg, var(--solid));
+  border-color: var(--btn-pri-bd, var(--solid));
+}
+#app .hubBoard .danger {
+  background: var(--btn-dng-bg, var(--tone-blush));
+  color: var(--btn-dng-fg, var(--tone-red));
+  border: 1px solid var(--btn-dng-bd, var(--tone-redline));
+  box-shadow: none;
+}
+#app .hubBoard .tabs {
+  border-bottom: 1px solid var(--line);
+  padding: 0 22px;
+  gap: 23px;
+  overflow: auto;
+}
+#app .hubBoard .tabs button {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  min-height: 58px;
+  flex: none;
+  border-bottom: 3px solid transparent;
+  padding: 3px 5px 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+#app .hubBoard .tabs button.sel {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+#app .hubBoard .tabs small {
+  white-space: nowrap;
+}
+#app .hubBoard .pad {
+  padding: 20px 24px;
+  min-width: 0;
+}
+#app .hubBoard .toolbar {
+  margin: 16px 0;
+}
+#app .hubBoard .find {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  width: 350px;
+  color: var(--muted);
+}
+#app .hubBoard .find svg {
+  position: absolute;
+  left: 11px;
+}
+#app .hubBoard .find input {
+  padding-left: 35px;
+  width: 100%;
+}
+#app .hubBoard .split {
+  display: grid;
+  grid-template-columns: 262px minmax(0, 1fr);
+  min-height: 600px;
+}
+#app .hubBoard .side {
+  border-right: 1px solid var(--line);
+  background: color-mix(in srgb, var(--background) 64%, var(--panel));
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+#app .hubBoard .item {
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  justify-content: flex-start;
+  gap: 12px;
+  text-align: left;
+  font-size: 14px;
+  white-space: normal;
+  padding: 12px;
+}
+#app .hubBoard .item svg {
+  color: var(--accent);
+}
+#app .hubBoard button.active,
+#app .hubBoard .batch {
+  background: var(--raised);
+  color: var(--accent);
+  border-color: transparent;
+}
+#app .hubBoard .batch {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+#app .hubBoard .tile {
+  display: inline-flex;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 11px;
+  flex: none;
+}
+#app .hubBoard .tile svg {
+  width: 21px;
+  height: 21px;
+}
+#app .hubBoard .pill {
+  display: inline-flex;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  min-height: 24px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border: none;
+}
+#app .hubBoard :is(.pill, .tile) {
+  background: var(--raised);
+  color: var(--accent);
+}
+#app .hubBoard :is(.skill, .good) {
+  background: var(--tone-mint);
+  color: var(--tone-good);
+}
+#app .hubBoard :is(.project, .warn) {
+  background: color-mix(in srgb, #ffbd56 18%, var(--panel));
+  color: var(--tone-amber);
+}
+#app .hubBoard .workflow {
+  color: var(--tone-red);
+  background: var(--tone-blush);
+}
+#app .hubBoard .core {
+  color: color-mix(in srgb, #9663ff 65%, var(--ink));
+  background: color-mix(in srgb, #936aff 11%, var(--panel));
+}
+#app .hubBoard .adapter {
+  color: var(--muted);
+  background: var(--tone-soft);
+}
+#app .hubBoard :is(small, .muted) {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+#app .hubBoard .sub {
+  display: block;
+  margin-top: 4px;
+}
+#app .hubBoard :is(strong, small, h2, .wrap) {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#app .hubBoard .box {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+}
+#app .hubBoard .sep {
+  border-top: 1px solid var(--line);
+  margin: 14px 0;
+}
+#app .hubBoard .scroll {
+  overflow: auto;
+  max-height: 68vh;
+}
+#app .hubBoard table {
+  border-spacing: 0;
+  border-collapse: separate;
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+}
+#app .hubBoard th {
+  background: var(--tone-soft);
+  color: var(--muted);
+  font-size: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  white-space: nowrap;
+  text-align: inherit;
+}
+#app .hubBoard :is(td, th):not(.legacy *) {
+  padding: 9px 12px;
+}
+#app .hubBoard td {
+  border-bottom: 1px solid var(--line);
+  height: 68px;
+  vertical-align: middle;
+  background: var(--panel);
+}
+#app .hubBoard th:first-child {
+  border-radius: 9px 0 0 9px;
+}
+#app .hubBoard th:last-child {
+  border-radius: 0 9px 9px 0;
+}
+#app .hubBoard tr:hover td {
+  background: var(--wash);
+}
+#app .hubBoard .line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: flex-end;
+}
+#app .hubBoard .line button {
+  min-width: max-content;
+}
+#app .hubBoard button.name {
+  padding: 4px;
+  border: none;
+  background: none;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  white-space: normal;
+  min-width: 190px;
+}
+#app .hubBoard .form {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  align-content: start;
+  min-width: 0;
+}
+#app .hubBoard .form label:not(.row) {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+#app .hubBoard .form label:not(.row) > :is(input, select, textarea) {
+  width: 100%;
+}
+#app .hubBoard .form footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+#app .hubBoard input[type='checkbox'] {
+  padding: 0;
+  appearance: auto;
+  min-height: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+#app .hubBoard .msg {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 300;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: var(--panel);
+  border-radius: 12px;
+  box-shadow: var(--lift);
+  pointer-events: none;
+}
+#app .hubBoard .empty {
+  padding: 44px 14px;
+  text-align: center;
+  color: var(--muted);
+}
+#app .hubBoard .resultEnd {
+  justify-content: flex-end;
+  padding-top: 12px;
+}
+#app .hubBoard .resultEnd button {
+  min-height: 30px;
+  padding: 5px 9px;
+}
+#app .hubBoard .doc {
+  font-size: 15px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+#app .hubBoard .doc pre {
+  white-space: pre-wrap;
+}
+#app .hubBoard .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone-good);
+  display: inline-block;
+  margin-right: 6px;
+}
+#app .hubBoard .grow {
+  flex: 1;
+  min-width: 0;
+}
+#app .hubBoard .side .find {
+  width: 100%;
+}
+:root.dense #app .hubBoard td {
+  padding-block: 4px;
+  height: 46px;
+}
+@media (max-width: 1100px) {
+  #app .hubBoard .split {
+    grid-template-columns: 216px minmax(0, 1fr);
+  }
+  #app .hubBoard .tabs {
+    gap: 11px;
+  }
+  #app .hubBoard .pad {
+    padding: 16px;
+  }
+}
+@media (max-width: 800px) {
+  #app .hubBoard .split {
+    display: block;
+    min-height: 0;
+  }
+  #app .hubBoard .side {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 13px;
+    max-height: 300px;
+    overflow: auto;
+  }
+  #app .hubBoard .side:not(.opened) > :not(.mobile) {
+    display: none;
+  }
+  #app .hubBoard .tabs {
+    padding: 0 10px;
+    gap: 12px;
+  }
+  #app .hubBoard .tabs button {
+    font-size: 13px;
+    min-height: 46px;
+  }
+  #app .hubBoard .tabs small {
+    display: none;
+  }
+  #app .hubBoard .pad {
+    padding: 12px;
+  }
+  #app .hubBoard .head {
+    gap: 6px;
+  }
+  #app .hubBoard .head h1 {
+    font-size: 22px;
+  }
+  #app .hubBoard .head h1 small {
+    font-size: 14px;
+  }
+  #app .hubBoard .head button {
+    padding: 6px 9px;
+  }
+  #app .hubBoard .msg {
+    width: max-content;
+    max-width: 88%;
+  }
+  #app .hubBoard :is(td, th):not(.legacy *) {
+    padding: 7px;
+  }
+  #app .hubBoard .form {
+    padding: 14px;
+  }
+}
+@media (min-width: 801px) {
+  #app .hubBoard .mobile {
+    display: none;
+  }
+}
+
+#app .hubBoard .scroll {
+  overflow-x: auto;
+}
+#app .hubBoard .scroll table {
+  min-width: 920px;
+}
+#app .hubBoard .scroll tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+#app .hubBoard .scroll tr > th:first-child {
+  z-index: 3;
+}
+@media (max-width: 820px) {
+  #app .hubBoard .scroll tr > :first-child,
+  #app .hubBoard .scroll tr > th:first-child,
+  #app .hubBoard .scroll :is(th, td) {
+    position: static;
+  }
+  #app .hubBoard .scroll table {
+    table-layout: auto;
+  }
+  #app .hubBoard button.name {
+    min-width: 180px;
+    white-space: nowrap;
+  }
+}
+#app .hubBoard .paper > .hintbar {
+  padding: 12px 20px;
+  color: var(--muted);
+}
+#app .hubBoard .paper .hintbar a {
+  color: var(--accent);
+}
+#app .hubBoard .form .error {
+  color: var(--tone-red);
+}
+#app .hubBoard .tabs .sp {
+  margin-left: auto;
+}
+#app .hubBoard .tabs small {
+  flex: none;
+}
+#app .hubBoard .row .find {
+  min-width: min(240px, 100%);
+}
+#app .hubBoard .form button {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 6px 12px;
+  border-radius: 9px;
+  min-height: 34px;
+}
+#app .hubBoard .paper .empty button {
+  margin: auto;
+}
+@media (max-width: 600px) {
+  #app .hubBoard .scroll table tr > :first-child {
+    max-width: 145px;
+  }
+  #app .hubBoard .scroll button.name {
+    min-width: 120px;
+  }
+  #app .hubBoard .scroll button.name .tile {
+    display: none;
+  }
+}
+
+#app .hubBoard .toolsGrid button.name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#app .hubBoard .toolsGrid button.name:not(:hover) {
+  background: transparent;
+}
+#app .hubBoard .toolsGrid td .name .sub {
+  margin-top: 2px;
+}
+#app .hubBoard .paper .tabs button {
+  min-height: 56px;
+}
+#app .hubBoard .paper .item {
+  justify-content: flex-start;
+}
+#app .hubBoard .paper button.pill {
+  min-height: 25px;
+}
+#app .hubBoard .paper .side .mobile {
+  white-space: normal;
+}
+#app .hubBoard .paper .edit4 {
+  border: none;
+  border-radius: 0;
+}
+#app .hubBoard .paper .num {
+  display: flex;
+}
+#app .hubBoard .paper progress {
+  appearance: none;
+  height: 7px !important;
+  width: 170px;
+}
+#app .hubBoard progress::-webkit-progress-bar {
+  background: var(--tone-soft);
+  border-radius: 8px;
+}
+#app .hubBoard progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 8px;
+}
+@media (min-width: 801px) {
+  #app .hubBoard .side button.mobile {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  #app .hubBoard .paper .side:not(.opened) > :not(.mobile) {
+    display: none;
+  }
+}
+
+#app .hubBoard .stats button[aria-pressed='true']::after {
+  display: none;
+}
+#app .hubBoard .paper .tabs button {
+  min-width: max-content;
+}
+#app .hubBoard .paper .side .item {
+  white-space: normal;
+}
+#app .hubBoard .paper .side .item span {
+  min-width: 0;
+}
+#app .hubBoard .paper .side .item strong {
+  overflow-wrap: anywhere;
+}
+#app .hubBoard .paper .side .item:not(.active):not(:hover) {
+  background: transparent;
+  border-color: transparent;
+}
+#app .hubBoard .toolsGrid .name strong {
+  overflow-wrap: anywhere;
+}
+#app .hubBoard .paper .form .box {
+  min-width: 0;
+}
+#app .hubBoard .form select {
+  width: 100%;
+}
+#app .hubBoard .form .row button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  #app .hubBoard .paper .tabs button {
+    min-height: 46px;
+  }
+  #app .hubBoard .stats button {
+    min-height: 38px;
+  }
+  #app .hubBoard .paper .pad > .box.toolbar > .row small {
+    display: none;
+  }
+  #app .hubBoard .toolsGrid tr > :first-child {
+    min-width: 146px;
+    max-width: 146px;
+    width: 146px;
+  }
+  #app .hubBoard .toolsGrid .name .tile {
+    display: none;
+  }
+  #app .hubBoard .toolsGrid tr > :first-child .row {
+    gap: 4px;
+  }
+  #app .hubBoard .split > .side + .flowPanel > .row .grow {
+    min-width: calc(100% - 56px) !important;
+  }
+}

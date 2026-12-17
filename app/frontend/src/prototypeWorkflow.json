@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "name": "前端开发示例",
+  "description": "展示从界面设计到交付核对的流程，以及每一步引用的资源。",
+  "steps": [
+    { "title": "核对需求和验收范围", "references": [] },
+    { "title": "设计并实现界面", "references": [{ "kind": "skill", "id": "frontend-design" }] },
+    { "title": "整理改动与验收记录", "references": [{ "kind": "tool", "id": "github" }] }
+  ]
+}

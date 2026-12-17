@@ -1,0 +1,325 @@
+#app [data-page=graph]>main.neural{width:100%;max-width:none;margin:0;padding:0}
+.neural{--sky:#060a14;--frost:#10121ac7;--hair:#a9c9ff26;--faint:#97abc9;--bright:#f0f5ff;--gold:#ffce7a;position:relative;isolation:isolate;display:flex;flex-direction:column;flex:1;min-width:0;color:var(--bright);font:14px/1.5 'Segoe UI','Microsoft YaHei UI',sans-serif;background:radial-gradient(ellipse 62% 75% at 51% 39%,#111526,#08090d 76%)}
+.neural .glass{background:var(--frost);border:1px solid var(--hair);backdrop-filter:blur(18px);box-shadow:0 8px 32px #0002,inset 0 1px #ffffff07;border-radius:16px}
+.neural :is(button,a){display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:8px;background:none;border:0;color:inherit;border-radius:10px;padding:7px 11px;font:inherit;cursor:pointer;transition:background .16s,opacity .18s,box-shadow .16s}
+.neural :is(button,a):hover,.neural button[aria-pressed=true]{background:#8fbeff16;color:#fff}
+.neural button{min-height:0}
+.neural button:disabled{cursor:default}
+.neural small{color:var(--faint);font-size:12px;font-weight:400}
+.neural svg{width:17px;height:17px;flex:none}
+.neural i{width:7px;height:7px;flex:none;border-radius:50%;background:var(--glow);box-shadow:0 0 11px var(--glow)}
+.neural .sky{position:relative;flex:1;min-height:0;overflow:hidden;user-select:none}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.sky canvas:active{cursor:grabbing}
+.neural .legend {
+  position: absolute; top: 16px; right: 18px; width: 176px; padding: 12px; border-radius: 14px; z-index: 20;
+  transition: opacity 0.28s ease, transform 0.32s ease;
+}
+.neural .legend div { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+.neural .legend button {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 5px 7px; border-radius: 8px; cursor: pointer; font-size: 12px; transition: background 0.15s, opacity 0.2s;
+}
+.neural .legend button:hover { background: rgba(255, 255, 255, 0.06); }
+.neural .legend button.dim { opacity: 0.38; }
+.neural .legend span { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.neural .legend i { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.neural .fxBar {
+  position: absolute; top: 16px; left: 18px; z-index: 22;
+  display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 13px;
+  transition: opacity 0.28s ease, transform 0.32s ease;
+}
+.neural .fxBar button {
+  padding: 5px 10px; border-radius: 9px; border: 1px solid transparent;
+  background: transparent; color: var(--text-secondary); font-size: 11.5px; font-weight: 500;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.neural .fxBar button:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+.neural .fxBar button[aria-pressed=true] {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.24));
+  border-color: rgba(129, 140, 248, 0.52); color: #fff; font-weight: 600;
+  box-shadow: 0 0 14px rgba(99, 102, 241, 0.28);
+}
+.neural .satellite {
+  position: absolute; top:0;left:0;text-align:left; pointer-events: auto;
+  padding: 8px 13px; border-radius: 13px; cursor: pointer;
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(13, 15, 23, 0.78); backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+  transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.25s ease, box-shadow 0.2s ease;
+}
+.neural .satellite:hover {
+  scale:1.04;
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 12px 28px rgba(99, 102, 241, 0.28);
+}
+.neural .satellite.resonant {
+  border-color: rgba(56, 189, 248, 0.58);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.34);
+}
+.neural .satellite.dim { opacity: 0.25; }
+.satellite b { font-size: 18px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.satellite span { font-size: 12px; font-weight: 600; color: #fff; }
+.satellite small { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+
+.neural .graphDock {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  width: min(680px, calc(100vw - 24px)); z-index: 3;
+  display: flex; flex-direction: column; gap: 8px;
+  transition: opacity 0.28s ease, transform 0.32s ease;
+}
+.neural .metrics {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  padding: 10px 14px; border-radius: 14px;
+}
+.neural .metrics button { display: flex; flex-direction: column; gap: 2px; }
+.metrics span { font-size: 10.5px; color: var(--text-muted); }
+.metrics b { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.neural .findGraph { padding: 8px 10px; border-radius: 14px; display: flex; flex-direction: column; gap: 8px; }
+.askStar { display: flex; align-items: center; gap: 8px; }
+.askStar input {
+  flex: 1; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle);
+  border-radius: 10px; padding: 8px 12px; font-size: 12.5px; outline: none;
+}
+.askStar input:focus { border-color: rgba(99, 102, 241, 0.6); }
+.starQuick { display: flex; flex-wrap: wrap; gap: 6px; }
+.neural .starQuick button {
+  padding: 4px 10px; border-radius: 99px; font-size: 11px; color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); cursor: pointer;
+  transition: all 0.15s;
+}
+.neural .starQuick button:hover { background: rgba(99, 102, 241, 0.16); color: #fff; border-color: rgba(129, 140, 248, 0.45); }
+
+.neural{--text-muted:#8292ad;--text-secondary:#b1bcd0;--border-subtle:#ffffff17}
+.neural .satellite{min-width:112px;z-index:1}
+.neural .satellite b{color:var(--glow)}
+.neural .satellite span,.satellite small,.moduleRail span,.moduleRail small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.neural .satellite{max-width:174px}
+.neural .satellite .starIssue{position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:#ff8397;box-shadow:0 0 0 2px #120f17,0 0 11px #ff647d99}
+.neural .satellite:has(.starIssue) small{color:#ffadb9}
+.neural .dim{opacity:.32}
+.neural .nucleus{position:absolute;left:50%;top:var(--center-y,45%);translate:-50% -50%;color:white;text-shadow:0 1px 5px #070810,0 0 6px #040618,0 0 18px #6178ff;white-space:nowrap;border-radius:50%;background:radial-gradient(ellipse,#060819b0 8%,#15162c57 42%,transparent 69%);font-size:19px;width:123px;height:73px;letter-spacing:-.3px}
+.neural .nucleus:hover{background:radial-gradient(ellipse,#191535bf,transparent 68%)}
+.neural .fxBar{max-width:95%;overflow:auto;scrollbar-width:none}
+.neural .legend{display:grid}
+.neural .legend button{justify-content:start;gap:8px}
+.neural .legend button small{margin-left:auto;color:#8391aa;font-size:11px}
+.neural .legend div button{color:#7dd3fc;padding:0}
+.neural .legend .unlinked{margin-top:6px;padding-top:10px;border-top:1px solid #ffffff15;border-radius:0}
+.neural .legend .unlinked i{background:none;border:1px dashed #94a3b8;box-shadow:none}
+.neural .legend button[aria-pressed=true]{color:var(--glow)}
+.skyTools{position:absolute;bottom:18px;right:18px;padding:4px;display:flex;gap:2px}
+.neural .skyTools button{width:30px;height:30px;padding:0;color:#abb6cf}
+.skyHint{position:absolute;bottom:18px;left:20px;letter-spacing:2px;pointer-events:none;opacity:.4;font-weight:700}
+.neural .metrics{padding:8px 10px}
+.neural .metrics button{align-items:start;padding:0 4px;gap:0}
+.neural .metrics small{font-size:10px;color:inherit}
+.askStar input{width:0;color:#eef1ff}
+.neural .analysis,.neural .presetList button[aria-pressed=true]{background:linear-gradient(135deg,#38bdf838,#a855f73d);box-shadow:inset 0 0 0 1px #818cf887,0 0 14px #6366f133;color:#fff;padding:7px 13px;font-size:12px}
+.starQuick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.neural .starQuick button{white-space:nowrap}
+.neural .treeHint{align-self:center;border-radius:20px;font-size:11px;color:#aeb8cc;padding:6px 14px;background:#10121ae6;border:1px solid #ffffff14}
+.neural .closeResults{position:fixed;inset:-200vh -150vw;z-index:-1}
+.neural .graphDock.fromTop{top:0;justify-content:flex-end;pointer-events:none;z-index:5}
+.neural .graphDock.fromTop>*{pointer-events:auto}
+.neural .fromTop .searchResults{bottom:auto;top:14px;left:auto;right:min(0px,calc(362px - 50vw));width:min(535px,94vw);z-index:5}
+.neural .searchResults .hits button{min-height:37px}
+.neural .starCategories{display:grid;gap:6px}
+.neural .starCategories label{display:grid;grid-template-columns:35px minmax(0,1fr) minmax(0,1fr);gap:9px}
+.neural .starCategories input{color:inherit;min-width:0;border:1px solid var(--hair);border-radius:7px;background:#ffffff08;padding:6px}
+.neural .starCategories input[type=color]{padding:0;width:32px;height:31px}
+.neural .starDetail .summary{background:#ffffff0b;padding:12px;border:1px solid var(--hair);border-radius:12px;margin:16px 0;line-height:1.8}
+.neural .summary strong{display:block;color:#c4b5fd;margin-bottom:5px}
+.neural .leaf.coactive{background:#38bdf814;border-color:#38bdf869}
+.neural .leaf:is(:hover,:focus-visible){background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%),#818cf82e,transparent 72%),#ffffff0b}
+
+
+.neural .presetList,.neural .starColors{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.neural .starColors{grid-template-columns:repeat(4,1fr)}
+.neural .starColors label{display:grid;gap:3px;font-size:12px}
+.neural .starColors input{width:100%;height:32px;padding:0;background:none;border:0}
+.neural:not(.quiet) :is(.satellite,.metrics) b{animation:showCount .34s ease-out}
+@keyframes showCount{from{transform:translateY(4px);opacity:.2}}
+.neural.quiet *{animation:none!important;transition:none!important}
+.neural .searchResults{position:absolute;bottom:calc(100% + 9px);width:100%;padding:14px 15px;background:#0f182bf7;box-shadow:0 18px 75px #02040aa6;max-height: min(54vh,490px);display:flex;flex-direction:column;overflow:auto}
+.neural .resultLabel,.connections{display:flex;align-items:center;font-weight:600;gap:7px}
+.neural .resultLabel button,.connections span{margin-left:auto}
+.neural .queries{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 9px}
+.neural .queries button,.neural .quickRepos button{font-size:12px;color:#a8c8f6;border-radius:17px;border:1px solid var(--hair);padding:5px 10px}
+.neural .queries [aria-pressed=true]{color:#ffe2a6;border-color:#ffcd7588}
+.hits{overflow:auto;min-height:76px}
+.neural .hits button{width:100%;justify-content:start;gap:12px;text-align:left}
+.hits span{overflow-wrap:anywhere}
+.hits small{margin-left:auto;white-space:nowrap}
+.gWarning{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;color:#ffc693;background:#311f20;font-size:13px;padding:3px 14px}
+.neural .gWarning a{color:#91ccff}
+.neural .mapStage{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);flex:1 0 0;min-height:590px;min-width:0;isolation:isolate;overflow:clip}
+.mapStage>section{grid-area:1/1;min-width:0}
+.neural::before{content:"";position:absolute;inset:0;z-index:-1;background:#08090d;opacity:0;transition:opacity .42s;pointer-events:none}
+.neural.drilled::before{opacity:1}
+.neural.quiet::before{transition:none}
+.neural .tree{width:100%;position:relative;display:flex;flex-direction:column;min-height:0}
+.neural .crumb,.branchTitle,.quickRepos{display:flex;align-items:center;gap:10px}
+.neural .crumb{position:absolute;right:18px;top:8px;z-index:2}
+.neural .crumb>:not(a){display:none}
+.neural .crumb a{padding:5px 10px;font-size:12px}
+.neural .crumb button{padding-left:0}
+.crumb b,.branchTitle b{font-size:17px;color:var(--glow)}
+.crumb a{margin-left:auto;border:1px solid var(--hair);font-size:13px}
+.neural .branchGroups{position:absolute;top:5px;left:426px;right:164px;z-index:2;display:flex;gap:6px;align-items:center;overflow-x:auto;padding:4px 0}
+.neural .branchGroups :is(button,a){flex:none;font-size:11px;gap:5px;padding:5px 9px;color:#a7b0c6;border:1px solid transparent;border-radius:20px}
+.neural .branchGroups .nested{padding-inline:6px;color:#8791ab}
+.neural .branchGroups small{font-variant-numeric:tabular-nums;color:inherit;opacity:.8}
+.neural .branchGroups [aria-pressed=true]{background:color-mix(in srgb,var(--glow) 11%,transparent);border-color:color-mix(in srgb,var(--glow) 25%,transparent);color:var(--glow)}
+.neural .branches{position:relative;flex:1 0 0;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:180px 196px minmax(0,1fr);min-height:0;isolation:isolate}
+.neural .mindWires{width:100%;height:100%;position:absolute;pointer-events:none;inset:0;fill:none;stroke-linecap:round;overflow:visible}
+.mindWires .trunk{stroke:var(--glow);stroke-opacity:.2;stroke-width:1.1}
+.mindWires .filament{stroke:var(--glow);stroke-opacity:.36;stroke-width:1.35;transition:stroke-opacity .16s}
+.mindWires .lit{stroke:var(--glow);stroke-opacity:.88;stroke-width:2.2;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--glow) 35%,transparent))}
+.neural .tinyOrb{place-self:center;position:relative;z-index:2;border-radius:50%;height:150px;width:150px;padding:0}
+.neural .tinyOrb:hover{background:none}
+.tinyOrb canvas{width:150px;height:150px;flex:none;transition:scale .24s}
+.tinyOrb small{position:absolute;top:102%;font-size:11px;color:#738099;white-space:nowrap}
+.tinyOrb:hover canvas{scale:1.13}
+.neural .moduleRail{position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:16px 10px}
+.neural .moduleRail button{justify-content:flex-start;gap:8px;text-align:left;border-radius:12px;background:#101117;border:1px solid #ffffff14;height:52px;padding:9px 12px;font-size:12.5px;font-weight:620;line-height:1.25;letter-spacing:.1px;font-variant-numeric:tabular-nums;transition:background .18s,border-color .18s,box-shadow .2s}
+.neural .moduleRail button:hover{background:#171921;border-color:#ffffff26}
+.neural .moduleRail button[aria-pressed=true]{background:#1a1c29;border-color:#818cf887;box-shadow:0 0 24px #6366f12b}
+.neural .moduleRail small{display:block;font:400 10px/1.25 'Segoe UI',sans-serif;color:#7888a5;margin-top:2px}
+.neural .moduleRail i{--glow:var(--tone);width:9px;height:9px;box-shadow:0 0 10px var(--glow)}
+.neural .moduleRail b{margin-left:auto;color:var(--tone);font-size:13px}
+.neural .branchContent{display:flex;position:relative;flex-direction:column;margin:0 29px 0 54px;padding:53px 0 62px;min-width:0;min-height:0;overflow:hidden}
+.branchTitle,.quickRepos{margin:4px 0;flex-wrap:wrap;overflow-wrap:anywhere}
+.branchTitle span{font-size:13px;color:var(--faint)}
+.quickRepos button{min-width:0;overflow-wrap:anywhere}
+.neural .nodeList{position:relative;overflow:auto;min-height:0;max-height:calc(100% - 24px);padding:8px 6px 8px 0;scroll-padding:8px;mask-image:linear-gradient(transparent,#000 12px,#000 calc(100% - 12px),transparent)}
+.neural .leaf{position:relative;width:100%;min-height:55px;justify-content:start;gap:11px;padding:8px 14px;margin-bottom:5px;text-align:left;font-size:13px;line-height:1.37;font-weight:520;border-radius:12px;color:#f0f1f6}
+.neural .leaf i{width:9px;height:9px;box-shadow:0 0 10px var(--glow)}
+.leaf span,.neural .edge span{flex:1;min-width:0;overflow-wrap:anywhere}
+.leaf small,.edge small{display:block;margin-top:3px}
+.neural .leaf small{font-size:11px;color:#8491ab}
+.neural .leaf svg:last-child{opacity:0}
+.neural .leaf:is(:hover,:focus-visible) svg:last-child{opacity:1;color:var(--glow)}
+.neural .leaf[aria-pressed=true]{background:#7e88ff20;box-shadow:inset 0 0 0 1px #7e88ff50}
+.neural .leaf:is(:hover,:focus-visible) i{box-shadow:0 0 17px 2px var(--glow)}
+.neural em{font:normal 12px/1.6 'Segoe UI','Microsoft YaHei UI',sans-serif;color:var(--gold)}
+.neural .bad{color:#ff929f}
+.emptyGraph{display:grid;padding:52px 0;text-align:center;color:var(--faint)}
+
+#app .neuralDrawer{--tone-paper:#101929;--tone-ink:#f0f5ff;--tone-soft:#16243a;--line:#2b3b58;--tone-line:#2b3b58;--muted:#a8bddb;--hub-ink:#f0f5ff;--panel:#101929;color:#f0f5ff;background:#101929;border-color:#324565}
+#app .neuralDrawer>header{background:#152138;color:#f0f5ff;padding:16px 21px;display:flex;align-items:center;justify-content:space-between}
+#app .neuralDrawer>header button{font-size:21px}
+.neuralDrawer::backdrop{background:#02071299;backdrop-filter:blur(3px)}
+.assetDetail,.graphSettings{padding:24px;overflow:auto;overflow-wrap:anywhere}
+.assetDetail h2{font-size:24px;margin:0 0 4px;color:var(--glow)}
+.assetDetail code{color:var(--faint)}
+.facts,.goManage{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.facts span{padding:4px 9px;background:#1a2c44;font-size:13px;border-radius:7px}
+.neural .goManage a,.graphSettings button{border:1px solid var(--hair)}
+.neural .goManage a:first-child{background:var(--glow);color:#0c1421;font-weight:600}
+.connections{border-top:1px solid var(--hair);padding:23px 0 14px}
+.connections span{font-size:12px;font-weight:400;color:var(--faint)}
+.neural .edge{width:100%;justify-content:start;text-align:left;padding:12px 6px;gap:14px;border-bottom:1px solid var(--hair)}
+.edge span{flex:1}
+.neural .edge svg:first-child{stroke:var(--edge);fill:none;width:66px;height:28px;stroke-width:1.7}
+.edge.broken svg path:first-child{stroke-dasharray:4 4}
+.edge.broken small{color:var(--edge)}
+.rev{transform:scaleX(-1)}
+.graphSettings{display:grid;gap:20px}
+.graphSettings label{display:flex;align-items:center;gap:12px}
+.graphSettings p{margin:0;color:var(--faint)}
+.neural *{scrollbar-width:thin;scrollbar-color:#415575 transparent}
+/* 星核移到左侧，六个模块收拢至思维星图。 */
+.tree.starMove-enter-active .tinyOrb{animation:unveil .17s .29s both}
+.tree.starMove-leave-active .tinyOrb{animation:unveil .16s reverse both}
+.sky.starMove-leave-active :is(button,aside,.fxBar,.skyTools,.nucleus){animation:unveil .16s reverse both}
+.sky.starMove-enter-active :is(button,aside,.fxBar,.skyTools,.nucleus){animation:unveil .19s .27s both}
+.starMove-leave-active{pointer-events:none}
+.sky.starMove-leave-active{animation:skyVeil .21s .24s ease-in both}
+.sky.starMove-enter-active{animation:skyVeil .18s ease-out reverse both}
+@keyframes skyVeil{to{opacity:0}}
+.tree.starMove-enter-active{--limb-delay:.33s;--tip-delay:.55s}
+.tree.starMove-enter-active :is(.moduleRail,.crumb,.branchGroups,.quickRepos,.branchTitle,.emptyGraph){animation:unveil .32s .36s both}
+.tree.starMove-leave-active :is(.moduleRail,.crumb,.branchGroups,.branchContent){animation:unveil .2s reverse both}
+.tree.starMove-leave-active .mindWires path{animation:unwind .26s ease-in reverse both}
+.mindWires .trunk,.mindWires .filament{stroke-dasharray:1;animation:unwind .3s ease-out var(--limb-delay,0s) backwards}
+.mindWires .filament{animation-delay:var(--tip-delay,0s)}
+.neural .nodeList :is(.leaf,.edge){animation:unveil .24s ease-out calc(var(--tip-delay,.05s) + var(--order,0)*22ms) backwards}
+@keyframes unwind{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes unveil{from{opacity:0}to{opacity:1}}
+.neural .starDetail{position:absolute;z-index:4;right:14px;top:12px;bottom:14px;display:flex;flex-direction:column;width:min(404px,calc(100% - 28px));border:1px solid #ffffff19;border-radius:17px;box-shadow:0 12px 44px #0007;overflow:hidden;animation:slidePanel .25s both;--slide:30px}
+#app .neural .starDetail,#app .neural .starDetail header{background:#0f1017}
+#app .neural .starDetail header{padding:10px 15px;justify-content:space-between;border-bottom:1px solid #ffffff10}
+.neural .starDetail header span{font-size:11px;border:1px solid currentColor;border-radius:16px;padding:2px 9px}
+.neural .starDetail .assetDetail{padding:14px;font-size:12px}
+.neural .starDetail h2{font-size:16px;color:white}
+.neural .starDetail .facts,.neural .starDetail .goManage{margin:12px 0}
+.neural .starDetail .facts span{background:#ffffff09;font-size:11px}
+.neural .starDetail .edge{border-radius:10px;border:1px solid #ffffff14;margin-bottom:6px;padding:8px}
+.neural .starDetail .edge svg:first-child{width:42px}
+.neural .starDetail .connections{padding:14px 0}
+.neural .starDetail .edge small{font-size:11px}
+@media(min-width:1081px){
+ .neural.inspecting .branchContent{margin-right:430px}
+ .neural.inspecting .branchGroups{right:440px}
+ .neural.inspecting .crumb{display:none}
+}
+@media(max-width:1080px){
+ .neural .skyTools{bottom:197px}
+ .neural .legend{right:10px;width:138px;padding:7px}
+ .neural .legend button{font-size:11px;padding:4px}
+ .neural .legend div{font-size:10px;flex-wrap:wrap}
+ .neural .branches{grid-template-columns:132px 176px minmax(0,1fr)}
+ .neural .branchContent{margin-left:40px}
+ .neural .branchGroups{left:350px}
+}
+@media(max-width:980px){
+ .neural .skyTools{left:10px;right:auto;top:74px;bottom:auto}
+ .neural .legend{bottom:184px;top:auto;left:50%;translate:-50% 0;width:max-content;max-width:97%;overflow:auto;display:flex;padding:3px;white-space:nowrap;scrollbar-width:none}
+ .neural .legend button{gap:4px}
+ .neural .legend .unlinked{margin:0;border:0;padding-top:4px}
+ .neural .legend div,.neural .skyHint{display:none}
+ .neural .nucleus{font-size:16px;width:94px}
+}
+@media(max-width:760px){
+ .neural .tree{width:98%;margin:auto;min-height:0;height:100%;padding-top:43px}
+ .neural .branchGroups{left:4px;right:127px}
+ .neural .crumb{right:4px}
+ .neural .crumb a{font-size:11px;padding:5px;max-width:116px;overflow:hidden;white-space:nowrap}
+ .neural .branches{grid-template-columns:64px minmax(0,1fr);grid-template-rows:92px minmax(0,1fr);min-height:318px}
+ .neural .tinyOrb{width:58px;height:58px}
+ .neural .tinyOrb canvas{width:86px;height:86px}
+ .neural .tinyOrb small{top:87%;font-size:9px;background:#08090d;border-radius:4px}
+ .neural .moduleRail{flex-direction:row;justify-content:start;align-items:center;gap:7px;padding:0;overflow:auto;scrollbar-width:none}
+ .neural .moduleRail button{flex:none;height:52px;font-size:12px;gap:6px;border-radius:12px;padding:5px 9px}
+ .neural .moduleRail i{width:8px;height:8px}
+ .neural .branchContent{grid-column:1/-1;justify-content:start;margin:0;padding:20px 0 50px 17px}
+ .neural .leaf{font-size:13px;gap:10px;padding:8px 5px;min-height:54px}
+ .neural .leaf i{width:8px;height:8px}
+ .neural .leaf svg:last-child{display:none}
+ .neural .quickRepos,.neural .queries{flex-wrap:nowrap;overflow:auto;white-space:nowrap;flex:none}
+ .quickRepos button{min-width:max-content}
+ .neural .fxBar{left:2.5%;top:8px;gap:0}
+ .neural .fxBar button{padding:5px 7px;font-size:11px}
+ .neural .satellite{max-width:28vw;min-width:0;font-size:11px;gap:6px;padding:7px 8px}
+ .neural .satellite small,.neural .metrics small{display:none}
+ .neural .satellite b{font-size:15px}
+ .neural .metrics{padding:4px 9px}
+ .neural .fxBar button span{display:none}
+ .neural .fxBar button{flex:auto;padding:6px 5px}
+ .neural .fxBar{width:95%}
+ .neural .findGraph{padding:6px 8px;gap:6px}
+ .neural .starQuick button{padding:3px 6px}
+ .neural .graphDock{bottom:10px}
+ .neural .legend{bottom:159px}
+ .neural .legend .unlinked small{display:none}
+ .neural .skyTools{top:54px;left:8px;padding:2px}
+ .neural .skyTools button{width:26px;height:26px}
+ .neural .treeHint{font-size:10px}
+ .neural .starQuick{gap:4px}
+ .neural .starQuick button{font-size:10px;padding:4px 6px}
+ .neural .presetList{grid-template-columns:1fr}
+}

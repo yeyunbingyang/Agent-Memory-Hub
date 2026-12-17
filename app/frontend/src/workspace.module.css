@@ -1,0 +1,116 @@
+:global(:root) {
+  color-scheme: light;
+  font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+  color: var(--hub-ink);
+  background: var(--background);
+  font-size: 15px;
+  --background: var(--tone-bg);
+  --sidebar: var(--tone-soft);
+  --panel: var(--tone-paper);
+  --raised: var(--tone-raised);
+  --line: var(--tone-line);
+  --muted: var(--tone-muted);
+  --accent: var(--tone-accent);
+  --accent-ink: var(--tone-paper);
+  --danger: var(--tone-red);
+  --hub-ink: var(--tone-ink);
+  --hub-cream: var(--tone-cream);
+  --hub-yellow: var(--tone-primary);
+  --hub-shadow: 0 3px 0 #21253915;
+}
+
+:global(*) { box-sizing: border-box; }
+:global(body) { margin: 0; min-width: 320px; }
+:global(button), :global(input), :global(select) { font: inherit; }
+:global(a) { color: inherit; }
+:global(button), :global(select) {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--raised);
+  color: inherit;
+  padding: 8px 12px;
+  min-height: 38px;
+}
+:global(button) { cursor: pointer; }
+:global(button:not(:disabled):hover), :global(select:hover) { border-color: #7890a6; }
+:global(button:not(:disabled):active) { transform: scale(.98); }
+:global(button:disabled) { cursor: default; opacity: .5; }
+:global(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+:global(input[type="checkbox"]) { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+:global(.hub-action-dialog) { max-width: min(500px, calc(100% - 24px)); padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--hub-ink); }
+:global(.hub-action-dialog::backdrop) { background: #21253950; }
+:global(.hub-action-dialog p) { margin: 0 0 12px; }
+:global(.hub-action-dialog textarea) { width: min(400px, 100%); min-height: 90px; }
+:global(.hub-action-dialog footer) { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+:global(.hub-action-dialog button:last-child) { border-color: var(--hub-ink); background: var(--hub-yellow); }
+
+.layout { min-height: 100dvh; }
+.topbar {
+  display: grid; grid-template-columns: auto minmax(0, max-content) 1fr;
+  align-items: center; gap: 10px 24px;
+  padding: 10px 30px;
+  background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; gap: 10px; align-items: center; min-height: 42px; line-height: 1.25; font-weight: 650; text-decoration: none; }
+.logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: 1px solid var(--hub-ink);
+  border-radius: 10px;
+  background: var(--hub-yellow);
+  color: var(--hub-ink);
+  font-size: 12px;
+  letter-spacing: .05em;
+}
+.navigation { display: flex; gap: 4px; min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--sidebar); }
+.navItem {
+  display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px; min-width: 94px; padding: 5px 10px; border: 1px solid transparent; border-radius: 999px;
+  color: var(--tone-ink); font-size: 14px; line-height: 18px; font-weight: 550; text-decoration: none; white-space: nowrap;
+}
+.navItem small { font: 500 12px/15px "Segoe UI", sans-serif; color: var(--muted); }
+.navItem[aria-current="page"] small { color: var(--tone-ink); font-weight: 650; }
+.englishTitle { font-size: .58em; color: var(--muted); font-weight: 500; letter-spacing: 0; white-space: nowrap; }
+.navItem:hover { color: var(--hub-ink); background: var(--raised); }
+.navItem[aria-current="page"] { color: var(--hub-ink); background: var(--hub-yellow); border-color: var(--hub-ink); font-weight: 700; box-shadow: 0 2px 0 var(--hub-ink); }
+.navItem:focus-visible { outline-offset: -2px; }
+.navItem:active { transform: scale(.98); }
+.hubEntry { justify-self: end; border-radius: 16px; border-color: var(--line); }
+.main { min-width: 0; padding: 36px clamp(20px, 3.3vw, 55px) 42px; }
+.discoveryStatus { margin: 8px 0 16px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.discoveryStatus p { margin: 0; }
+.discoveryStatus details { margin-top: 7px; }
+.discoveryStatus ul { margin: 6px 0 0; }
+
+@media (max-width: 1100px) {
+  .topbar { grid-template-columns: minmax(0, 1fr) auto; }
+  .navigation { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .hubEntry { grid-column: 2; grid-row: 1; }
+}
+
+@media (max-width: 650px) {
+  .topbar { padding: 6px 13px 10px; gap: 3px; }
+  .brand { font-size: 13px; }
+  .logo { width: 27px; height: 27px; flex-basis: 27px; }
+  .navigation .navItem { min-width: max(80px, (100% - 12px) / 4); padding-inline: 3px; }
+  .main { padding: 22px 13px 32px; }
+}
+
+/* 技能工作台沿用统一导航，宽度与下方双栏对齐。 */
+.skillLayout { background: var(--tone-bg); }
+.skillLayout .topbar {
+  font: 14px/1.5 "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  padding-inline: max(clamp(22px,3.6vw,66px), calc((100vw - 1680px) / 2 + 66px));
+  min-height: 76px; gap: 8px 28px; border-color: var(--tone-line);
+}
+.skillLayout .brand { font-size: 18px; letter-spacing: -.4px; }
+.skillLayout .logo { width: 34px; height: 34px; flex-basis: 34px; font-size: 14px; }
+.skillLayout .navigation { gap: 2px; background: var(--tone-soft); border-color: var(--tone-line); }
+.skillLayout .navItem { min-width: clamp(75px,6.5vw,100px); line-height: 1.3; gap: 0; padding: 5px 9px; }
+.skillLayout .navItem small { font-size: 11px; font-weight: 400; line-height: 1.3; color: inherit; }
+.skillLayout .hubEntry { border-radius: 25px; font-size: 13px; color: var(--muted); }
+@media (max-width:1250px) { .skillLayout .topbar { padding-inline: 22px; column-gap: 16px; } }
+@media (max-width:740px) { .skillLayout .topbar { padding-inline: 12px; } }
