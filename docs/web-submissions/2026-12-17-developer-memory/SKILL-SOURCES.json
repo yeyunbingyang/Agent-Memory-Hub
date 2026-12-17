@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "repositories": [
+    "https://github.com/mattpocock/skills",
+    "https://github.com/backnotprop/pstack"
+  ],
+  "skills": [
+    {
+      "id": "in-your-own-words",
+      "repository": "https://github.com/backnotprop/pstack",
+      "path": "skills/in-your-own-words/SKILL.md",
+      "url": "https://github.com/backnotprop/pstack/blob/main/skills/in-your-own-words/SKILL.md"
+    },
+    {
+      "id": "reframe",
+      "repository": "https://github.com/backnotprop/pstack",
+      "path": "skills/reframe/SKILL.md",
+      "url": "https://github.com/backnotprop/pstack/blob/main/skills/reframe/SKILL.md"
+    },
+    {
+      "id": "sharpen",
+      "repository": "https://github.com/backnotprop/pstack",
+      "path": "skills/sharpen/SKILL.md",
+      "url": "https://github.com/backnotprop/pstack/blob/main/skills/sharpen/SKILL.md"
+    },
+    {
+      "id": "architect",
+      "repository": "https://github.com/backnotprop/pstack",
+      "path": "skills/architect/SKILL.md",
+      "url": "https://github.com/backnotprop/pstack/blob/main/skills/architect/SKILL.md"
+    },
+    {
+      "id": "create-verification-skill",
+      "repository": "https://github.com/backnotprop/pstack",
+      "path": "skills/create-verification-skill/SKILL.md",
+      "url": "https://github.com/backnotprop/pstack/blob/main/skills/create-verification-skill/SKILL.md"
+    },
+    {
+      "id": "blast-radius",
+      "repository": "https://github.com/backnotprop/pstack",
+      "path": "skills/blast-radius/SKILL.md",
+      "url": "https://github.com/backnotprop/pstack/blob/main/skills/blast-radius/SKILL.md"
+    },
+    {
+      "id": "recall",
+      "repository": "https://github.com/backnotprop/pstack",
+      "path": "skills/recall/SKILL.md",
+      "url": "https://github.com/backnotprop/pstack/blob/main/skills/recall/SKILL.md"
+    },
+    {
+      "id": "ketchup",
+      "repository": "https://github.com/backnotprop/pstack",
+      "path": "skills/ketchup/SKILL.md",
+      "url": "https://github.com/backnotprop/pstack/blob/main/skills/ketchup/SKILL.md"
+    },
+    {
+      "id": "bro",
+      "repository": "https://github.com/backnotprop/pstack",
+      "path": "skills/bro/SKILL.md",
+      "url": "https://github.com/backnotprop/pstack/blob/main/skills/bro/SKILL.md"
+    },
+    {
+      "id": "correct",
+      "repository": "https://github.com/backnotprop/pstack",
+      "path": "skills/correct/SKILL.md",
+      "url": "https://github.com/backnotprop/pstack/blob/main/skills/correct/SKILL.md"
+    },
+    {
+      "id": "reflect",
+      "repository": "https://github.com/backnotprop/pstack",
+      "path": "skills/reflect/SKILL.md",
+      "url": "https://github.com/backnotprop/pstack/blob/main/skills/reflect/SKILL.md"
+    },
+    {
+      "id": "no-prose",
+      "repository": "https://github.com/backnotprop/pstack",
+      "path": "skills/no-prose/SKILL.md",
+      "url": "https://github.com/backnotprop/pstack/blob/main/skills/no-prose/SKILL.md"
+    },
+    {
+      "id": "to-spec",
+      "repository": "https://github.com/mattpocock/skills",
+      "path": "skills/engineering/to-spec/SKILL.md",
+      "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md"
+    },
+    {
+      "id": "to-tickets",
+      "repository": "https://github.com/mattpocock/skills",
+      "path": "skills/engineering/to-tickets/SKILL.md",
+      "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md"
+    },
+    {
+      "id": "tdd",
+      "repository": "https://github.com/mattpocock/skills",
+      "path": "skills/engineering/tdd/SKILL.md",
+      "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md"
+    },
+    {
+      "id": "code-review",
+      "repository": "https://github.com/mattpocock/skills",
+      "path": "skills/engineering/code-review/SKILL.md",
+      "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md"
+    },
+    {
+      "id": "retro",
+      "repository": "https://github.com/mattpocock/skills",
+      "path": "skills/engineering/retro/SKILL.md",
+      "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md"
+    },
+    {
+      "id": "improve-codebase-architecture",
+      "repository": "https://github.com/mattpocock/skills",
+      "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md"
+    },
+    {
+      "id": "codebase-design",
+      "repository": "https://github.com/mattpocock/skills",
+      "path": "skills/engineering/codebase-design/SKILL.md",
+      "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md"
+    },
+    {
+      "id": "grill-me",
+      "repository": "https://github.com/mattpocock/skills",
+      "path": "skills/productivity/grill-me/SKILL.md",
+      "url": "https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md"
+    },
+    {
+      "id": "handoff",
+      "repository": "https://github.com/mattpocock/skills",
+      "path": "skills/productivity/handoff/SKILL.md",
+      "url": "https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md"
+    }
+  ]
+}

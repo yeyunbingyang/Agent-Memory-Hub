@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "submission_id": "web-2026-12-17-developer-memory-v1.1",
+  "source": "web-chat",
+  "submitted_at": "2026-12-17",
+  "status": "pending_integration",
+  "base_commit": "71544e74964846e73f844c34b37f77edf5b87f91",
+  "scope": "documentation_and_candidate_workflow_only",
+  "integration_target": [
+    "data/workflows/dev/workflow.json",
+    "data/core/templates/prompts.json (global-user-instructions, only after explicit approval)"
+  ],
+  "workflow": "workflow.json",
+  "prompts": {
+    "bootstrap": "PROMPT-BOOTSTRAP.md",
+    "wake": "PROMPT-WAKE.md",
+    "memory_check": "PROMPT-MEMORY-CHECK.md"
+  },
+  "answer_key": "MEMORY-CHECK-KEY.md",
+  "skill_sources": "SKILL-SOURCES.json",
+  "privacy": "public-safe sanitized summary; no local private paths, credentials or account exports",
+  "validation": {
+    "json_structure": "checked before commit",
+    "live_import": "not_run",
+    "cross_account_memory": "not_run",
+    "local_database": "not_accessed"
+  },
+  "integration_notes": [
+    "Phase 00 is a preflight wrapper, not a sixth engineering phase.",
+    "Do not replace existing workflow graph; current JSON importer consumes steps, notes and refs, not graph or custom source metadata.",
+    "Keep skill IDs stable; source URLs are included in step notes because importer strips extra reference fields.",
+    "Do not auto-dispatch global prompt or activate skills during integration."
+  ]
+}

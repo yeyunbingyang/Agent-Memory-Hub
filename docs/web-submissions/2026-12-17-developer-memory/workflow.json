@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "name": "网页端开发记忆迁移与开发 · MAKING SOFTWARE V7.0",
+  "description": "PHASE 00 记忆恢复与九问验收 → 原五阶段开发（需用户启动）；网页端提交，待项目整合。未执行任何开发或账号记忆写入。",
+  "status": "draft",
+  "origin": "ai",
+  "steps": [
+    {
+      "title": "PHASE 00 · 识别客户端与恢复来源",
+      "note": "新账号/首次使用走初始化；已有账号或新会话优先快速唤醒。只恢复记忆，不开始开发。",
+      "references": []
+    },
+    {
+      "title": "[IF/ELSE] PHASE 00 · 首次初始化？",
+      "note": "新账号或恢复不足时使用 PROMPT-BOOTSTRAP.md；否则使用 PROMPT-WAKE.md。",
+      "references": []
+    },
+    {
+      "title": "PHASE 00 · 完整初始化",
+      "note": "复制 PROMPT-BOOTSTRAP.md；区分账号记忆、当前上下文和外部资料；不声称已写入记忆。",
+      "references": []
+    },
+    {
+      "title": "PHASE 00 · 快速唤醒",
+      "note": "复制 PROMPT-WAKE.md，恢复规则并标明缺项。",
+      "references": []
+    },
+    {
+      "title": "PHASE 00 · 九问记忆完整性测试",
+      "note": "在独立新会话仅复制 PROMPT-MEMORY-CHECK.md；不要给答案；人工核对 MEMORY-CHECK-KEY.md。",
+      "references": []
+    },
+    {
+      "title": "[IF/ELSE] PHASE 00 · 记忆验收通过？",
+      "note": "完整且用户明确要开始开发才进入 Phase 1；缺失则重新初始化并复测；无法验证时标记未验证，不自动编码。",
+      "references": []
+    },
+    {
+      "title": "PHASE 01 · 复述理解",
+      "note": "用自己的话复述目标、预期体验与技术路线，区分事实/推断/未知。 探索期仅展示菜单，用户点选后加载技能。 技能来源：https://github.com/backnotprop/pstack · $in-your-own-words · https://github.com/backnotprop/pstack/blob/main/skills/in-your-own-words/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "in-your-own-words"
+        }
+      ]
+    },
+    {
+      "title": "PHASE 01 · 追问澄清",
+      "note": "把模糊想法拆成可逐项拍板的决策题，确认范围、平台、权限与非目标。 探索期仅展示菜单，用户点选后加载技能。 技能来源：https://github.com/mattpocock/skills · $grill-me · https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "grill-me"
+        }
+      ]
+    },
+    {
+      "title": "PHASE 01 · 学术语重构",
+      "note": "提炼 8–12 个核心专业术语，用精准领域语言重新组织需求。 探索期仅展示菜单，用户点选后加载技能。 技能来源：https://github.com/backnotprop/pstack · $reframe · https://github.com/backnotprop/pstack/blob/main/skills/reframe/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "reframe"
+        }
+      ]
+    },
+    {
+      "title": "PHASE 01 · 打磨目标",
+      "note": "沿专家方法、原始材料、工具依赖、边界条件、失败模式、外部验证六镜头深化。 探索期仅展示菜单，用户点选后加载技能。 技能来源：https://github.com/backnotprop/pstack · $sharpen · https://github.com/backnotprop/pstack/blob/main/skills/sharpen/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "sharpen"
+        }
+      ]
+    },
+    {
+      "title": "PHASE 02 · 讨论记录",
+      "note": "将对齐后的需求对话、已确认决策与约束整理为干净的上下文输入。 计划批准并通过前端方案确认门禁后才进入执行。Ticket 必含验证命令、失败测试点、证据验收标准。",
+      "references": []
+    },
+    {
+      "title": "PHASE 02 · 沉淀 Spec",
+      "note": "把讨论提炼为技术规格（背景、用户故事、技术边界与验收标准）。 计划批准并通过前端方案确认门禁后才进入执行。Ticket 必含验证命令、失败测试点、证据验收标准。 技能来源：https://github.com/mattpocock/skills · $to-spec · https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "to-spec"
+        }
+      ]
+    },
+    {
+      "title": "PHASE 02 · 垂直切片 Tickets",
+      "note": "按垂直切片拆成带依赖、输入输出与完成定义的独立小任务单，并梳理接口边界。 计划批准并通过前端方案确认门禁后才进入执行。Ticket 必含验证命令、失败测试点、证据验收标准。 技能来源：https://github.com/mattpocock/skills · $to-tickets · https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md；https://github.com/backnotprop/pstack · $architect · https://github.com/backnotprop/pstack/blob/main/skills/architect/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "to-tickets"
+        },
+        {
+          "kind": "skill",
+          "id": "architect"
+        }
+      ]
+    },
+    {
+      "title": "PHASE 03 · 建立验证环境",
+      "note": "为项目建立可复现验证流程、诊断命令、证据收集与清理方式。 基线→真实 RED→最小 GREEN→证据验收；最多返修3次，超限 BLOCKED。 技能来源：https://github.com/backnotprop/pstack · $create-verification-skill · https://github.com/backnotprop/pstack/blob/main/skills/create-verification-skill/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "create-verification-skill"
+        }
+      ]
+    },
+    {
+      "title": "PHASE 03 · 先写测试（红灯）",
+      "note": "先定义外部可观察行为并写出能稳定失败的测试。 基线→真实 RED→最小 GREEN→证据验收；最多返修3次，超限 BLOCKED。 技能来源：https://github.com/mattpocock/skills · $tdd · https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "tdd"
+        }
+      ]
+    },
+    {
+      "title": "PHASE 03 · 最小实现（绿灯）",
+      "note": "围绕当前 Ticket 实施最小必要改动，使测试通过且保持兼容。 基线→真实 RED→最小 GREEN→证据验收；最多返修3次，超限 BLOCKED。 技能来源：https://github.com/mattpocock/skills · $tdd · https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "tdd"
+        }
+      ]
+    },
+    {
+      "title": "[循环] PHASE 03 · 证据验收门禁",
+      "note": "核验构建、单测、Diff 风险与破坏面实测证据；不通过循环回「最小实现」，通过进 PHASE 04。 基线→真实 RED→最小 GREEN→证据验收；最多返修3次，超限 BLOCKED。 技能来源：https://github.com/mattpocock/skills · $code-review · https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md；https://github.com/backnotprop/pstack · $blast-radius · https://github.com/backnotprop/pstack/blob/main/skills/blast-radius/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "code-review"
+        },
+        {
+          "kind": "skill",
+          "id": "blast-radius"
+        }
+      ]
+    },
+    {
+      "title": "PHASE 04 · Handoff 交接",
+      "note": "输出结构化自包含交接包，区分事实/推断/已完成/未运行项。 按需菜单，用户点选后执行。 技能来源：https://github.com/mattpocock/skills · $handoff · https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "handoff"
+        }
+      ]
+    },
+    {
+      "title": "PHASE 04 · 新 Agent 接手",
+      "note": "下游或新会话从历史记录、Spec 与交接包重建上下文后独立续作。 按需菜单，用户点选后执行。 技能来源：https://github.com/backnotprop/pstack · $recall · https://github.com/backnotprop/pstack/blob/main/skills/recall/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "recall"
+        }
+      ]
+    },
+    {
+      "title": "PHASE 04 · 进度同步",
+      "note": "先用 ketchup 汇总阶段进展与待决策项，必要时联用 bro 转为极简无行话人话。 按需菜单，用户点选后执行。 技能来源：https://github.com/backnotprop/pstack · $ketchup · https://github.com/backnotprop/pstack/blob/main/skills/ketchup/SKILL.md；https://github.com/backnotprop/pstack · $bro · https://github.com/backnotprop/pstack/blob/main/skills/bro/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "ketchup"
+        },
+        {
+          "kind": "skill",
+          "id": "bro"
+        }
+      ]
+    },
+    {
+      "title": "[IF/ELSE] PHASE 05 · 同类错误 ≥ 2 次？",
+      "note": "判断是否触发系统约束升级：若是进入工程进化链路，否则直接交付完成。 同类错误≥2次或用户要求复盘触发菜单，用户点选后执行；否则直接完成。",
+      "references": []
+    },
+    {
+      "title": "PHASE 05 · 约束错误",
+      "note": "按「架构→类型→Lint/CI→测试→文档」设门禁并用历史旧错证明能拦错。 同类错误≥2次或用户要求复盘触发菜单，用户点选后执行；否则直接完成。 技能来源：https://github.com/backnotprop/pstack · $correct · https://github.com/backnotprop/pstack/blob/main/skills/correct/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "correct"
+        }
+      ]
+    },
+    {
+      "title": "PHASE 05 · 复盘环境",
+      "note": "复盘导航、自动检查、工具经济与信息访问缺口，并将经验路由回已有技能改进。 同类错误≥2次或用户要求复盘触发菜单，用户点选后执行；否则直接完成。 技能来源：https://github.com/mattpocock/skills · $retro · https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md；https://github.com/backnotprop/pstack · $reflect · https://github.com/backnotprop/pstack/blob/main/skills/reflect/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "retro"
+        },
+        {
+          "kind": "skill",
+          "id": "reflect"
+        }
+      ]
+    },
+    {
+      "title": "PHASE 05 · 清理规则",
+      "note": "删除已被类型/Lint/CI 替代的重复提醒，必要时盲测消融验证。 同类错误≥2次或用户要求复盘触发菜单，用户点选后执行；否则直接完成。 技能来源：https://github.com/backnotprop/pstack · $no-prose · https://github.com/backnotprop/pstack/blob/main/skills/no-prose/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "no-prose"
+        }
+      ]
+    },
+    {
+      "title": "PHASE 05 · 改善架构",
+      "note": "扫描高频变更与高耦合热点生成候选架构报告，演进清晰的深模块边界。 同类错误≥2次或用户要求复盘触发菜单，用户点选后执行；否则直接完成。 技能来源：https://github.com/mattpocock/skills · $improve-codebase-architecture · https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md；https://github.com/mattpocock/skills · $codebase-design · https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md",
+      "references": [
+        {
+          "kind": "skill",
+          "id": "improve-codebase-architecture"
+        },
+        {
+          "kind": "skill",
+          "id": "codebase-design"
+        }
+      ]
+    }
+  ]
+}

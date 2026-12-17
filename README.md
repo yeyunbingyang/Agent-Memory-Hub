@@ -58,6 +58,10 @@ Pop-Location
 
 已接入的 Codex 可以在关闭 Web 后端时管理技能。升级后重新打开会话，让客户端加载新版 MCP 进程。可以直接要求「通过 Agent Hub 安装某个技能，仅为当前客户端启用」。终端也可以从项目根目录运行 `.\agent-hub.cmd skills list --agent codex`。安装流程、客户端接入及纠偏规则见 [运行手册](docs/RUNBOOK.md)。
 
+## 网页端提交（待整合）
+
+- [开发记忆迁移与 MAKING SOFTWARE V7.0](docs/web-submissions/2026-12-17-developer-memory/README.md)：2026-12-17 网页端提交的候选工作流、三份可复制提示词、九问验收及远程 Skill 来源。尚未导入正式工作流、未下发全局指令。
+
 ## 项目文档
 
 启动面板后，从顶栏右侧打开「项目中枢」，可预览 Agent Hub 的文档并跳转到各章节。
