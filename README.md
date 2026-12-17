@@ -60,7 +60,7 @@ Pop-Location
 
 ## 网页端提交（待整合）
 
-- [开发记忆迁移与 MAKING SOFTWARE V7.0](docs/web-submissions/2026-12-17-developer-memory/README.md)：2026-12-17 网页端提交的候选工作流、三份可复制提示词、九问验收及远程 Skill 来源。尚未导入正式工作流、未下发全局指令。
+- [开发记忆迁移与 MAKING SOFTWARE V7.0](docs/web-submissions/浏览器客户端持久化记忆/README.md)：2026-12-17 网页端提交的候选工作流、三份可复制提示词、九问验收及远程 Skill 来源。尚未导入正式工作流、未下发全局指令。
 
 ## 项目文档
 
