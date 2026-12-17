@@ -1,6 +1,8 @@
 import { demoGraph } from './graphDemo'
 import { clients, promptFiles } from './api'
 import { newId } from './prototypeRuntime'
+import { realDocuments, realSkills, realCorePrompts } from './prototypeReal'
+import { liveSnapshot } from './prototypeLive'
 import productRequirements from '../../../docs/PRD.md?raw'
 import roadmap from '../../../docs/TECH_ROADMAP.md?raw'
 import frontendWorkflow from './prototypeWorkflow.json'
@@ -14,8 +16,8 @@ const titles = [
   ['runbook', '本地运行手册', 'docs/RUNBOOK.md'], ['roadmap', '技术路线图', 'docs/TECH_ROADMAP.md'],
   ['changelog', '变更记录', 'docs/CHANGELOG.md'], ['agents', 'Agent 协作约定', 'AGENTS.md'],
 ]
-const documentIndex = titles.map(([id, title, path]) => ({ id, title, path }))
-const documents = {
+const documentIndex = realDocuments ? realDocuments.index : titles.map(([id, title, path]) => ({ id, title, path }))
+const documents = realDocuments ? realDocuments.documents : {
   readme: '# Agent Memory Hub\n\n用于集中管理 Skills、MCP 和提示词。\n\n## 快速开始\n\n1. 打开同步设置。\n2. 选择客户端。\n3. 在对应面板管理资产。\n\n## 项目文档\n\n继续浏览[产品需求](docs/PRD.md)、[界面设计](docs/design.md)与[测试与回归](docs/TESTING.md)。',
   prd: productRequirements,
   design: '# 界面设计\n\n## 主要交互\n\n顶部导航连接五个页面。表格显示客户端状态，编辑在抽屉中完成。\n\n## 项目档案\n\n目录支持文档互链和章节定位。',
@@ -27,6 +29,7 @@ const documents = {
   changelog: '# 变更记录\n\n## 未发布\n\n- 加入统一的浅色主题和完整应用原型。',
   agents: '# Agent 协作约定\n\n## 示例工作约定\n\n使用中文沟通，先明确目标与验收标准。',
 }
+// 无脱敏原型：文档正文来自本仓真实文件（见 scripts/prototype-real-data.mjs），脱敏构建保持上方虚构文案。
 let visibleAgents = null
 let skillActivationMode = 'global'
 let mcpActivationMode = 'global'
@@ -62,6 +65,15 @@ const library = {
   updates: {}, checked_at: null,
 }
 const sharedRows = { 'note-organizer': { directory: 'note-organizer', registered: true, clients: { codex: { status: 'shared', enabled: true } } } }
+// 无脱敏原型：追加 data/skills 的真实技能（描述与 SKILL.md 原文），并在技能库标记为本地技能；示例技能与其余项目数据保持模拟。
+if (Array.isArray(realSkills) && realSkills.length) {
+  library.notes ||= {}
+  for (const row of realSkills) {
+    skills.set(row.name, { name: row.name, source_id: 'hub-library', path: `${row.name}/SKILL.md`,
+      enabled: true, source_bound: true, description: row.description, markdown: row.markdown })
+    library.notes[row.name] = { ...(library.notes[row.name] || {}), mine: true, category: '项目规范' }
+  }
+}
 const recycledSkills = []
 const backups = [{ id: 'demo-backup', name: 'document-review', created_at: stamp() }]
 const syncedSkills = { codex: ['document-review'], claude: ['note-organizer'], workbuddy: [] }
@@ -322,6 +334,57 @@ const core = {
     review: { name: '代码审查', description: '检查行为回归', content: '## 审查\n\n列出风险和复现步骤。', revision: 'demo' },
   },
 }
+// 无脱敏原型：项目指令与提示词范本来自根 AGENTS.md 与 data/core/templates/prompts.json 的真实内容。
+if (realCorePrompts) {
+  core.content = realCorePrompts.instructions
+  core.templates = realCorePrompts.templates
+  core.revision = 'real'
+}
+
+// 实时快照原型（--live 构建）：用当前数据库快照覆盖提示词与技能状态，其余项目数据保持模拟。
+if (liveSnapshot) {
+  const live = liveSnapshot
+  if (live.core) {
+    core.path = live.core.path || core.path
+    core.content = live.core.content ?? core.content
+    core.revision = live.core.revision || 'live'
+    core.templates = live.core.templates || core.templates
+  }
+  if (live.personal) personal = live.personal
+  const asset = live.assetSync || {}
+  if (Array.isArray(asset.visibleAgents)) visibleAgents = asset.visibleAgents
+  if (asset.skillActivationMode) skillActivationMode = asset.skillActivationMode
+  if (asset.mcpActivationMode) mcpActivationMode = asset.mcpActivationMode
+  const replace = (target, source) => {
+    if (!source || typeof source !== 'object') return
+    for (const key of Object.keys(target)) delete target[key]
+    Object.assign(target, source)
+  }
+  replace(bindings, asset.bindings)
+  replace(presets, asset.prompts)
+  replace(active, asset.prompt_applied)
+  replace(globalPrompts, asset.global_prompts)
+  replace(syncedSkills, asset.skills)
+  if (Array.isArray(live.skills)) {
+    skills.clear()
+    backups.splice(0, backups.length)
+    replace(sharedRows, {})
+    for (const row of live.skills) {
+      const markdown = live.skillMarkdown?.[row.name]
+      skills.set(row.name, { ...row, ...(markdown ? { markdown } : {}) })
+      if (row.shared) sharedRows[row.name] = row.shared
+    }
+  }
+  replace(library, live.library)
+  if (Array.isArray(live.sources)) sources.splice(0, sources.length, ...live.sources)
+  replace(fileText, {})
+  replace(originals, {})
+  for (const [client, current] of Object.entries(live.promptsCurrent || {})) {
+    if (!current?.exists) continue
+    fileText[client] = current.content || ''
+    originals[client] = current.content || ''
+  }
+}
 
 const flows = [{id:'frontend-development',revision:'demo',...frontendWorkflow}]
 
@@ -450,7 +513,7 @@ function routeRequest(url, method, body) {
       }))) }
   }
   if (area === 'skills') {
-    if (method === 'GET') return [...skills.values()].map(row => ({...row, shared: sharedRows[row.name]}))
+    if (method === 'GET') return [...skills.values()].map(({ markdown, ...row }) => ({ ...row, shared: sharedRows[row.name] ?? row.shared ?? null }))
     return { registered: body.selections.map(item => addSkill(item.directory, item.source_id)) }
   }
   if (area === 'skill-library') {
@@ -494,12 +557,15 @@ function routeRequest(url, method, body) {
         library.notes[id] = { ...library.notes[id], ...body, revision: newId() }
         return library.notes[id]
       }
-      const definition = skills.get(id).description
+      const record = skills.get(id)
+      const definition = record?.description || ''
       const usage = `向 Agent 提供材料，并指定使用 $${id} 完成任务。`
-      return key === 'generate' ? { definition, usage } : { markdown: library.notes?.[id]?.markdown ?? `# ${id}\n\n## 使用方法\n${usage}` }
+      return key === 'generate' ? { definition, usage }
+        : { markdown: library.notes?.[id]?.markdown ?? record?.markdown ?? `# ${id}\n\n## 使用方法\n${usage}` }
     }
-    if (type === 'discover') return { entries: fixtureCatalog(), errors: [] }
+    if (type === 'discover') return liveSnapshot ? { entries: [], errors: [] } : { entries: fixtureCatalog(), errors: [] }
     if (type === 'search') {
+      if (liveSnapshot) return { entries: [] }
       const term = (url.searchParams.get('q') || '').toLowerCase()
       const all = ['research-summary', 'meeting-brief', 'document-review', 'release-check']
       const names = all.filter(name => `${name} ${descriptions[name]}`.toLowerCase().includes(term))

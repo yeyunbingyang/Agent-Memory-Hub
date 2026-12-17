@@ -24,3 +24,6 @@ __pycache__/
 *.local
 *.log
 /app/frontend/dist-pages/
+
+# --- Local workspace memory ---
+.workbuddy/

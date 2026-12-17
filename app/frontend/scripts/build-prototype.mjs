@@ -1,10 +1,61 @@
 import { mkdir, readFile, writeFile, rm } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
+const workspace = fileURLToPath(new URL('../../../', import.meta.url))
 const pages = process.argv.includes('--pages')
+const full = process.argv.includes('--full')
+const live = process.argv.includes('--live')
+if ([pages, full, live].filter(Boolean).length > 1) throw Error('--pages、--full 与 --live 不能同时使用')
+const literal = value => JSON.stringify(value).replace(/<\/script/gi, '<\\/script')
+
+function pythonInterpreter() {
+  if (process.env.AMH_PYTHON) return process.env.AMH_PYTHON
+  const venv = process.platform === 'win32'
+    ? join(workspace, '.venv', 'Scripts', 'python.exe')
+    : join(workspace, '.venv', 'bin', 'python')
+  return existsSync(venv) ? venv : 'python'
+}
+
 const plugins = []
+if (full || live) {
+  const { loadRealPrototypeData } = await import('./prototype-real-data.mjs')
+  const payload = await loadRealPrototypeData(workspace)
+  plugins.push({
+    name: 'real-data',
+    enforce: 'pre',
+    resolveId(id) {
+      if (id === './prototypeReal') return '\0./prototypeReal'
+    },
+    load(id) {
+      if (id !== '\0./prototypeReal') return
+      return `export const realDocuments = ${literal(payload.realDocuments)}\n` +
+        `export const realSkills = ${literal(payload.realSkills)}\n` +
+        `export const realCorePrompts = ${literal(payload.realCorePrompts)}\n`
+    },
+  })
+}
+if (live) {
+  // 每次构建前先读取当前数据库生成本机快照（提示词全量 + 我的技能全量 + 收藏仓库地址），仅写入 runtime/。
+  execFileSync(pythonInterpreter(), ['-B', join(workspace, 'scripts', 'prototype_snapshot.py')], { stdio: 'inherit' })
+  const { loadLivePrototypeData } = await import('./prototype-real-data.mjs')
+  const snapshot = await loadLivePrototypeData(workspace)
+  plugins.push({
+    name: 'live-data',
+    enforce: 'pre',
+    resolveId(id) {
+      if (id === './prototypeLive') return '\0./prototypeLive'
+    },
+    load(id) {
+      if (id !== '\0./prototypeLive') return
+      return `export const liveSnapshot = ${literal(snapshot)}\n`
+    },
+  })
+}
 if (pages) {
   const { selectProjects } = await import('./pages-data.mjs')
   const { allow, catalog } = JSON.parse(await readFile(root + 'pages.json', 'utf8'))
@@ -31,7 +82,7 @@ const result = await build({
   plugins,
   root,
   mode: 'prototype',
-  define: { 'import.meta.env.VITE_PUBLIC_PAGES': JSON.stringify(String(pages)), 'process.env.NODE_ENV': JSON.stringify('production') },
+  define: { 'import.meta.env.VITE_PUBLIC_PAGES': JSON.stringify(String(pages)), 'import.meta.env.VITE_FULL_PROTOTYPE': JSON.stringify(String(full)), 'import.meta.env.VITE_LIVE_PROTOTYPE': JSON.stringify(String(live)), 'process.env.NODE_ENV': JSON.stringify('production') },
   build: {
     write: false,
     cssCodeSplit: false,
@@ -50,7 +101,7 @@ const html = `<!doctype html>
 <meta name="theme-color" content="#fcfcfd">
 <link rel="icon" type="image/svg+xml" href="${faviconHref}">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self' about:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Agent Hub · ${pages ? '在线只读展示' : '脱敏原型'}</title>
+<title>Agent Hub · ${pages ? '在线只读展示' : live ? '实时快照原型' : full ? '完整原型' : '脱敏原型'}</title>
 <style>${css}</style>
 </head><body><div id="app"></div><script>${script}</script></body></html>
 `
@@ -59,8 +110,16 @@ if (pages) {
   await rm(directory, {recursive:true,force:true})
   await mkdir(directory)
   await writeFile(new URL('index.html', directory), html)
-} else for (const path of ['../dist/assets/', '../../../docs/prototypes/']) {
-  const directory = new URL(path, import.meta.url)
+} else if (live) {
+  // 含本机真实提示词、技能与路径，只写入被 .gitignore 忽略的 runtime/，不进入公开仓库。
+  const directory = new URL('../../../runtime/prototypes/', import.meta.url)
   await mkdir(directory, { recursive: true })
-  await writeFile(new URL('agent-memory-hub.html', directory), html)
+  await writeFile(new URL('agent-memory-hub-live.html', directory), html)
+} else {
+  const fileName = full ? 'agent-memory-hub-full.html' : 'agent-memory-hub.html'
+  for (const path of ['../dist/assets/', '../../../docs/prototypes/']) {
+    const directory = new URL(path, import.meta.url)
+    await mkdir(directory, { recursive: true })
+    await writeFile(new URL(fileName, directory), html)
+  }
 }

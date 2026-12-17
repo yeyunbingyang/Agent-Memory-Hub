@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "check:ui": "node scripts/check-ui-contrast.mjs",
-    "build": "node scripts/check-ui-contrast.mjs && vite build && node scripts/build-prototype.mjs",
+    "build": "node scripts/check-ui-contrast.mjs && vite build && node scripts/build-prototype.mjs && node scripts/build-prototype.mjs --full",
     "test:pages": "node --test scripts/pages.test.mjs scripts/actions.test.mjs",
-    "build:pages": "node scripts/build-prototype.mjs --pages"
+    "build:pages": "node scripts/build-prototype.mjs --pages",
+    "build:prototype:full": "node scripts/build-prototype.mjs --full",
+    "build:prototype:live": "node scripts/build-prototype.mjs --live"
   },
   "dependencies": {
     "@vue-flow/background": "^1.3.2",

@@ -3,6 +3,9 @@
 ## 未发布
 
 - 暂存 [网页端开发记忆迁移候选包](web-submissions/浏览器客户端持久化记忆/README.md)，包括完整初始化、快速唤醒、九问验收、五阶段开发和远程技能来源；仅文档与草稿，未整合正式工作流、数据库或客户端指令。
+- 新增[无脱敏完整原型](design.md)：独立单文件 `docs/prototypes/agent-memory-hub-full.html`（`npm.cmd run build` 同时产出脱敏与无脱敏两份，`npm.cmd run build:prototype:full` 可单独重建）。构建期由 `app/frontend/scripts/prototype-real-data.mjs` 读取本仓真实文档（README、AGENTS 与 `docs/` 原文）、`data/skills` 真实技能与 `data/core/templates/prompts.json` 真实提示词范本注入原型；示例项目、绑定目录、示例技能与 MCP 等仍为模拟数据；脱敏原型保持占位数据不变。`docs/project-hub.json` 同步登记该原型。
+
+- 新增本机实时快照原型：`npm.cmd --prefix app/frontend run build:prototype:live` 先由 `scripts/prototype_snapshot.py` 只读调用本机后端接口生成 `runtime/prototype-snapshot.local.json`，再把当前数据库快照嵌入 `runtime/prototypes/agent-memory-hub-live.html`（仅本机，`runtime/` 被忽略不公开）。快照覆盖提示词全量（个人提示词库、通用指令与历史版本、Agent 指令预设/生效状态/各客户端当前正文）与技能（我的技能全量与收藏技能的真实正文与启闭状态、收藏仓库的远程地址）；示例项目、MCP、工作流等仍为模拟数据。
 
 - 增加 [GitHub Pages 只读展示](PAGES.md)、项目白名单和独立仓库同步脚本。推送展示仓库主分支将自动运行测试、构建和部署。README 增加在线入口与维护步骤。
 

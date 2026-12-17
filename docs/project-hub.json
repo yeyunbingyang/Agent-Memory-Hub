@@ -50,6 +50,12 @@
       "title": "全站完整脱敏原型副本（1:1 真实前端编译）",
       "role": "prototype-active",
       "tags": ["完整原型", "风格样张", "自动同步"]
+    },
+    {
+      "path": "docs/prototypes/agent-memory-hub-full.html",
+      "title": "无脱敏完整原型（真实文档与资产，项目数据模拟）",
+      "role": "prototype-active",
+      "tags": ["完整原型", "真实文档", "自动同步"]
     }
   ],
   "skills": [

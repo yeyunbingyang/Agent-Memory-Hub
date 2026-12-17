@@ -1,5 +1,7 @@
 export const isPrototype = import.meta.env.MODE === 'prototype'
 export const isPages = import.meta.env.VITE_PUBLIC_PAGES === 'true' && isPrototype
+export const isFullPrototype = isPrototype && import.meta.env.VITE_FULL_PROTOTYPE === 'true'
+export const isLivePrototype = isPrototype && import.meta.env.VITE_LIVE_PROTOTYPE === 'true'
 const previewOrigin = 'https://agent-memory-hub.invalid'
 function publicRoute() {
   const hash = window.location.hash.slice(1)

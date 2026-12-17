@@ -70,7 +70,7 @@ Pop-Location
 | --- | --- |
 | 产品范围与验收 | [PRD.md](docs/PRD.md) |
 | 移除入口和影响范围 | [删除与解除关联审查](docs/DELETION_AUDIT.md) |
-| 界面样式、颜色令牌与脱敏原型 | [design.md](docs/design.md) |
+| 界面样式、颜色令牌与脱敏/完整/实时原型 | [design.md](docs/design.md) |
 | 代码地图、数据流与持久化 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | HTTP 接口与持久化格式 | [SCHEMA_API.md](docs/SCHEMA_API.md) |
 | 自动测试与手动冒烟 | [TESTING.md](docs/TESTING.md) |

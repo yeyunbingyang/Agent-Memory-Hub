@@ -4,7 +4,7 @@ import DesignSystem from './DesignSystem.vue'
 import ProjectHubSwimlane from './ProjectHubSwimlane.vue'
 import { renderProjectMarkdown } from './projectMarkdown.js'
 import { request, submit } from './api'
-import { currentRoute, isPages, isPrototype } from './prototypeRuntime'
+import { currentRoute, isPages, isFullPrototype, isLivePrototype, isPrototype } from './prototypeRuntime'
 
 const route = ref(currentRoute())
 const lifetime = new AbortController()
@@ -142,11 +142,12 @@ async function loadOverview() {
   try {
     if (isPrototype) {
       const docs = await request('/project-documents', { signal: lifetime.signal })
-      const first = docs[0]
-      const content = first ? (await request(`/project-documents/${first.id}`, { signal: lifetime.signal })).markdown : ''
+      const contents = await Promise.all(docs.map(doc =>
+        request(`/project-documents/${doc.id}`, { signal: lifetime.signal }).then(res => res.markdown).catch(() => '')))
+      const sections = { readme: 'overview', roadmap: 'techRoadmap', changelog: 'buildLog' }
       hub.value = {
-        project: { name: 'Agent Memory Hub', summary: isPages ? '在线只读展示' : '脱敏原型预览模式' },
-        documents: docs.map(d => ({ ...d, section: d.id === 'readme' ? 'overview' : d.id, sectionLabel: d.title, exists: true, content: d.id === first?.id ? content : '' })),
+        project: { name: 'Agent Memory Hub', summary: isPages ? '在线只读展示' : isLivePrototype ? '实时快照原型' : isFullPrototype ? '完整原型预览模式' : '脱敏原型预览模式' },
+        documents: docs.map((d, index) => ({ ...d, section: sections[d.id] || d.id, sectionLabel: d.title, exists: true, content: contents[index] || '' })),
         structured: { glossary: { fallback: true, entries: [] }, buildLog: { fallback: true, entries: [] }, techRoadmap: { fallback: true, stack: [], milestones: [] } },
         prototypes: [],
         workflows: [],

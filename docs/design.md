@@ -110,6 +110,10 @@ Registry 的「注册资产」和行内「详情」打开抽屉。自动发现�
 
 [完整应用脱敏原型](prototypes/agent-memory-hub.html) 是可独立打开的单文件 HTML。它和正式应用共用顶部导航、七个模块、样式、表格、菜单与编辑抽屉。原型使用虚构的客户端目录、资产和文档。客户端写入、远程查询和 ZIP 安装结果在浏览器内模拟，刷新后重置。
 
+[无脱敏完整原型](prototypes/agent-memory-hub-full.html) 与脱敏原型并列，由 `npm.cmd run build:prototype:full` 单独生成，`npm.cmd run build` 会同时产出两份。它同样与正式应用共用界面，但「项目档案」展示本仓真实文档（README、AGENTS 与 `docs/` 原文），技能面板追加 `data/skills` 下的真实技能，通用指令展示 `data/core/templates/prompts.json` 的真实提示词范本；示例项目（sample-project）、客户端绑定目录、示例技能与 MCP 等其余项目数据仍为模拟数据。构建期由 `scripts/prototype-real-data.mjs` 读取仓库文件后注入单文件 HTML，运行时不访问磁盘或网络。对外分享请优先使用脱敏原型。
+
+[实时快照原型](../runtime/prototypes/agent-memory-hub-live.html) 由 `npm.cmd --prefix app/frontend run build:prototype:live` 在每次构建前读取当前数据库快照后生成，只写入被 `.gitignore` 忽略的 `runtime/prototypes/`，不进入公开仓库。快照由 `scripts/prototype_snapshot.py` 只读调用本机后端接口生成到 `runtime/prototype-snapshot.local.json`：提示词全量真实（我的提示词与文件夹/标签、通用指令与历史版本、Agent 指令预设与生效状态、各客户端当前正文）；技能为「我的技能」全量与收藏技能（含真实正文、备注、分类、收藏与启闭状态），来源仓库只保留收藏仓库的远程地址（含分支与子路径），不携带仓库内技能包详情；示例项目、MCP、工作流等仍为模拟数据。数据库变化后重新执行该命令即可同步快照。
+
 ## 项目中枢
 
 从顶栏右侧的「项目中枢」进入，查看 Agent Hub 自己的维护文档。页面沿用浅白底与淡紫文档选中态。文档目录采用 224px 侧栏，1050px 以内收窄至 192px，760px 以内改为可折叠的顶部目录。当前文档的二级标题展开为章节链接。

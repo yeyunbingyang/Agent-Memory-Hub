@@ -59,6 +59,8 @@ npm.cmd --prefix web run build
 - [ ] 在 Registry 按类型筛选并跟随资产链接。查看 Workflows 的步骤引用和 Adapters 的客户端格式。直接访问旧地址和文档锚点，核对浏览器返回行为。
 - [ ] 在 Registry 注册一个测试资产，为它登记版本，再编辑另一项来引用该版本。从两端核对正向和反向引用，刷新后确认记录仍在。重复登记版本和尝试添加循环依赖时应提示冲突。
 - [ ] 打开「设计系统与脱敏原型」，核对色值与 CSS 变量一致并验证复制。在嵌入版和离线 HTML 版切换七个模块，检查 Skills 启停、MCP 编辑、提示词预览与保存、目录绑定和文档互链，再核对正式数据未发生变化。
+- [ ] 离线打开[无脱敏完整原型](prototypes/agent-memory-hub-full.html)，核对「项目档案」显示本仓真实文档（README、AGENTS 与 `docs/` 原文）、技能面板包含 `data/skills` 真实技能、通用指令包含 `data/core` 真实提示词范本，而 sample-project 等示例项目仍为模拟数据；同时核对[脱敏原型](prototypes/agent-memory-hub.html) 仍只显示占位文档与示例数据。
+- [ ] 运行 `npm.cmd --prefix app/frontend run build:prototype:live` 生成本机 `runtime/prototypes/agent-memory-hub-live.html`，核对「我的提示词」与当前个人提示词库一致、「通用指令 / Agent 指令」显示真实范本与预设、技能面板只出现我的技能与收藏技能且收藏仓库地址与当前库一致；确认快照文件位于 `runtime/` 且不出现在 `git status` 中。
 
 ## 技能工作台回归
 
@@ -118,7 +120,7 @@ npm.cmd --prefix web run build
 2. 桌面与窄屏检查六分区、图例、拖动、缩放、复位、减少动态效果、后台暂停。按斜杠检索，检查六项快捷查询。检查来源仓库置顶、最近访问和连续浏览。
 3. 在模拟环境切换技能、MCP、通用指令，检查关系变化。核对同名资产、版本、缺失步骤、损坏来源和隐私过滤。对比星图与注册中心资产数，检查没有写入客户端。
 4. 打开关系、进入管理后返回，核对角度、缩放、分支、搜索条件、滚动位置及选中项。删除测试对象后返回不应保留旧详情。
-5. 离线打开[脱敏原型](prototypes/agent-memory-hub.html)，核对两种模式、查询、关系和管理跳转。不访问本机服务。
+5. 离线打开[脱敏原型](prototypes/agent-memory-hub.html)，核对两种模式、查询、关系和管理跳转。不访问本机服务。无脱敏完整原型（`agent-memory-hub-full.html`）同样离线打开，核对项目档案、真实技能与提示词范本，并确认示例项目数据仍为模拟。
 
 ### 思维星图动效
 
