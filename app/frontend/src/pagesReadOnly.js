@@ -44,4 +44,3 @@ export function installReadOnly() {
   document.addEventListener('submit', e => { e.preventDefault(); e.stopImmediatePropagation() },true)
   document.addEventListener('drop', e => { e.preventDefault(); e.stopImmediatePropagation() },true)
 }
-

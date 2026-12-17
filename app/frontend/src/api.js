@@ -53,4 +53,3 @@ export function watchDiscovery(handle, reportError, path = '/discovery/status') 
   return () => { stopped = true; window.clearTimeout(timer) }
 }
 import { isPages, isPrototype } from './prototypeRuntime'
-

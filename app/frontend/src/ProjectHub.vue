@@ -4,7 +4,7 @@ import DesignSystem from './DesignSystem.vue'
 import ProjectHubSwimlane from './ProjectHubSwimlane.vue'
 import { renderProjectMarkdown } from './projectMarkdown.js'
 import { request, submit } from './api'
-import { currentRoute, isPrototype } from './prototypeRuntime'
+import { currentRoute, isPages, isPrototype } from './prototypeRuntime'
 
 const route = ref(currentRoute())
 const lifetime = new AbortController()
@@ -145,7 +145,7 @@ async function loadOverview() {
       const first = docs[0]
       const content = first ? (await request(`/project-documents/${first.id}`, { signal: lifetime.signal })).markdown : ''
       hub.value = {
-        project: { name: 'Agent Memory Hub', summary: '脱敏原型预览模式' },
+        project: { name: 'Agent Memory Hub', summary: isPages ? '在线只读展示' : '脱敏原型预览模式' },
         documents: docs.map(d => ({ ...d, section: d.id === 'readme' ? 'overview' : d.id, sectionLabel: d.title, exists: true, content: d.id === first?.id ? content : '' })),
         structured: { glossary: { fallback: true, entries: [] }, buildLog: { fallback: true, entries: [] }, techRoadmap: { fallback: true, stack: [], milestones: [] } },
         prototypes: [],
